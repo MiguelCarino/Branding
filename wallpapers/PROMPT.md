@@ -130,7 +130,17 @@ Its ink is 5.48 m wide.
 | 2560 x 1080 | ultrawide | second screen |
 | 1600 x 900 | wide | third screen |
 | 1080 x 1920 | portrait | the rotated screen, as it is seen |
-| 3840 x 2160 | wide | general master for any other 16:9 screen |
+| 3840 x 2160 | wide | 4K UHD |
+| 2560 x 1440 | wide | QHD |
+| 1920 x 1080 | wide | Full HD, the most common screen |
+| 1366 x 768 | wide | older laptops; the smallest canvas |
+| 2560 x 1600 | wide, 16:10 | laptops |
+| 1920 x 1200 | wide, 16:10 | laptops and office screens |
+| 5120 x 1440 | super ultrawide, 32:9 | the widest canvas |
+
+The first four are the owner's screens; the rest are the common sizes
+elsewhere. A screen with none of these sizes gets its own render
+(`--size WxH`), not the nearest one scaled.
 
 Render each canvas natively. Never scale, stretch or crop one canvas into
 another: a 1.5 px hairline must be 1.5 px on every screen.
