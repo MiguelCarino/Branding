@@ -1,0 +1,962 @@
+{
+ "1080x1920/carino-01-sharp-gold.png": {
+  "luminance": 0.0131,
+  "meta": {
+   "field": "#050505",
+   "mark": {
+    "m": 367.20000000000005,
+    "solid": true,
+    "x": 356.4,
+    "y": 622.8
+   }
+  },
+  "name": "carino-01-sharp-gold",
+  "pixels": "3d8c0a90a1b69aa760eba7eb8790a869569f486379aa0d5103d6f40f45442dfb",
+  "sha256": "1b85ca9641c83ca73d6dae0d6129ac5d22e4f7525cb23771ad08ea57e027dffd",
+  "size": [
+   1080,
+   1920
+  ]
+ },
+ "1080x1920/carino-02-lockup.png": {
+  "luminance": 0.01409,
+  "meta": {
+   "field": "#050505",
+   "mark": {
+    "m": 153.72624236168468,
+    "solid": true,
+    "x": 98.76947062027244,
+    "y": 729.5368788191577
+   }
+  },
+  "name": "carino-02-lockup",
+  "pixels": "03a6613514a1a3f6fda15deb04aec31c0897701380384f8d0f2d7bbb3bb4bc9e",
+  "sha256": "65a81d88a5ffb8badb39bc2cddfa064e8967173118c8ecd6c56a43bddfb99d01",
+  "size": [
+   1080,
+   1920
+  ]
+ },
+ "1080x1920/carino-03-echo.png": {
+  "luminance": 0.00762,
+  "meta": {
+   "field": "#050505",
+   "mark": {
+    "m": 226.79999999999998,
+    "solid": true,
+    "x": 412.92396,
+    "y": 693.0
+   }
+  },
+  "name": "carino-03-echo",
+  "pixels": "1727f0ae16836b50ee62c438492dd3134fafeb0f4ad4fa5287f3b75b0fdea311",
+  "sha256": "a07cd24608cbb9d9da8f8f938de44d0e06aec459c119b92087ee95e3f6143f4f",
+  "size": [
+   1080,
+   1920
+  ]
+ },
+ "1080x1920/carino-04-contour.png": {
+  "luminance": 0.00778,
+  "meta": {
+   "field": "#050505",
+   "mark": {
+    "m": 183.60000000000002,
+    "solid": true,
+    "x": 437.12892,
+    "y": 714.5999999999999
+   }
+  },
+  "name": "carino-04-contour",
+  "pixels": "b31b7ab15d139365ff08cd8841af5f3d2eb9bf9f8b2350c14585f28b10ad0a4c",
+  "sha256": "6c117803d04a596a3d238dd535f7dc924bc4306880c1192ab970489707f9d730",
+  "size": [
+   1080,
+   1920
+  ]
+ },
+ "1080x1920/carino-05-fleet.png": {
+  "luminance": 0.00987,
+  "meta": {
+   "field": "#050505",
+   "glyphs": 42,
+   "mark": {
+    "m": 216.0,
+    "solid": true,
+    "x": 483.7751999999999,
+    "y": 698.4
+   }
+  },
+  "name": "carino-05-fleet",
+  "pixels": "8fe3970dd8038d3ebca3c1ed7a04d0b987c548724d2020ae042ca0ecd748024c",
+  "sha256": "7aaf858c4b94c938e0172bf17f7e6cb1d71cddcebeaeab4e806323e84cec7cff",
+  "size": [
+   1080,
+   1920
+  ]
+ },
+ "1080x1920/carino-06-construction.png": {
+  "luminance": 0.02304,
+  "meta": {
+   "field": "#050505",
+   "mark": {
+    "m": 540.0,
+    "solid": true,
+    "x": 291.6,
+    "y": 459.6
+   }
+  },
+  "name": "carino-06-construction",
+  "pixels": "4ab34e13acfe5f8b4581d93edc0ed1d19d4cb8ddbd055ae2a9dece690500ef98",
+  "sha256": "e875f9a4aeee89b7be7b76ab830be1566343796602cd977f444e34fcd135318c",
+  "size": [
+   1080,
+   1920
+  ]
+ },
+ "1080x1920/carino-07-macro.png": {
+  "luminance": 0.00642,
+  "meta": {
+   "field": "#050505",
+   "mark": {
+    "m": 1317.6,
+    "solid": false,
+    "x": -118.79999999999995,
+    "y": 224.4000000000001
+   }
+  },
+  "name": "carino-07-macro",
+  "pixels": "252e2c44c7168663a2b9d3934c6ad96ab601bd2c8fb369576e8907cd85531118",
+  "sha256": "27d7a5b30d3688e22c5e9b0b028ae94c98effac98792bb5644cdf04809c5afb8",
+  "size": [
+   1080,
+   1920
+  ]
+ },
+ "1080x1920/carino-08-blueprint.png": {
+  "luminance": 0.10145,
+  "meta": {
+   "field": "#1b4f8c",
+   "mark": {
+    "m": 113.39999999999999,
+    "solid": true,
+    "x": 214.51528598521094,
+    "y": 173.7
+   },
+   "scale": 1.1
+  },
+  "name": "carino-08-blueprint",
+  "pixels": "c62a91107cd3fed8144be70d563950199d4fe5c0f9597c8c6bef1e7fa548d931",
+  "sha256": "9793e62ac8d9f8eb43ecdf35bd6ab5d8f4edc4c899035d256cc653bdb4b99433",
+  "size": [
+   1080,
+   1920
+  ]
+ },
+ "1080x1920/carino-09-aurora.png": {
+  "luminance": 0.0186,
+  "meta": {
+   "field": "#0e1420",
+   "mark": {
+    "m": 280.8,
+    "solid": true,
+    "x": 399.6,
+    "y": 666.0
+   }
+  },
+  "name": "carino-09-aurora",
+  "pixels": "056b6d2e36508df36c4d9c0619b6530401c50dcadf1d40e392a5e36fe4cb2aa9",
+  "sha256": "27ceb1e42538d0723e3f402287bcc8139ee17cce3186ee7e253e38434005bf91",
+  "size": [
+   1080,
+   1920
+  ]
+ },
+ "1080x1920/carino-10-daylight.png": {
+  "luminance": 0.89016,
+  "meta": {
+   "field": "#eef3fc",
+   "mark": {
+    "m": 280.8,
+    "solid": true,
+    "x": 382.66776,
+    "y": 666.0
+   }
+  },
+  "name": "carino-10-daylight",
+  "pixels": "47b308f8dd97f374fc5017c4e80ec06f4cf4fb49bf3a7fce2bce10278e90bcc7",
+  "sha256": "bfb6b0beb4d40525476a51c134d1796f5931c13b2c40aa1db490ecabc12fd56b",
+  "size": [
+   1080,
+   1920
+  ]
+ },
+ "1600x900/carino-01-sharp-gold.png": {
+  "luminance": 0.0131,
+  "meta": {
+   "field": "#050505",
+   "mark": {
+    "m": 306.0,
+    "solid": true,
+    "x": 647.0,
+    "y": 297.0
+   }
+  },
+  "name": "carino-01-sharp-gold",
+  "pixels": "aaa18a63d93327d9b35598336e3e3178e69f719f800dc86a6d22ec86f2e5f4bc",
+  "sha256": "d1c5759e2f73b68cc36e716dbd28dc266e485aca146c2316ed3ed1315055eb6d",
+  "size": [
+   1600,
+   900
+  ]
+ },
+ "1600x900/carino-02-lockup.png": {
+  "luminance": 0.01552,
+  "meta": {
+   "field": "#050505",
+   "mark": {
+    "m": 135.0,
+    "solid": true,
+    "x": 412.5181976014415,
+    "y": 382.5
+   }
+  },
+  "name": "carino-02-lockup",
+  "pixels": "90202b3a3f8bdeefa370456e54cc2dff83435d2da557ae4577a07bcca5117293",
+  "sha256": "1269373c8921ca0dce9e3396d7670afc5b87b0fbe649a3b24e87a234c0553b4d",
+  "size": [
+   1600,
+   900
+  ]
+ },
+ "1600x900/carino-03-echo.png": {
+  "luminance": 0.00789,
+  "meta": {
+   "field": "#050505",
+   "mark": {
+    "m": 189.0,
+    "solid": true,
+    "x": 694.1033,
+    "y": 355.5
+   }
+  },
+  "name": "carino-03-echo",
+  "pixels": "a0fbb1cced5ac3b21e77dcfa6df799c3f379db873c20cb215f0dce3598a18a6d",
+  "sha256": "3b7a8a3b86596adf9c93f487e1e7990d44cae2c7c009cf59bf0da052a63a20fe",
+  "size": [
+   1600,
+   900
+  ]
+ },
+ "1600x900/carino-04-contour.png": {
+  "luminance": 0.00799,
+  "meta": {
+   "field": "#050505",
+   "mark": {
+    "m": 153.0,
+    "solid": true,
+    "x": 714.2741,
+    "y": 373.5
+   }
+  },
+  "name": "carino-04-contour",
+  "pixels": "97ea15643a5877a23dc268e002fef56ed88781881f541a4e9178f6f3035f7f97",
+  "sha256": "368f314c5547c3f73448bc92173a96ea1b018c8334f875188901275fbad9baa0",
+  "size": [
+   1600,
+   900
+  ]
+ },
+ "1600x900/carino-05-fleet.png": {
+  "luminance": 0.0099,
+  "meta": {
+   "field": "#050505",
+   "glyphs": 42,
+   "mark": {
+    "m": 180.0,
+    "solid": true,
+    "x": 753.146,
+    "y": 360.0
+   }
+  },
+  "name": "carino-05-fleet",
+  "pixels": "5ebc0edd119268cf437445e1f932b061e37223a7b8bf8f9c85d45da1079370f1",
+  "sha256": "fb030fc6cba0158343650a017a82a3c388572809f3a50646f0ba82bf1644341e",
+  "size": [
+   1600,
+   900
+  ]
+ },
+ "1600x900/carino-06-construction.png": {
+  "luminance": 0.02346,
+  "meta": {
+   "field": "#050505",
+   "mark": {
+    "m": 450.0,
+    "solid": true,
+    "x": 479.0,
+    "y": 207.0
+   }
+  },
+  "name": "carino-06-construction",
+  "pixels": "0ff557bdae08fd262c10ee91c87d455d875909b0fe7494afa84857152e0296d6",
+  "sha256": "6cc9ac89cd30ae4d11e3e6231b5c44547cd371d2a9b1ce5a3c7f8d6c1a27626c",
+  "size": [
+   1600,
+   900
+  ]
+ },
+ "1600x900/carino-07-macro.png": {
+  "luminance": 0.00616,
+  "meta": {
+   "field": "#050505",
+   "mark": {
+    "m": 1170.0,
+    "solid": false,
+    "x": 279.0,
+    "y": -135.0
+   }
+  },
+  "name": "carino-07-macro",
+  "pixels": "7e9b381cbb8ad96a1ae576a6241373fe20d23fe07ea870e66083a535e2ca2534",
+  "sha256": "47b5c83653ba20abf0b53688dd22e238e4bc08db865fbd273f2560f071c31867",
+  "size": [
+   1600,
+   900
+  ]
+ },
+ "1600x900/carino-08-blueprint.png": {
+  "luminance": 0.09692,
+  "meta": {
+   "field": "#1b4f8c",
+   "mark": {
+    "m": 94.5,
+    "solid": true,
+    "x": 528.762738321009,
+    "y": 105.75
+   },
+   "scale": 0.8
+  },
+  "name": "carino-08-blueprint",
+  "pixels": "2e07fd21985c40a09a8f9e9fabc04f3d2fbac2a9887f2d190a6ac32f9cf861d9",
+  "sha256": "723c6d3ccf504cfb6293ab8fedde41bce62f5439257ac1fa639686f905ca6cd4",
+  "size": [
+   1600,
+   900
+  ]
+ },
+ "1600x900/carino-09-aurora.png": {
+  "luminance": 0.02338,
+  "meta": {
+   "field": "#0e1420",
+   "mark": {
+    "m": 234.0,
+    "solid": true,
+    "x": 683.0,
+    "y": 333.0
+   }
+  },
+  "name": "carino-09-aurora",
+  "pixels": "51f481b05089bb60ff058c84dd18d6b8fec471619c0b19e0d0cc00b54b1834a2",
+  "sha256": "c5036723072c0373542f4af81bdd9f0a7504858a5d55807b40df39ae217efcf8",
+  "size": [
+   1600,
+   900
+  ]
+ },
+ "1600x900/carino-10-daylight.png": {
+  "luminance": 0.86165,
+  "meta": {
+   "field": "#eef3fc",
+   "mark": {
+    "m": 234.0,
+    "solid": true,
+    "x": 668.8898,
+    "y": 333.0
+   }
+  },
+  "name": "carino-10-daylight",
+  "pixels": "06926cbfc94dd6b54bd5dfbb24042168ae402b597876d64fcca28d5de7bd93c6",
+  "sha256": "eb1eb77f1c6b3316ad50005c70f298b3038f04817287a0ed1117ea8d8fee6a5b",
+  "size": [
+   1600,
+   900
+  ]
+ },
+ "2560x1080/carino-01-sharp-gold.png": {
+  "luminance": 0.01035,
+  "meta": {
+   "field": "#050505",
+   "mark": {
+    "m": 367.20000000000005,
+    "solid": true,
+    "x": 1096.4,
+    "y": 356.4
+   }
+  },
+  "name": "carino-01-sharp-gold",
+  "pixels": "f024db9c155b540101b32ef0ef0da9d61bd0339a06e90b95f5ec4cbbac25146f",
+  "sha256": "2c9f28598b4a38496d643d17184d0786a74130fefaf865d7ecfa09042b574528",
+  "size": [
+   2560,
+   1080
+  ]
+ },
+ "2560x1080/carino-02-lockup.png": {
+  "luminance": 0.01228,
+  "meta": {
+   "field": "#050505",
+   "mark": {
+    "m": 162.0,
+    "solid": true,
+    "x": 815.0218371217297,
+    "y": 459.0
+   }
+  },
+  "name": "carino-02-lockup",
+  "pixels": "073f58de2ff56db87eb35a249495fb6e9ed9156d66c0b45b132a7e660e09d5d6",
+  "sha256": "fbb1a1a007d479581dadb222569ca782801236bb02b8ded2b9e410afa180c14c",
+  "size": [
+   2560,
+   1080
+  ]
+ },
+ "2560x1080/carino-03-echo.png": {
+  "luminance": 0.00669,
+  "meta": {
+   "field": "#050505",
+   "mark": {
+    "m": 226.79999999999998,
+    "solid": true,
+    "x": 948.12396,
+    "y": 426.6
+   }
+  },
+  "name": "carino-03-echo",
+  "pixels": "aae471dd5e8d6002ef1f81a1735a8ea89620c3201d191d0e5327f5e42bac0511",
+  "sha256": "80e4bc1d246aa317f9f710c932c82dcec6afa800d1a220f4b446bb1ea691800b",
+  "size": [
+   2560,
+   1080
+  ]
+ },
+ "2560x1080/carino-04-contour.png": {
+  "luminance": 0.00656,
+  "meta": {
+   "field": "#050505",
+   "mark": {
+    "m": 183.60000000000002,
+    "solid": true,
+    "x": 1177.1289199999999,
+    "y": 448.2
+   }
+  },
+  "name": "carino-04-contour",
+  "pixels": "db1cd64aca23e45bae6808c353487c7c55ab96deb935603d3d913d7a361c8d74",
+  "sha256": "b600c8c7fb458bb1f9415fde3a88478a019a0b398815b24aad808816fb76d842",
+  "size": [
+   2560,
+   1080
+  ]
+ },
+ "2560x1080/carino-05-fleet.png": {
+  "luminance": 0.00794,
+  "meta": {
+   "field": "#050505",
+   "glyphs": 42,
+   "mark": {
+    "m": 216.0,
+    "solid": true,
+    "x": 1223.7752,
+    "y": 432.0
+   }
+  },
+  "name": "carino-05-fleet",
+  "pixels": "1475053c1f99345c6890b803e36092348a1d6bacb178bffcfdc56813778780b0",
+  "sha256": "470ebbd737c3762117e4d147af2f731fdb94c1c700cc8c50bec7973f6f0fa688",
+  "size": [
+   2560,
+   1080
+  ]
+ },
+ "2560x1080/carino-06-construction.png": {
+  "luminance": 0.01781,
+  "meta": {
+   "field": "#050505",
+   "mark": {
+    "m": 540.0,
+    "solid": true,
+    "x": 754.0,
+    "y": 270.0
+   }
+  },
+  "name": "carino-06-construction",
+  "pixels": "0b8fa9a78d35e814e1b27bb007a4a3e269a906ae7855b4ebc2e8cb21f9d26b57",
+  "sha256": "88764e41f13df8b2ed22c6ccf21f59182c472ddb66f9db745468e3981e6c0513",
+  "size": [
+   2560,
+   1080
+  ]
+ },
+ "2560x1080/carino-07-macro.png": {
+  "luminance": 0.00534,
+  "meta": {
+   "field": "#050505",
+   "mark": {
+    "m": 1555.2,
+    "solid": false,
+    "x": 604.8000000000001,
+    "y": -237.60000000000002
+   }
+  },
+  "name": "carino-07-macro",
+  "pixels": "2579ac264f47d3a733301e13484eb74ced02ac47bb76fe3c444b9821b7a46c6d",
+  "sha256": "4c75ed7476b7314f289ffd06764f87ff31214ebe12210798922fdb337bd8e139",
+  "size": [
+   2560,
+   1080
+  ]
+ },
+ "2560x1080/carino-08-blueprint.png": {
+  "luminance": 0.08911,
+  "meta": {
+   "field": "#1b4f8c",
+   "mark": {
+    "m": 127.44,
+    "solid": true,
+    "x": 149.794568,
+    "y": 476.28
+   },
+   "scale": 0.85
+  },
+  "name": "carino-08-blueprint",
+  "pixels": "454405e79141aae6bc5a759ed245d2288c850025295188dd921b26264ede4e97",
+  "sha256": "d23d8a5c80b948926acc3e014b7c40da7e3acde64e7f09869d1f132c8cd0d120",
+  "size": [
+   2560,
+   1080
+  ]
+ },
+ "2560x1080/carino-09-aurora.png": {
+  "luminance": 0.02303,
+  "meta": {
+   "field": "#0e1420",
+   "mark": {
+    "m": 280.8,
+    "solid": true,
+    "x": 1139.6,
+    "y": 399.6
+   }
+  },
+  "name": "carino-09-aurora",
+  "pixels": "e51959799d30779a030ffb08cc58d9f86d85dac23495905970f69885aaa3bb68",
+  "sha256": "9a3ce0b95e220044547b32d5abb5a9946d482f871e1895365dd7901bc6a4a2c1",
+  "size": [
+   2560,
+   1080
+  ]
+ },
+ "2560x1080/carino-10-daylight.png": {
+  "luminance": 0.86567,
+  "meta": {
+   "field": "#eef3fc",
+   "mark": {
+    "m": 280.8,
+    "solid": true,
+    "x": 1122.66776,
+    "y": 399.6
+   }
+  },
+  "name": "carino-10-daylight",
+  "pixels": "a17f0d0a3308dd702022fc03c5f7d5285c990984047a348fa90b133cda64b6e4",
+  "sha256": "de992220ac9dddba03fdbc7803210f95002df4911eec1a47e8c7bae019e5f2be",
+  "size": [
+   2560,
+   1080
+  ]
+ },
+ "3440x1440/carino-01-sharp-gold.png": {
+  "luminance": 0.01029,
+  "meta": {
+   "field": "#050505",
+   "mark": {
+    "m": 489.6,
+    "solid": true,
+    "x": 1475.2,
+    "y": 475.2
+   }
+  },
+  "name": "carino-01-sharp-gold",
+  "pixels": "55c0c851825619ac8c47ce43058765ea87d1e53da367c73a64b087cf9489f278",
+  "sha256": "8869dc76f2633990c1eb88da4a6ed4fb976acc975b07acc76060050e75051a86",
+  "size": [
+   3440,
+   1440
+  ]
+ },
+ "3440x1440/carino-02-lockup.png": {
+  "luminance": 0.0122,
+  "meta": {
+   "field": "#050505",
+   "mark": {
+    "m": 216.0,
+    "solid": true,
+    "x": 1100.0291161623063,
+    "y": 612.0
+   }
+  },
+  "name": "carino-02-lockup",
+  "pixels": "9eefee8cc790aefd90d5404075d4eacf838d2698315fb81e4dbca62b85130ccc",
+  "sha256": "378808b909a1aa148836b018aa06af939311fb7cc970aa9008e7155f6187bf16",
+  "size": [
+   3440,
+   1440
+  ]
+ },
+ "3440x1440/carino-03-echo.png": {
+  "luminance": 0.00665,
+  "meta": {
+   "field": "#050505",
+   "mark": {
+    "m": 302.4,
+    "solid": true,
+    "x": 1275.36528,
+    "y": 568.8
+   }
+  },
+  "name": "carino-03-echo",
+  "pixels": "00262c2770d63c85a9c7cffc88506d4024a541f19f0ed09fa15141255ee6d420",
+  "sha256": "c8c3ad925bd3508c8196496c737ba88d29ce305278c0035cdd9ae44716a6cb71",
+  "size": [
+   3440,
+   1440
+  ]
+ },
+ "3440x1440/carino-04-contour.png": {
+  "luminance": 0.00652,
+  "meta": {
+   "field": "#050505",
+   "mark": {
+    "m": 244.8,
+    "solid": true,
+    "x": 1582.83856,
+    "y": 597.6
+   }
+  },
+  "name": "carino-04-contour",
+  "pixels": "5026982f6bd4a50567d06417a396f9f2f8f3543ad3a0c74e239746375f60dac8",
+  "sha256": "4ebadf84e17bbbc47e5b97909132e60fd890da5b7bc87a97c18cf3c7f02609c4",
+  "size": [
+   3440,
+   1440
+  ]
+ },
+ "3440x1440/carino-05-fleet.png": {
+  "luminance": 0.0079,
+  "meta": {
+   "field": "#050505",
+   "glyphs": 42,
+   "mark": {
+    "m": 288.0,
+    "solid": true,
+    "x": 1645.0336000000002,
+    "y": 576.0
+   }
+  },
+  "name": "carino-05-fleet",
+  "pixels": "f00f365afe92141c92120e4182035d746df76673ca0c3e3d11bd664ee61042c4",
+  "sha256": "053be254bebaa1d268cca459c38b2ccdfed36ffe4d63e4dd7ce791f55de22505",
+  "size": [
+   3440,
+   1440
+  ]
+ },
+ "3440x1440/carino-06-construction.png": {
+  "luminance": 0.01768,
+  "meta": {
+   "field": "#050505",
+   "mark": {
+    "m": 720.0,
+    "solid": true,
+    "x": 1016.0,
+    "y": 360.0
+   }
+  },
+  "name": "carino-06-construction",
+  "pixels": "e179a9e255ce249d9304765da18f016462021a470210587ae060889d1321a639",
+  "sha256": "1e1fdfd6ccc673062993c89c7791a9c8d673469e668d920f1405cb4a87b2b012",
+  "size": [
+   3440,
+   1440
+  ]
+ },
+ "3440x1440/carino-07-macro.png": {
+  "luminance": 0.00529,
+  "meta": {
+   "field": "#050505",
+   "mark": {
+    "m": 2073.6,
+    "solid": false,
+    "x": 820.8000000000002,
+    "y": -316.79999999999995
+   }
+  },
+  "name": "carino-07-macro",
+  "pixels": "f1c10bb34cf273ab247882932645e943580f2ba289d54a7e3f29bd47ecb2bd3c",
+  "sha256": "baf187cb47bfc1121a2cc71392b21fc78edebcacebaec6cf7aea0f08fb2788b7",
+  "size": [
+   3440,
+   1440
+  ]
+ },
+ "3440x1440/carino-08-blueprint.png": {
+  "luminance": 0.08893,
+  "meta": {
+   "field": "#1b4f8c",
+   "mark": {
+    "m": 169.92,
+    "solid": true,
+    "x": 201.459424,
+    "y": 635.04
+   },
+   "scale": 1.15
+  },
+  "name": "carino-08-blueprint",
+  "pixels": "f419774819664d4c6197e7242a2f2f9ddd0dccb3230960836f29348bd4e227eb",
+  "sha256": "fcc67209baa5ce13af60698842ce40b3c8c6448f76e606df05828f2ab7dbfb42",
+  "size": [
+   3440,
+   1440
+  ]
+ },
+ "3440x1440/carino-09-aurora.png": {
+  "luminance": 0.02302,
+  "meta": {
+   "field": "#0e1420",
+   "mark": {
+    "m": 374.40000000000003,
+    "solid": true,
+    "x": 1532.8,
+    "y": 532.8
+   }
+  },
+  "name": "carino-09-aurora",
+  "pixels": "7ea2260ae45bef4752bdf7a8f84926830ff8f6ec37a686f11b354863d492a126",
+  "sha256": "803f098cb1c0574c4dabae1f383965a61dad8d61a1b2568afd063da867d73377",
+  "size": [
+   3440,
+   1440
+  ]
+ },
+ "3440x1440/carino-10-daylight.png": {
+  "luminance": 0.86575,
+  "meta": {
+   "field": "#eef3fc",
+   "mark": {
+    "m": 374.40000000000003,
+    "solid": true,
+    "x": 1510.22368,
+    "y": 532.8
+   }
+  },
+  "name": "carino-10-daylight",
+  "pixels": "c054432c692dc05e6614f6142878bae7265703a1d2f68bc1f1843814f21aff7a",
+  "sha256": "53f1ecbddf40184b8ca1dd4ddfe71e6f97e42e6c565d5df22c480a5c9ff6af43",
+  "size": [
+   3440,
+   1440
+  ]
+ },
+ "3840x2160/carino-01-sharp-gold.png": {
+  "luminance": 0.01311,
+  "meta": {
+   "field": "#050505",
+   "mark": {
+    "m": 734.4000000000001,
+    "solid": true,
+    "x": 1552.8,
+    "y": 712.8
+   }
+  },
+  "name": "carino-01-sharp-gold",
+  "pixels": "db579feeb8de6ac1456bde448d186cb17d19125b826e8fdb37d2c11b3c3f0f0d",
+  "sha256": "c0394667fed673db9f70b76257c7e14dac27dbaec255496206ca61de881dc83d",
+  "size": [
+   3840,
+   2160
+  ]
+ },
+ "3840x2160/carino-02-lockup.png": {
+  "luminance": 0.01553,
+  "meta": {
+   "field": "#050505",
+   "mark": {
+    "m": 324.0,
+    "solid": true,
+    "x": 990.0436742434595,
+    "y": 918.0
+   }
+  },
+  "name": "carino-02-lockup",
+  "pixels": "587095e7ca8e33b6fe2f999d7991f6c9f7a77dbc70c3a0028485ea9c74515105",
+  "sha256": "d2b70b4bba1df68901e449ac93a0a2a5f0bee726f56c7306f2e0ce24f313171d",
+  "size": [
+   3840,
+   2160
+  ]
+ },
+ "3840x2160/carino-03-echo.png": {
+  "luminance": 0.00789,
+  "meta": {
+   "field": "#050505",
+   "mark": {
+    "m": 453.59999999999997,
+    "solid": true,
+    "x": 1665.84792,
+    "y": 853.2
+   }
+  },
+  "name": "carino-03-echo",
+  "pixels": "a12412bf1588c36634ca23906f4be9b32d6ca975987ab2a0fc68a9df5d2436f3",
+  "sha256": "f6255d20bdcc6ed197eb88c36e9dfdfc6f22d33de4febc4e479d30e5c48571c4",
+  "size": [
+   3840,
+   2160
+  ]
+ },
+ "3840x2160/carino-04-contour.png": {
+  "luminance": 0.00787,
+  "meta": {
+   "field": "#050505",
+   "mark": {
+    "m": 367.20000000000005,
+    "solid": true,
+    "x": 1714.25784,
+    "y": 896.4
+   }
+  },
+  "name": "carino-04-contour",
+  "pixels": "16ccd6b19235edaaa9690cd2bc31be55b1ccff3bdeac3203568605fb6dd18ca2",
+  "sha256": "8704bf0d3bcaa602a5c824ccd92d9eb89e67782a8a6a429dfe309a5b4456ef6c",
+  "size": [
+   3840,
+   2160
+  ]
+ },
+ "3840x2160/carino-05-fleet.png": {
+  "luminance": 0.0099,
+  "meta": {
+   "field": "#050505",
+   "glyphs": 42,
+   "mark": {
+    "m": 432.0,
+    "solid": true,
+    "x": 1807.5503999999999,
+    "y": 864.0
+   }
+  },
+  "name": "carino-05-fleet",
+  "pixels": "3cd556002d0414f43441782e35a3e4b4f43c96458c12c7eaf5038dbb26abcba7",
+  "sha256": "498359cb2ca54ca2ff7f436bc5e8c82da154a4708ed55a1ba7f3622e7373c2bc",
+  "size": [
+   3840,
+   2160
+  ]
+ },
+ "3840x2160/carino-06-construction.png": {
+  "luminance": 0.02308,
+  "meta": {
+   "field": "#050505",
+   "mark": {
+    "m": 1080.0,
+    "solid": true,
+    "x": 1149.6,
+    "y": 496.79999999999995
+   }
+  },
+  "name": "carino-06-construction",
+  "pixels": "9873b0e8966027c36484a4beae5d0c0a5f3f524aea596af5c5a29fc4a4731ad6",
+  "sha256": "0453bd50468ed0c08f3d1fe2bfc0dca7b3913b569c9ebf52dd7feb1c82af082e",
+  "size": [
+   3840,
+   2160
+  ]
+ },
+ "3840x2160/carino-07-macro.png": {
+  "luminance": 0.00611,
+  "meta": {
+   "field": "#050505",
+   "mark": {
+    "m": 2808.0,
+    "solid": false,
+    "x": 669.6000000000004,
+    "y": -324.0
+   }
+  },
+  "name": "carino-07-macro",
+  "pixels": "8aa8dd8a01f6c7297ab28f2cedbcc14756cf75e141bb892ce2f747242337ef9f",
+  "sha256": "c1c20db37e2f337393f48e7bcddf4f48ab647bda50fc26aef2832e3179caee02",
+  "size": [
+   3840,
+   2160
+  ]
+ },
+ "3840x2160/carino-08-blueprint.png": {
+  "luminance": 0.09658,
+  "meta": {
+   "field": "#1b4f8c",
+   "mark": {
+    "m": 226.79999999999998,
+    "solid": true,
+    "x": 1269.0305719704218,
+    "y": 253.80000000000007
+   },
+   "scale": 1.9
+  },
+  "name": "carino-08-blueprint",
+  "pixels": "7646095d1c612c905ba20640e296bcb705e236c4e1d3bf1dc9e5a10a760632e1",
+  "sha256": "1e4c744673958a5d4e3e1b359a975dc9cecdfac311673ce8af89a45adabf3b24",
+  "size": [
+   3840,
+   2160
+  ]
+ },
+ "3840x2160/carino-09-aurora.png": {
+  "luminance": 0.02339,
+  "meta": {
+   "field": "#0e1420",
+   "mark": {
+    "m": 561.6,
+    "solid": true,
+    "x": 1639.2,
+    "y": 799.2
+   }
+  },
+  "name": "carino-09-aurora",
+  "pixels": "8e8e64b9c85112463fc0b19505bc872bcf7d27d31c4d94f0f98e7492753b6ce8",
+  "sha256": "4f0755fee0f845bf8046a286805ea4063f55e3d314d91604ea94578a2d15964e",
+  "size": [
+   3840,
+   2160
+  ]
+ },
+ "3840x2160/carino-10-daylight.png": {
+  "luminance": 0.86167,
+  "meta": {
+   "field": "#eef3fc",
+   "mark": {
+    "m": 561.6,
+    "solid": true,
+    "x": 1605.33552,
+    "y": 799.2
+   }
+  },
+  "name": "carino-10-daylight",
+  "pixels": "6b1c80f4fae85dc77c470dd6c86280e7f4558f6bb660dc2888d7a08e7fa6988e",
+  "sha256": "a7740c253852251b0742fcd6932cf5f53afc846f5548111da3ab7eaab86297a2",
+  "size": [
+   3840,
+   2160
+  ]
+ }
+}
