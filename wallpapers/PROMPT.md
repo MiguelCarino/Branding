@@ -9,8 +9,8 @@ first, then the code.
 
 ## 1. Task
 
-Produce the Carino Systems desktop wallpaper collection: **ten designs, each
-rendered natively at every canvas in section 4**, as deterministic procedural
+Produce the Carino Systems desktop wallpaper collection: **sixteen designs,
+each rendered natively at every canvas in section 4**, as deterministic procedural
 images.
 
 Write code that draws them. Do not use an image-generation model, stock art or
@@ -199,9 +199,9 @@ Must:
   it does in the banners.
 - Leave most of the canvas as quiet field. Only 7.8 fills its frame.
 - Brightness budget, as mean relative luminance of the finished image: Gold
-  designs at most 0.030, Aurora at most 0.060, Blueprint at most 0.110 (its
-  paper alone is 0.077). Daylight is the one light design and is at least
-  0.80.
+  designs at most 0.030, Aurora and Prism at most 0.060, Blueprint at most
+  0.110 (its paper alone is 0.077). Daylight and Graph are the two light
+  designs and are at least 0.80.
 - Text only where a design names it, and only real strings: `Carino Systems`,
   `carino.systems`, the mark's own numbers, the showcase network's own labels.
 
@@ -215,7 +215,7 @@ Never:
 - put anything pure white on a dark canvas other than the word "Systems" and
   blueprint ink.
 
-## 7. The ten designs
+## 7. The designs
 
 File stem `carino-NN-name`. "The field" means `#050505` lifted to `#0d0d0d` by
 a Gaussian of sigma `0.62 s` centred on F, unless stated.
@@ -396,6 +396,93 @@ sigma `0.50 s` on F, with the theme's blue haze at 20 % from beyond the upper
 left corner. The echo of 7.3 in `#7b8aa3` at 85 %, without the sheen or the
 light, and the dot grid of 7.1 in `#d2dcec`. The mark, `m = 0.26 s`, gold,
 ring centre on F.
+
+The first ten are the original set. 7.11 to 7.16 are the second set: the same
+rules, four more Gold designs, one more Colourful and one more light.
+
+### 7.11 `carino-11-flow`: the field parts round the mark
+
+Streamlines of a steady flow from left to right past a cylinder, the textbook
+figure, with the mark where the cylinder is. The mark, `m = 0.20 s`, ring
+centre on F. Field and haze as 7.1.
+
+- The cylinder's radius `a` is the mark's outer radius plus `0.16 m`. The
+  stream function is `psi = y (1 - a^2 / r^2)`, `y` and `r` measured from F.
+- One line every `22 u` of `psi`, offset by half a step so that no line lies
+  on the axis or on the cylinder. Width `1.2 u`, gold at 34 %.
+- Lines are absent inside `a` and full by `a + 0.03 m`, absent at the two
+  still points on the axis (where the field is flatter than one level per
+  `220 u`), and fade from full strength at `0.35 s` from F to 30 % at `1.3 s`.
+
+### 7.12 `carino-12-ridge`: a range in line
+
+Stacked profiles of one piece of terrain, front ones hiding the ones behind.
+The mark, `m = 0.15 s`, ring centre at `(0.50 W, 0.25 H)`, `0.22 H` in
+portrait. The field's lift is centred on the mark.
+
+- Profiles run the full width, their base lines `18 u` apart from `0.50 H`
+  down to `0.96 H`. Call a profile's place in that span `t`, 0 at the back.
+- A profile rises above its base line by `0.16 s` times a Gaussian across the
+  width (sigma `0.42 s`, centred) times `clamp(0.5 + 1.1 n, 0, 1)`, where `n`
+  is three octaves of noise (seed 11) `0.30 s` wide, sampled at `6 t` along
+  its other axis.
+- Width `1.3 u`, gold, from 20 % at the back to 65 % at the front. Drawn back
+  to front: each profile clears everything below it before it is drawn.
+- All of it fades to 35 % beyond `1.4 s` either side of centre, from `0.5 s`.
+
+### 7.13 `carino-13-wake`: two waves from the two ends
+
+Each end of the C is a source, and their circles cross in front of the mouth
+as two wave trains do. The mark, `m = 0.21 s`, ring centre at `0.36 W`
+(`0.38 W` on a wide canvas) on F's height.
+
+- Sources: the two ends of the mark's centreline, at radius 34.81 and the
+  mouth's half-angle either side of the axis.
+- Round each, circles every `20 u`, width `1.1 u`, gold at 46 %.
+- They are seen only in front of the mouth: a Gaussian in angle about the
+  axis, sigma 27 degrees, falling with distance as `1 / (1 + (r / 0.95 s)^2)`,
+  and absent until `0.10 m` right of the mark's ink, full `0.45 m` further on.
+
+### 7.14 `carino-14-horizon`: the mark over a floor
+
+A floor of square tiles in one-point perspective, and the mark standing over
+its horizon. The horizon is `0.14 s` below F. The mark, `m = 0.20 s`, ring
+centre `0.60 m` above the horizon, on F's vertical. The field's lift is
+centred on the mark.
+
+- With `t` the distance below the horizon and `x` the distance from F's
+  vertical: one set of lines where `x / (0.40 t)` is a whole number, the
+  other where `2.25 s / t` is, so the tiles are square on the floor.
+- Width `1.2 u`, gold at 36 %. A line is left out where its neighbours are
+  closer than about 4 px. The floor fades in over the first `0.10 s` below
+  the horizon and to 25 % beyond `1.5 s` either side, from `0.5 s`.
+- The horizon itself: one line, `1.2 u`, gold at 55 %, Gaussian across the
+  width with sigma `0.70 s`.
+- Light on the horizon: gold, a Gaussian `0.50 s` wide and `0.09 s` tall,
+  centred under the mark, peaking near `#20190d`.
+
+### 7.15 `carino-15-prism`: the Colourful theme, as light
+
+Field `#0e1420`. Three beams leave the mouth, one per identity hue, blue
+uppermost, then purple, then pink. The mark, `m = 0.24 s`, gold, ring centre
+on F (`0.40 W` on an ultrawide, `0.36 W` in portrait).
+
+- Each beam is a Gaussian in angle, sigma 8.5 degrees, at -20, 0 and +20
+  degrees from the axis, so neighbours blend into one fan inside the mouth's
+  88 degrees.
+- It begins `0.10 m` from the ring's centre, is full by `0.46 m`, and falls
+  with distance as `1 / (1 + (r / 0.60 s)^2)`.
+- It is light, so it is added: 24 % of each hue at its brightest.
+
+### 7.16 `carino-16-graph`: the mark on graph paper
+
+The second light design. Field `#eef3fc`, lifted to `#ffffff` by a Gaussian
+of sigma `0.50 s` on F. The mark, `m = 0.26 s`, gold, on F.
+
+- Ruling registered to F and snapped to whole pixels: a line every `20 u` in
+  `#d2dcec` at 60 %, and every fifth in `#7b8aa3` at 40 %. Width `1.0 u`.
+- Absent within `0.62 m` of F and full by `0.90 m`; full strength to `0.55 s`
+  from F and 35 % by `1.30 s`.
 
 ## 8. Files
 

@@ -950,6 +950,143 @@ def d_blueprint(cv):
     cv.meta["scale"] = k
 
 
+# ---- the second set (PROMPT 7.11 to 7.16) -----------------------------------
+def level_lines(cv, g, slope, width):
+    """Coverage of the lines where g is a whole number; slope is |grad g| in
+    levels per pixel, so the distance to the nearest line is in pixels."""
+    d = np.abs(g - np.rint(g)) / np.maximum(slope, 1e-6)
+    return np.clip(0.5 + cv.px(width) / 2 - d, 0, 1)
+
+
+def d_flow(cv):
+    F, s, m = cv.F, cv.s, 0.20 * cv.s
+    r2 = gold_field(cv)
+    r = np.sqrt(r2)
+    cv.add(np.exp(-r2 / (2 * (0.30 * s) ** 2)) * cv.calm, GOLD, 0.0092)
+    # streamlines of a uniform flow past a cylinder: psi = y (1 - a^2 / r^2)
+    a = (RO / 100 + 0.16) * m
+    dx, dy = cv.x - F[0], cv.y - F[1]
+    rr = np.maximum(r2, 1.0)
+    h = 22 * cv.u
+    g = dy * (1 - a * a / rr) / h + 0.5
+    gx = dy * (2 * a * a * dx / (rr * rr)) / h
+    gy = ((1 - a * a / rr) + dy * (2 * a * a * dy / (rr * rr))) / h
+    slope = np.sqrt(gx * gx + gy * gy)
+    cov = level_lines(cv, g, slope, 1.2) * css(0.34, GOLD)
+    cov *= smoothstep(0.0, 1.0 / (220 * cv.u), slope)          # nothing at the two still points
+    cov *= smoothstep(a, a + 0.03 * m, r)
+    cov *= 1 - 0.70 * smoothstep(0.35 * s, 1.30 * s, r)
+    cv.over(cov * cv.calm, GOLD)
+    mc, _ = mark_cov(cv, F[0], F[1], m, "ring")
+    cv.solid(mc, GOLD)
+
+
+def d_ridge(cv):
+    W, H, s, u = cv.W, cv.H, cv.s, cv.u
+    C = (0.5 * W, (0.22 if cv.shape == "portrait" else 0.25) * H)
+    m = 0.15 * s
+    gold_field(cv, C)
+    xs = (cv.x - 0.5 * W) / s
+    zero = np.zeros((1, 1), np.float32)
+    env = np.exp(-(xs / 0.42) ** 2 / 2)
+    top, bottom = 0.50 * H, 0.96 * H
+    n = int(math.ceil((bottom - top) / (18 * u)))
+    w = cv.px(1.3)
+    cov = np.zeros((H, W), np.float32)
+    for i in range(n + 1):                      # back to front: each ridge hides what is behind it
+        t = i / n
+        nz = fbm(xs / 0.30 + 3.7, zero + 6.0 * t, 3, seed=11)
+        f = top + (bottom - top) * t - 0.16 * s * env * np.clip(0.5 + 1.1 * nz, 0.0, 1.0)
+        df = np.gradient(f[0])[None, :]
+        d = (cv.y - f) / np.sqrt(1 + df * df)   # pixels below the ridge line
+        cov *= np.clip(0.5 - d, 0, 1)
+        np.maximum(cov, np.clip(0.5 + w / 2 - np.abs(d), 0, 1) * css(0.20 + 0.45 * t, GOLD), out=cov)
+    side = 1 - 0.65 * smoothstep(0.50, 1.40, np.abs(xs))
+    cv.over(cov * side * cv.calm, GOLD)
+    mc, _ = mark_cov(cv, C[0], C[1], m, "ring")
+    cv.solid(mc, GOLD)
+
+
+def d_wake(cv):
+    s = cv.s
+    F = (0.36 * cv.W, cv.F[1]) if cv.shape != "wide" else (0.38 * cv.W, cv.F[1])
+    m = 0.21 * s
+    gold_field(cv, F)
+    dx, dy = cv.x - F[0], cv.y - F[1]
+    r = np.sqrt(dx * dx + dy * dy)
+    phi = np.arctan2(dy, dx)
+    lam, w = 20 * cv.u, cv.px(1.1)
+    clear = F[0] + (RO / 100 * math.cos(THETA) + 0.10) * m
+    shape = smoothstep(clear, clear + 0.45 * m, cv.x) * np.exp(-(phi / math.radians(27)) ** 2 / 2)
+    shape = shape / (1 + (r / (0.95 * s)) ** 2) * cv.calm
+    for sign in (-1, 1):                        # one family of circles from each end of the C
+        q = cv.dist(F[0] + RC / 100 * m * math.cos(THETA), F[1] + sign * RC / 100 * m * math.sin(THETA))
+        d = np.abs(q - lam * np.rint(q / lam))
+        cv.over(np.clip(0.5 + w / 2 - d, 0, 1) * shape, GOLD, css(0.46, GOLD))
+    mc, _ = mark_cov(cv, F[0], F[1], m, "ring")
+    cv.solid(mc, GOLD)
+
+
+def d_horizon(cv):
+    s, F = cv.s, cv.F
+    m = 0.20 * s
+    yh = F[1] + 0.14 * s
+    C = (F[0], yh - 0.60 * m)
+    gold_field(cv, C)
+    t = cv.y - yh                               # pixels below the horizon
+    dx = cv.x - F[0]
+    ts = np.maximum(t, 0.5)
+    cv.add(np.exp(-((dx / (0.50 * s)) ** 2 + (t / (0.09 * s)) ** 2) / 2) * cv.calm, GOLD, 0.0110)
+
+    def floor(g, slope):                        # lines too close together to draw are left out
+        return level_lines(cv, g, slope, 1.2) * (1 - smoothstep(0.12, 0.30, slope))
+
+    g1 = dx / (0.40 * ts)                       # lines running away from the eye
+    s1 = np.sqrt(1 + (dx / ts) ** 2) / (0.40 * ts)
+    g2 = 2.25 * s / ts                          # lines across, square cells on the floor
+    s2 = 2.25 * s / (ts * ts)
+    cov = np.maximum(floor(g1, s1), floor(g2, s2))
+    cov = cov * smoothstep(0.0, 0.10 * s, t) * (1 - 0.75 * smoothstep(0.50 * s, 1.50 * s, np.abs(dx)))
+    cv.over(cov * cv.calm, GOLD, css(0.36, GOLD))
+    line = np.clip(0.5 + cv.px(1.2) / 2 - np.abs(t), 0, 1) * np.exp(-(dx / (0.70 * s)) ** 2 / 2)
+    cv.over(line * cv.calm, GOLD, css(0.55, GOLD))
+    mc, _ = mark_cov(cv, C[0], C[1], m, "ring")
+    cv.solid(mc, GOLD)
+
+
+def d_prism(cv):
+    s = cv.s
+    F = (0.40 * cv.W, cv.F[1]) if cv.shape == "ultrawide" else ((0.36 * cv.W, cv.F[1]) if cv.shape == "portrait" else cv.F)
+    m = 0.24 * s
+    dx, dy = cv.x - F[0], cv.y - F[1]
+    r = np.sqrt(dx * dx + dy * dy)
+    phi = np.arctan2(dy, dx)
+    fall = smoothstep(0.10 * m, 0.46 * m, r) / (1 + (r / (0.60 * s)) ** 2) * cv.calm
+    for hue, angle in ((BLUE, -20), (PURPLE, 0), (PINK, 20)):
+        beam = np.exp(-((phi - math.radians(angle)) / math.radians(8.5)) ** 2 / 2)
+        cv.add(beam * fall, hue, 0.24)
+    mc, _ = mark_cov(cv, F[0], F[1], m, "ring")
+    cv.solid(mc, GOLD)
+
+
+def d_graph(cv):
+    F, s, m = cv.F, cv.s, 0.26 * cv.s
+    r = cv.dist(*F)
+    v = l2s(cv.img)                                  # blend the light field as the site's CSS does
+    v += (1.0 - v) * np.exp(-(r / (0.50 * s)) ** 2 / 2)[..., None]
+    cv.img[:] = s2l(v)
+    pitch = max(4, int(round(20 * cv.u)))            # whole pixels, so every line is the same line
+    ox, oy = math.floor(F[0]) + 0.5, math.floor(F[1]) + 0.5
+    w = cv.px(1.0)
+    strength = (1 - 0.65 * smoothstep(0.55 * s, 1.30 * s, r)) * smoothstep(0.62 * m, 0.90 * m, r) * cv.calm
+    for p, colour, alpha in ((pitch, "#d2dcec", 0.60), (5 * pitch, "#7b8aa3", 0.40)):
+        gx = np.abs(np.mod(cv.x - ox + p / 2, p) - p / 2)
+        gy = np.abs(np.mod(cv.y - oy + p / 2, p) - p / 2)
+        cv.over(np.clip(0.5 + w / 2 - np.minimum(gx, gy), 0, 1) * strength, colour, alpha)
+    cov, _ = mark_cov(cv, F[0], F[1], m)
+    cv.solid(cov, GOLD)
+
+
 DESIGNS = [
     ("carino-01-sharp-gold", d_sharp_gold, BG, 0.030),
     ("carino-02-lockup", d_lockup, BG, 0.030),
@@ -961,6 +1098,12 @@ DESIGNS = [
     ("carino-08-blueprint", d_blueprint, PAPER, 0.110),
     ("carino-09-aurora", d_aurora, "#0e1420", 0.060),
     ("carino-10-daylight", d_daylight, "#eef3fc", None),
+    ("carino-11-flow", d_flow, BG, 0.030),
+    ("carino-12-ridge", d_ridge, BG, 0.030),
+    ("carino-13-wake", d_wake, BG, 0.030),
+    ("carino-14-horizon", d_horizon, BG, 0.030),
+    ("carino-15-prism", d_prism, "#0e1420", 0.060),
+    ("carino-16-graph", d_graph, "#eef3fc", None),
 ]
 
 
