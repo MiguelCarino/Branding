@@ -114,6 +114,14 @@ recurring gaps and the house rules for them:
 - **Clipboard needs a fallback.** `navigator.clipboard` is absent outside secure
   contexts; guard it and fall back to a `prompt()`/selection copy (see `index.html`).
 
+## Dependencies per platform
+Use: any current browser (Chromium, Firefox or Safari), nothing to install. The
+documents print to PDF from a Chromium-based browser (above).
+Preview locally with `python3 -m http.server` in this folder.
+Tests: Node.js 20+, `node --test tests/*.test.mjs`
+(Fedora `sudo dnf install nodejs`, Debian/Ubuntu `sudo apt install nodejs`,
+Mac `brew install node`, Windows `winget install --id OpenJS.NodeJS.LTS`).
+
 ## Licensing
 
 **Mine — MIT licence.** Everything in this repository *except* the paths
