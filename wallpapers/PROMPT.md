@@ -9,9 +9,9 @@ first, then the code.
 
 ## 1. Task
 
-Produce the Carino Systems desktop wallpaper collection: **sixteen designs,
-each rendered natively at every canvas in section 4**, as deterministic procedural
-images.
+Produce the Carino Systems desktop wallpapers: **twenty-five designs in three
+collections (dark, white and blue, section 3.5), each rendered natively at
+every canvas in section 4**, as deterministic procedural images.
 
 Write code that draws them. Do not use an image-generation model, stock art or
 photographs: the mark's geometry, the hex values and the type cannot survive a
@@ -122,6 +122,36 @@ As measured off the approved banners (`carino-systems_banner_*.png`):
 
 Its ink is 5.48 m wide.
 
+### 3.5 Collections
+
+A design that is line work is drawn three times, once per collection. The
+geometry never changes; only what it is drawn with does. The mark is
+`#eab308` in all three.
+
+| | Dark | White | Blue |
+|---|---|---|---|
+| Field | `#050505` lifted to `#0d0d0d` (section 7) | `#eef3fc` lifted to `#ffffff` by a Gaussian of sigma `0.50 s` on the design's centre | paper `#1b4f8c`, darkened to 80 % toward the corners |
+| Ink (lines) | `#eab308` | `#7b8aa3` | `#ffffff` |
+| Dots and rulings | `#262626` | `#d2dcec` | `#ffffff` at 20 % |
+| "Systems" | `#ffffff` | `#1f1f1f` | `#ffffff` |
+| Pictograms | `#a3a3a3` | `#444746` | `#ffffff` |
+| Small text | `#8a8a8a` | `#5f6368` | `#ffffff` |
+| Glow | gold light, added | none: paper cannot be lit | white light, three times the stated amount |
+| An opacity `a` in section 7 | CSS opacity of gold over black | `min(1, 1.9 a)` of the ink | `min(0.90, 1.5 a)` of the ink |
+
+Every percentage in section 7 is stated for the dark collection, and the
+last row turns it into the other two. Grey ink on white and white ink on
+blue need more coverage than gold on black to carry the same weight.
+
+Two things are not ink. The echo's sheen (7.3) is only in the dark
+collection, and its rings are at 85 % in the other two. The printed C of
+7.7 is the mark, so its dots stay gold: on paper they are solid, radius
+`3.4 u`, over a gold tone of 12 % on white and none on blue.
+
+The designs that are their own colour have no versions: 7.6, 7.8, 7.9,
+7.10, 7.15 and 7.16. That leaves nineteen designs in each of the white and
+blue collections and all twenty-five in the dark one.
+
 ## 4. Canvases and layout system
 
 | Canvas | Shape | Why |
@@ -199,9 +229,9 @@ Must:
   it does in the banners.
 - Leave most of the canvas as quiet field. Only 7.8 fills its frame.
 - Brightness budget, as mean relative luminance of the finished image: Gold
-  designs at most 0.030, Aurora and Prism at most 0.060, Blueprint at most
-  0.110 (its paper alone is 0.077). Daylight and Graph are the two light
-  designs and are at least 0.80.
+  designs at most 0.030, Aurora and Prism at most 0.060, Blueprint and the
+  whole blue collection at most 0.110 (the paper alone is 0.077). Daylight,
+  Graph and the whole white collection are light and are at least 0.80.
 - Text only where a design names it, and only real strings: `Carino Systems`,
   `carino.systems`, the mark's own numbers, the showcase network's own labels.
 
@@ -397,8 +427,10 @@ left corner. The echo of 7.3 in `#7b8aa3` at 85 %, without the sheen or the
 light, and the dot grid of 7.1 in `#d2dcec`. The mark, `m = 0.26 s`, gold,
 ring centre on F.
 
-The first ten are the original set. 7.11 to 7.16 are the second set: the same
-rules, four more Gold designs, one more Colourful and one more light.
+The first ten are the original set. 7.11 to 7.16 are the second set: four
+more Gold designs, one more Colourful and one more light. 7.17 to 7.25 are
+the third: three general ones, three medical (7.20 to 7.22) and three
+telecom (7.23 to 7.25). The same rules hold for all of them.
 
 ### 7.11 `carino-11-flow`: the field parts round the mark
 
@@ -484,13 +516,135 @@ of sigma `0.50 s` on F. The mark, `m = 0.26 s`, gold, on F.
 - Absent within `0.62 m` of F and full by `0.90 m`; full strength to `0.55 s`
   from F and 35 % by `1.30 s`.
 
+### 7.17 `carino-17-dial`: the mark in a bezel
+
+Three graduated rings round the mark, as on a measuring dial, each open at
+the mark's own mouth. The mark, `m = 0.20 s`, ring centre on F. Field and
+haze as 7.1.
+
+- Rings at `0.21 s`, `0.31 s` and `0.43 s`, at strengths 1, 0.70 and 0.45.
+- Each is a circle, `1.2 u`, at 22 %, with ticks standing outward from it: one
+  every 2 degrees, `0.012 s` long, at 34 %, and one every 10 degrees,
+  `0.028 s` long, at 70 %.
+- Nothing is drawn inside the mouth's 88 degrees.
+
+### 7.18 `carino-18-lattice`: isometric paper
+
+Three families of parallel lines, 60 degrees apart, one of them vertical:
+the grid an isometric drawing is made on. The mark, `m = 0.26 s`, on F.
+
+- Lines `46 u` apart, registered to F, `1.1 u`, at 22 %.
+- Absent within `0.62 m` of F and full by `0.90 m`; full strength to
+  `0.40 s` and 20 % by `1.30 s`.
+
+### 7.19 `carino-19-meridian`: the mark over a globe
+
+The top of a sphere rising from the bottom edge, drawn as its meridians and
+parallels. The sphere's radius is `1.10 s`, its top is at `0.66 H` (`0.62 H`
+in portrait) and it is centred across the width. The mark, `m = 0.17 s`,
+ring centre `0.30 s` above the top of the sphere.
+
+- Orthographic. The pole leans 58 degrees from upright toward the eye, so it
+  is seen a little under the limb, with the meridians meeting at it.
+- A meridian and a parallel every 10 degrees, `1.2 u`, at 30 %. A line is
+  left out where its neighbours are closer than about 4 px.
+- The limb: one circle, `1.4 u`, at 60 %.
+- All of it fades to 30 % beyond `1.5 s` either side of centre, from `0.5 s`.
+- Light on the limb: a Gaussian `0.45 s` wide and `0.07 s` tall at its top.
+
+### 7.20 `carino-20-pulse`: medical, one lead
+
+An electrocardiogram on its chart paper, and the mark in the rest between
+two beats. The mark, `m = 0.20 s`, ring centre on F.
+
+- The trace runs the full width on the mark's axis. It stops `0.14 m` short
+  of the mark's ink on the left and starts again `0.14 m` beyond it on the
+  right. Width `1.8 u`, at 85 %, fading to 40 % beyond `1.6 s` from F.
+- One beat every `0.62 s`. With `p` the place in a beat from 0 to 1, the
+  height is a sum of Gaussians: P `+0.10` at 0.20 (sigma 0.030), Q `-0.10`
+  at 0.335 (0.010), R `+1.00` at 0.36 (0.012), S `-0.20` at 0.385 (0.012),
+  T `+0.24` at 0.56 (0.045). Full scale is `0.16 s`. The mark's centre is at
+  `p = 0.90`.
+- The paper: a ruling every `10 u` at half strength and every fifth at full,
+  in the collection's dot colour, `1 u` wide, snapped to whole pixels. It is
+  a band about the axis (Gaussian, sigma `0.17 s`) and absent near the mark
+  as the dot grid of 7.1 is.
+
+### 7.21 `carino-21-helix`: medical, the double helix
+
+A double helix lying across the lower part of the canvas, its axis at
+`0.70 H` (`0.72 H` in portrait). The mark, `m = 0.17 s`, ring centre at
+`(0.50 W, 0.33 H)`, `0.30 H` in portrait. The field's lift is centred on the
+mark.
+
+- Two strands, `y = +/- 0.085 s sin(2 pi x / 0.42 s)`, `1.8 u`. Each runs
+  from 30 % where it is behind to 85 % where it is toward the eye.
+- Ten rungs to the turn, `1.1 u`, at 26 %, each stopping `3 u` short of the
+  strands.
+- All of it fades to 35 % beyond `1.5 s` either side of centre, from `0.5 s`.
+
+### 7.22 `carino-22-series`: medical, an image series
+
+A stack of images, as a study is shown, and the mark as the image on top.
+Nine square frames of side `0.30 s`, corner radius `0.014 s`, `1.3 u`. The
+front one is centred `0.16 s` left of F and `0.11 s` below it; each one
+behind is `0.040 s` further right and `0.028 s` higher.
+
+- The front frame is at 75 % and the last at 15 %, evenly between.
+- Drawn back to front: a frame hides whatever is behind it.
+- The mark, `m = 0.15 s`, centred in the front frame. The field's lift is
+  centred there too.
+
+### 7.23 `carino-23-carrier`: telecom, three ways to carry a signal
+
+Three traces across the lower part of the canvas, at `0.56 H`, `0.70 H` and
+`0.84 H`, each `0.045 s` in amplitude. The mark, `m = 0.15 s`, ring centre at
+`(0.50 W, 0.27 H)`, `0.24 H` in portrait.
+
+- Amplitude modulation: a carrier of wavelength `0.045 s` whose height is
+  `0.55 + 0.45 sin` of a wave `0.60 s` long.
+- Frequency modulation: the same carrier with its phase pushed by
+  `5 sin` of the same long wave.
+- Digital: one bit every `0.09 s`, taken from the noise (seed 5), high or
+  low, with a vertical step wherever two neighbours differ.
+- Width `1.4 u`, at 55 %. All of it fades to 35 % beyond `1.5 s` either side
+  of centre, from `0.5 s`.
+
+### 7.24 `carino-24-cells`: telecom, the cellular grid
+
+Hexagonal cells, flat side up, circumradius `0.105 s`, with the mark in the
+cell at F. The mark, `m = 0.17 s`, ring centre on F.
+
+- Cell edges `1.2 u`, at 30 %.
+- In every cell but the mark's: a tower, a dot of radius `2.4 u` at 80 %, and
+  round it one circle of radius 0.45 of the cell's, at 14 %.
+- A cell is at full strength when its centre is within `0.30 s` of F and at
+  20 % by `1.30 s`.
+
+### 7.25 `carino-25-constellation`: telecom, 256-QAM
+
+The constellation diagram of a 256-QAM signal: sixteen by sixteen ideal
+points `0.050 s` apart, centred on F, and what a receiver sees round each.
+The mark, `m = 0.20 s`, ring centre on F.
+
+- Round every ideal point, six received symbols: dots of radius `1.5 u` at
+  75 %, each displaced by up to `0.012 s` in a direction and by an amount
+  taken from the noise (seeds 31 to 36).
+- Points nearer than `0.80 m` to F are left out.
+- The two axes through F, `1.1 u`, at 22 %, as long as the diagram, absent
+  near the mark as the dot grid of 7.1 is.
+
 ## 8. Files
 
 - `out/<W>x<H>/carino-NN-name.png`: 8-bit RGB PNG, no alpha, an `sRGB` chunk,
-  no text metadata.
+  no text metadata. That is the dark collection; the other two are
+  `carino-white-NN-name.png` and `carino-blue-NN-name.png`, the number and
+  the name being the design's.
 - `out/manifest.json`: for each file its size, SHA-256, mean luminance and
   where its mark is.
-- `out/preview.jpg` and `out/preview-portrait.jpg`: numbered contact sheets.
+- `out/preview.jpg` and `out/preview-portrait.jpg`: numbered contact sheets
+  of the dark collection; `preview-white*.jpg` and `preview-blue*.jpg` of the
+  other two.
 
 ## 9. Acceptance checks
 
