@@ -58,7 +58,7 @@ PALETTE = ["#4285f4", "#ea4335", "#34a853", "#fbbc04"]
 # removing one does not shift the colours of every mark after it.
 RETIRED = {"multiweb", "media", "metadata"}   # MultiWeb, deleted 2026-10-29; Media+Metadata merged into Files 2026-10-31
 # Stems added after the colour order was fixed: a set start instead of a sorted slot, so adding one recolours nothing else.
-LATE = {"files": 0, "atrium": 1, "cerberus": 2, "tm": 0, "donate": 1, "shop": 2, "support": 0}
+LATE = {"files": 0, "atrium": 1, "cerberus": 2, "tm": 0, "donate": 1, "shop": 2, "support": 0, "url": 1}
 
 BARE_C = ('<path d="M 81.07 25.82 A 34.81 34.81 0 1 0 81.07 74.18" fill="none" '
           f'stroke="{GOLD}" stroke-width="16.38" stroke-linecap="butt"/>')
@@ -119,6 +119,8 @@ P = {
  "tm":        '<path d="M2 4.5h9v3H8V19H5V7.5H2z" fill="{F}" stroke="none"/><path d="M13.5 18.5V6l4 6.5 4-6.5v12.5"/>',
  "time":      '<circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l4 2.5"/>',
  "topo":      '<path d="M12 5L5 18h14z"/><circle cx="12" cy="5" r="3" fill="{F}"/><circle cx="5" cy="18" r="3" fill="{F}"/><circle cx="19" cy="18" r="3" fill="{F}"/>',
+ "url":       '<g transform="rotate(-45 12 12)"><rect x="1.5" y="8" width="12.5" height="8" rx="4"/>'   # two links of a chain: url.carino.systems
+              '<rect x="10" y="8" width="12.5" height="8" rx="4"/></g>',
  "tv":        '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 3v14M2 10h20M8 21h8"/>',
  "vitae":     '<rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="9" r="3" fill="{F}" stroke="none"/><path d="M7.5 17.5a4.5 4.5 0 0 1 9 0z" fill="{F}"/>',
 }
@@ -177,6 +179,7 @@ MARKS = [
  ("tm",           "Carino TM"),
  ("topo",         "Carino Topo"),
  ("tv",           "Carino TV"),
+ ("url",          "Carino short links"),
  ("vitae",        "Carino Vitae"),
 ]
 
