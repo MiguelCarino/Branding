@@ -3,6 +3,14 @@
 
     make_meet.py                 every background at every canvas -> out/meet/<W>x<H>/
     make_meet.py --size 1280x720 one canvas instead (repeatable)
+    make_meet.py --mirrored      only the mirrored copies -> out/meet-mirrored/<W>x<H>/
+
+Mirrored copies are flipped left to right, text included. Use one only if
+the people on the call (not your own preview) see the logo backwards: Google
+Meet, Zoom and Teams flip only your self-view, so with them the normal image
+is right and a mirrored one would reach everyone else backwards. Some webcam
+apps and virtual cameras (OBS with a mirror filter, some vendor utilities)
+do flip what they send; those need the mirrored copy.
 
 Canvases: Meet's own 16:9 (1280x720 to 3840x2160), 4:3 and 16:10 laptops and
 tablets, ultrawides, and phones held upright or sideways (Meet on Android and
@@ -40,6 +48,7 @@ import make_wallpapers as W    # noqa: E402
 from make_wallpapers import Canvas, Text, MONO, GOLD, PALETTES, smoothstep   # noqa: E402
 
 OUT = os.path.join(W.OUT, "meet")
+OUT_MIRRORED = os.path.join(W.OUT, "meet-mirrored")
 
 # every canvas the desktop set has, plus what calls, laptops, tablets and phones use
 CANVASES = [
@@ -167,16 +176,22 @@ def render(fn, pal, w, h, seed):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--size", action="append", default=[], help="WxH; repeatable (default: every canvas)")
+    ap.add_argument("--mirrored", action="store_true", help="only the mirrored copies")
     ap.add_argument("--out", default=OUT)
+    ap.add_argument("--out-mirrored", default=OUT_MIRRORED)
     args = ap.parse_args()
     sizes = [tuple(int(v) for v in s.lower().split("x")) for s in args.size] or CANVASES
     for w, h in sizes:
         for pal in ("dark", "blue", "white"):
             for name, fn in DESIGNS:
                 stem = f"carino-meet-{name}" if pal == "dark" else f"carino-meet-{pal}-{name}"
-                path = os.path.join(args.out, f"{w}x{h}", stem + ".png")
-                W.save(render(fn, pal, w, h, f"{stem}:{w}x{h}"), path)
-                print(path, flush=True)
+                img = render(fn, pal, w, h, f"{stem}:{w}x{h}")
+                outs = [] if args.mirrored else [(os.path.join(args.out, f"{w}x{h}", stem + ".png"), img)]
+                outs.append((os.path.join(args.out_mirrored, f"{w}x{h}", stem + "-mirrored.png"),
+                             np.ascontiguousarray(img[:, ::-1])))
+                for path, a in outs:
+                    W.save(a, path)
+                    print(path, flush=True)
 
 
 if __name__ == "__main__":
