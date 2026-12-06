@@ -82,6 +82,8 @@ Two, and nothing else: at 900px and below a workspace rail becomes a drawer; at
 | body font | IBM Plex Sans |
 | mono font | IBM Plex Mono |
 
+A summary. The full rules are in [DESIGN.md](DESIGN.md); where they differ, the values in `carino-ui.css` win.
+
 ## Navbar
 The canonical navbar ships as two self-injecting, CDN-free local files —
 `carino-navbar.js` (include with `<script src="carino-navbar.js" data-app="Branding" defer>`)
