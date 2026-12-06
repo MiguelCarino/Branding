@@ -77,7 +77,7 @@ Two, and nothing else: at 900px and below a workspace rail becomes a drawer; at
 | accent (Sharp Gold) | `#eab308` |
 | background | `#050505` |
 | border | `#262626` |
-| text / secondary / muted | `#ffffff` / `#a3a3a3` / `#666666` |
+| text / secondary / muted | `#ffffff` / `#a3a3a3` / `#8a8a8a` |
 | display font | Red Hat Display (900, uppercase) |
 | body font | IBM Plex Sans |
 | mono font | IBM Plex Mono |
