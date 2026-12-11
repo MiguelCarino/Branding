@@ -68,9 +68,7 @@ BARE_C = ('<path d="M 81.07 25.82 A 34.81 34.81 0 1 0 81.07 74.18" fill="none" '
 # Everything else is stroked by the enclosing group.
 P = {
  "aldis":     '<circle cx="8.5" cy="12" r="5.5" fill="{F}" stroke="none"/><path d="M17 6.5l4-2M17.5 12h4.5M17 17.5l4 2"/>',
- "awards":    '<path d="M6.5 3.5h11v4.5a5.5 5.5 0 0 1-11 0z" fill="{F}"/>'   # a trophy: awards.carino.systems
-              '<path d="M6.5 5h-3v2a4 4 0 0 0 4 4M17.5 5h3v2a4 4 0 0 1-4 4M12 13.5v4"/>'
-              '<rect x="7.5" y="17.5" width="9" height="3.5" rx="1" fill="{F}"/>',
+ "awards":    '<path d="M12 2.95L14.53 9.47L21.51 9.86L16.09 14.28L17.88 21.04L12 17.25L6.12 21.04L7.91 14.28L2.49 9.86L9.47 9.47z" fill="{F}"/>',   # a star: awards.carino.systems
  "atrium":    '<rect x="2.5" y="3.5" width="19" height="14" rx="2"/><path d="M2.5 7.5h19" /><rect x="5.5" y="10.5" width="6" height="4" rx=".8" fill="{F}" stroke="none"/><path d="M8 21h8M12 17.5V21"/>',
  "asobi":     '<path d="M12 2.5l6.5 3.5 2 15.5h-17L5.5 6z" fill="{F}"/>',
  "branding":  '<path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-.8 2-1.8 0-1.2-1-1.6-1-2.7 0-1 .9-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/>'
