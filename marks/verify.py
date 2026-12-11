@@ -10,6 +10,7 @@ SRC = os.path.join(GH, "Branding/marks")
 
 SITES = {
  "Aldis-Lamp/index.html": "aldis",        "Asobi/index.html": "asobi",
+ "Awards/web/index.html": "awards",
  "Branding/index.html": "branding",       "Carino-DICOM/docs/index.html": "dicom",
  "Carino-Systems/index.html": "carino",   "Compass/index.html": "compass",
  "Currency/index.html": "currency",       "Custom-Images/docs/index.html": "images",

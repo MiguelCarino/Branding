@@ -58,7 +58,7 @@ PALETTE = ["#4285f4", "#ea4335", "#34a853", "#fbbc04"]
 # removing one does not shift the colours of every mark after it.
 RETIRED = {"multiweb", "media", "metadata"}   # MultiWeb, deleted 2026-10-29; Media+Metadata merged into Files 2026-10-31
 # Stems added after the colour order was fixed: a set start instead of a sorted slot, so adding one recolours nothing else.
-LATE = {"files": 0, "atrium": 1, "cerberus": 2, "tm": 0, "donate": 1, "shop": 2, "support": 0, "url": 1}
+LATE = {"files": 0, "atrium": 1, "cerberus": 2, "tm": 0, "donate": 1, "shop": 2, "support": 0, "url": 1, "awards": 3}
 
 BARE_C = ('<path d="M 81.07 25.82 A 34.81 34.81 0 1 0 81.07 74.18" fill="none" '
           f'stroke="{GOLD}" stroke-width="16.38" stroke-linecap="butt"/>')
@@ -68,6 +68,9 @@ BARE_C = ('<path d="M 81.07 25.82 A 34.81 34.81 0 1 0 81.07 74.18" fill="none" '
 # Everything else is stroked by the enclosing group.
 P = {
  "aldis":     '<circle cx="8.5" cy="12" r="5.5" fill="{F}" stroke="none"/><path d="M17 6.5l4-2M17.5 12h4.5M17 17.5l4 2"/>',
+ "awards":    '<path d="M6.5 3.5h11v4.5a5.5 5.5 0 0 1-11 0z" fill="{F}"/>'   # a trophy: awards.carino.systems
+              '<path d="M6.5 5h-3v2a4 4 0 0 0 4 4M17.5 5h3v2a4 4 0 0 1-4 4M12 13.5v4"/>'
+              '<rect x="7.5" y="17.5" width="9" height="3.5" rx="1" fill="{F}"/>',
  "atrium":    '<rect x="2.5" y="3.5" width="19" height="14" rx="2"/><path d="M2.5 7.5h19" /><rect x="5.5" y="10.5" width="6" height="4" rx=".8" fill="{F}" stroke="none"/><path d="M8 21h8M12 17.5V21"/>',
  "asobi":     '<path d="M12 2.5l6.5 3.5 2 15.5h-17L5.5 6z" fill="{F}"/>',
  "branding":  '<path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-.8 2-1.8 0-1.2-1-1.6-1-2.7 0-1 .9-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/>'
@@ -139,6 +142,7 @@ MARKS = [
  ("aldis",        "Carino Aldis Lamp"),
  ("asobi",        "Carino Asobi"),
  ("atrium",       "Carino Atrium"),
+ ("awards",       "Carino Awards"),
  ("branding",     "Carino Branding"),
  ("cerberus",     "Carino Cerberus"),
  ("compass",      "Carino Compass"),
