@@ -335,7 +335,7 @@
             '  <p class="intro">' + esc(m.intro) + '</p>\n' +
             '  <div class="topo">' + svg + '</div>\n' +
             '  <div class="legend">' + legend + '<span class="src">Carino Topo · topo.carino.systems</span></div>\n' +
-            '  <div class="feat" style="margin-top:20px" data-last-map>' + scen + '</div>\n' +
+            '  <div class="feat" style="margin-top:16px" data-last-map>' + scen + '</div>\n' +
             pageFoot(c, doc, n, total) + '\n' +
             '</section>\n';
     }
