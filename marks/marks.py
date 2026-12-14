@@ -58,7 +58,7 @@ PALETTE = ["#4285f4", "#ea4335", "#34a853", "#fbbc04"]
 # removing one does not shift the colours of every mark after it.
 RETIRED = {"multiweb", "media", "metadata"}   # MultiWeb, deleted 2026-10-29; Media+Metadata merged into Files 2026-10-31
 # Stems added after the colour order was fixed: a set start instead of a sorted slot, so adding one recolours nothing else.
-LATE = {"files": 0, "atrium": 1, "cerberus": 2, "tm": 0, "donate": 1, "shop": 2, "support": 0, "url": 1, "awards": 3}
+LATE = {"files": 0, "atrium": 1, "cerberus": 2, "tm": 0, "donate": 1, "shop": 2, "support": 0, "url": 1, "awards": 3, "musubi": 0}
 
 BARE_C = ('<path d="M 81.07 25.82 A 34.81 34.81 0 1 0 81.07 74.18" fill="none" '
           f'stroke="{GOLD}" stroke-width="16.38" stroke-linecap="butt"/>')
@@ -98,6 +98,8 @@ P = {
  "law":       '<path d="M3 8.5L12 3l9 5.5z" fill="{F}"/><path d="M6 11.5V18M12 11.5V18M18 11.5V18M3 21h18"/>',
  "learn":     '<path d="M2 9.5l10-5.5 10 5.5-10 5.5z" fill="{F}"/><path d="M6 12.5v4.5c3 2.5 9 2.5 12 0v-4.5"/>',
  "music":     '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3" fill="{F}"/><circle cx="17" cy="16" r="3" fill="{F}"/>',
+ "musubi":    '<path d="M10 9.7C7 5.1 2.5 1.9 2.5 5.9v7.2c0 3.6 4.6.9 7.5-2.2zM14 9.7c3-4.6 7.5-7.8 7.5-3.8v7.2c0 3.6-4.6.9-7.5-2.2z"/>'   # a bow: musubi, "to tie" (musubi.carino.systems)
+              '<path d="M10.6 14L7 20M13.4 14L17 20"/><rect x="9.6" y="8.1" width="4.8" height="6.4" rx="1.6" fill="{F}"/>',
  "netplan":   '<path d="M4 5h16v11h-3.5v3.5h-9V16H4z"/><path d="M8.5 8.5v3.5M12 8.5v3.5M15.5 8.5v3.5"/>',
  "offline":   '<path d="M8 19h9.5a3.5 3.5 0 0 0 1.4-6.7M15.6 7.6A6 6 0 0 0 6.2 10.2 4.5 4.5 0 0 0 5 19"/><path d="M3 3l18 18"/>',
  "password":  '<circle cx="8" cy="16" r="5" fill="{F}"/><path d="M11.5 12.5L20.5 3.5M17 7l3 3"/>',
@@ -163,6 +165,7 @@ MARKS = [
  ("law",          "Carino Law"),
  ("learn",        "Carino Learn"),
  ("music",        "Carino Music"),
+ ("musubi",       "Carino Musubi"),
  ("netplan",      "Carino Netplan"),
  ("offline",      "Carino Offline"),
  ("password",     "Carino Password"),

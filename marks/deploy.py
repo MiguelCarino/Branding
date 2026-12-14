@@ -45,6 +45,9 @@ T = {
  "law":      (["Law/logo.svg"], ["Law/logo.webp"]),
  "learn":    (["Learn/logo.svg"], ["Learn/logo.webp"]),
  "music":    (["MusicGrid/assets/images/logo.svg"], ["MusicGrid/assets/images/logo.webp"]),
+ # musubi: the product page (site/, an svg favicon, no webp) and the app's own icon.svg, which is its favicon, its
+ # PWA icon and the mark in its bar. The desktop shell's src-tauri/icons/*.png are rendered from it, not copied here.
+ "musubi":   (["Musubi/site/logo.svg", "Musubi/icon.svg"], []),
  "netplan":  (["NetplanConfig/logo.svg"], ["NetplanConfig/logo.webp"]),
  "offline":  (["Offline/logo.svg"], ["Offline/logo.webp"]),
  "password": (["Password/logo.svg"], ["Password/logo.webp"]),
@@ -84,6 +87,10 @@ for stem, (svgs, _) in T.items():
         svgs.append(f"{PROFILE}/{stem}.svg")
 
 
+# Glyphs a site keeps for itself (the hub's are found above).
+GLYPHS.append(("musubi-glyph.svg", "Musubi/site/mark-glyph.svg"))
+
+
 # PNG icons are re-rendered from the stem's svg at the file's own size rather
 # than copied: there is no .png source here. Fiscal ships a 180x180
 # apple-touch-icon.png, which verify.py checks the same way.
@@ -118,6 +125,7 @@ COLOR = {"software": ["SoftwareCatalog/assets/images/logo-color.svg"],
          "law": ["Law/logo-color.svg"],
          "learn": ["Learn/logo-color.svg"],
          "music": ["MusicGrid/assets/images/logo-color.svg"],
+         "musubi": ["Musubi/site/logo-color.svg"],
          "netplan": ["NetplanConfig/logo-color.svg"],
          "password": ["Password/logo-color.svg"],
          "ping": ["Ping/logo-color.svg"],
