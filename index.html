@@ -32,6 +32,7 @@
        (shared across *.carino.systems) > localStorage > Gold & Black. -->
   <meta name="theme-color" content="#050505" id="carinoThemeColor">
   <script>
+  // @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&dn=expat.txt Expat
   (function () {
     var d = document.documentElement, t = null;
     function pick(v) { return v === 'gold' ? 'gold' : (v === 'color' || v === 'colour') ? 'color' : null; }
@@ -44,6 +45,7 @@
     var meta = document.getElementById('carinoThemeColor');
     if (meta) meta.content = t === 'gold' ? '#050505' : (dark ? '#0e1420' : '#eef3fc');
   })();
+  // @license-end
   </script>
   <link rel="icon" type="image/webp" href="logo.webp">
   <link rel="stylesheet" href="fonts/carino-fonts.css">
@@ -920,16 +922,16 @@
             </div>
           </div>
         </div>
-        <div class="news-feed" style="margin-top:14px;">
-          <a class="news-item pos" href="#" onclick="return false;">
+        <div class="news-feed" id="newsDemo" style="margin-top:14px;">
+          <a class="news-item pos" href="#">
             <div class="news-title" data-i18n>ECB holds rates steady as euro-area inflation cools toward target</div>
             <div class="news-src"><span>reuters.com</span><span class="news-tone">+2.4</span></div>
           </a>
-          <a class="news-item neg" href="#" onclick="return false;">
+          <a class="news-item neg" href="#">
             <div class="news-title" data-i18n>Brazilian real slides to multi-month low on fiscal worries</div>
             <div class="news-src"><span>ft.com</span><span class="news-tone">−3.1</span></div>
           </a>
-          <a class="news-item" href="#" onclick="return false;">
+          <a class="news-item" href="#">
             <div class="news-title" data-i18n>Copper exports climb as demand outlook steadies</div>
             <div class="news-src"><span>bloomberg.com</span><span>28 Jun</span></div>
           </a>
@@ -1400,6 +1402,10 @@
 
 
   <!-- The canonical self-injecting navbar + clock (local copies, no CDN). -->
+  <!-- The navbar's About window shows this in its Licence tab. -->
+  <div data-carino-licence hidden>
+    <p class="cn-third"><span data-i18n>JavaScript: every script this page runs is free software, listed with its licence and source for GNU LibreJS.</span> <a href="jslicense.html" rel="jslicense">jslicense.html</a></p>
+  </div>
   <script src="carino-navbar.js" data-app="Branding" data-repo="Branding" data-license="MIT" defer></script>
   <!-- The theme switch: the Branding mark, left of the navbar's "Carino". -->
   <script src="carino-theme.js" data-mark="marks/branding.svg" data-mark-color="marks/branding-color.svg" defer></script>
@@ -1418,6 +1424,7 @@
   <script src="branding-export.js" defer></script>
 
   <script>
+    // @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&dn=expat.txt Expat
     // i18n bridge — i18n.js is deferred, so window.t only exists once this
     // inline script has already run; resolve it lazily at call time.
     const TT = (s) => (window.t ? window.t(s) : s);
@@ -1986,6 +1993,13 @@
       fchipsUpdate();
     });
     fchipsUpdate();
+
+    // ---- news feed ----
+    // The sample items stay real links (focus ring, hover, cursor as in an app),
+    // but go nowhere: the click is cancelled here, not by an inline onclick.
+    document.getElementById("newsDemo").addEventListener("click", (e) => {
+      if (e.target.closest(".news-item")) e.preventDefault();
+    });
 
     // ---- dropzone live states ----
     const dz = document.getElementById("dzLive");
@@ -2713,6 +2727,7 @@ ${THEME_HEAD}
       diagTheme();
       if (window.brandingPdfPreview) window.brandingPdfPreview.relocalize();
     };
+    // @license-end
   </script>
 </body>
 </html>
