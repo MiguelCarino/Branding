@@ -667,7 +667,10 @@
                 // clipped by it, so only the box is measured, not the drawing's own parts.
                 if (el.closest('.watermark') || (el.closest('.topo') && !el.classList.contains('topo'))) return;
                 var b = el.getBoundingClientRect();
-                if (b.right > box.right - 60 || el.scrollWidth > el.clientWidth + 1) {
+                // Overflow inside a box is measured only for elements that have one: an inline element's
+                // clientWidth is 0, and Firefox still gives it a scrollWidth, which read as "wider than the page".
+                var spills = el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 1;
+                if (b.right > box.right - 60 || spills) {
                     var p = fieldOf(el);
                     if (p && wide.indexOf(p) < 0) wide.push(p);
                     else if (!p) wide.push(String(el.className && el.className.baseVal != null ? el.className.baseVal : el.className) || el.tagName);
