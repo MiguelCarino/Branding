@@ -2,8 +2,8 @@
 
 Every site in the fleet wears the hub's gold `C`. The hub keeps its bowl empty —
 that is what makes it the parent — and every tool's bowl holds one pictogram of
-the job it does: a key for Password, an eye for Retina, a clock for Time. 39 in
-all: 38 tools plus the hub.
+the job it does: a key for Password, an eye for Retina, a clock for Time. 49 in
+all: 48 tools plus the hub.
 
 `marks.py` draws all of them. Run it and it rewrites, for every site:
 
@@ -45,8 +45,9 @@ reads as a hairline.
 
 * **As few parts as the idea allows** — most are two or three.
 * **At least one solid shape in each.** Lines alone dissolve at 16px; a solid
-  shape keeps a silhouette. Hash, DICOM and Offline are the line-only exceptions,
-  because a fingerprint, a pulse and a crossed-out cloud have no solid form.
+  shape keeps a silhouette. Hash, DICOM, Offline and Report are the line-only
+  exceptions, because a fingerprint, a pulse, a crossed-out cloud and a check have
+  no solid form. Report's check is drawn at stroke 4.2 instead of 3 to hold at 16px.
 * **Drawn here from primitives**, not copied from an icon set.
 * **The mark is for a dock, a hero or a share card; the glyph for anything
   text-sized.** Under about 32px the pictogram inside the ring gets small and

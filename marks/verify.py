@@ -26,6 +26,7 @@ SITES = {
  "MusicGrid/index.html": "music",       "Musubi/site/index.html": "musubi",
  "NetplanConfig/index.html": "netplan",   "Offline/index.html": "offline",
  "Password/index.html": "password",       "Quote/index.html": "quote",
+ "Report/index.html": "report",
  "Ping/index.html": "ping",               "Stocks/index.html": "stocks",
  "Retina/index.html": "retina",           "SimpleSetup/index.html": "setup",
  "SoftwareCatalog/index.html": "software","SyncSubsStudio/index.html": "subs",
