@@ -91,7 +91,7 @@ P = {
  "font":      '<path d="M12 22L5.5 12.5 8 4h8l2.5 8.5z"/><path d="M12 22v-8"/><circle cx="12" cy="12" r="1.8" fill="{F}" stroke="none"/>',
  "hardware":  '<rect x="6" y="6" width="12" height="12" rx="1.5" fill="{F}"/><path d="M9.5 2v4M14.5 2v4M9.5 18v4M14.5 18v4M2 9.5h4M2 14.5h4M18 9.5h4M18 14.5h4"/>',
  "hash":      '<path d="M5 16V10a7 7 0 0 1 14 0v6M8.5 21V11a3.5 3.5 0 0 1 7 0v10M12 11v10"/>',
- "images":    '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="{F}" stroke="none"/>',
+ "images":    '<path d="M12 2.5l9.5 4.75-9.5 4.75-9.5-4.75z" fill="{F}"/><path d="M2.5 12.25l9.5 4.75 9.5-4.75"/><path d="M2.5 17l9.5 4.75L21.5 17"/>',   # stacked layers: an image is built in layers (was a disc)
  "jellyfish": '<path d="M3.5 12a8.5 8.5 0 0 1 17 0z" fill="{F}"/><path d="M7.5 12c0 3-1.5 5-1.5 9M12 12v9M16.5 12c0 3 1.5 5 1.5 9"/>',
  "kanban":    '<rect x="2.5" y="3" width="4.8" height="12" rx="1" fill="{F}" stroke="none"/><rect x="9.6" y="3" width="4.8" height="18" rx="1" fill="{F}" stroke="none"/>'
               '<rect x="16.7" y="3" width="4.8" height="8" rx="1" fill="{F}" stroke="none"/>',
