@@ -45,9 +45,9 @@ T = {
  "law":      (["Law/logo.svg"], ["Law/logo.webp"]),
  "learn":    (["Learn/logo.svg"], ["Learn/logo.webp"]),
  "music":    (["MusicGrid/assets/images/logo.svg"], ["MusicGrid/assets/images/logo.webp"]),
- # clinic (Carino Clinic, the Musubi repo until it is renamed): the product page (site/, an svg favicon, no webp) and the app's own icon.svg, which is its favicon, its
+ # clinic (Carino Clinic, once Musubi): the product page (site/, an svg favicon, no webp) and the app's own icon.svg, which is its favicon, its
  # PWA icon and the mark in its bar. The desktop shell's src-tauri/icons/*.png are rendered from it, not copied here.
- "clinic":   (["Musubi/site/logo.svg", "Musubi/icon.svg"], []),
+ "clinic":   (["Clinic/site/logo.svg", "Clinic/icon.svg"], []),
  "netplan":  (["NetplanConfig/logo.svg"], ["NetplanConfig/logo.webp"]),
  "offline":  (["Offline/logo.svg"], ["Offline/logo.webp"]),
  "password": (["Password/logo.svg"], ["Password/logo.webp"]),
@@ -88,7 +88,7 @@ for stem, (svgs, _) in T.items():
 
 
 # Glyphs a site keeps for itself (the hub's are found above).
-GLYPHS.append(("clinic-glyph.svg", "Musubi/site/mark-glyph.svg"))
+GLYPHS.append(("clinic-glyph.svg", "Clinic/site/mark-glyph.svg"))
 
 
 # PNG icons are re-rendered from the stem's svg at the file's own size rather
@@ -125,7 +125,7 @@ COLOR = {"software": ["SoftwareCatalog/assets/images/logo-color.svg"],
          "law": ["Law/logo-color.svg"],
          "learn": ["Learn/logo-color.svg"],
          "music": ["MusicGrid/assets/images/logo-color.svg"],
-         "clinic": ["Musubi/site/logo-color.svg"],
+         "clinic": ["Clinic/site/logo-color.svg"],
          "netplan": ["NetplanConfig/logo-color.svg"],
          "password": ["Password/logo-color.svg"],
          "ping": ["Ping/logo-color.svg"],
