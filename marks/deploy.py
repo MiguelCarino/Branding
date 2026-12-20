@@ -53,6 +53,7 @@ T = {
  "password": (["Password/logo.svg"], ["Password/logo.webp"]),
  "ping":     (["Ping/logo.svg"], ["Ping/logo.webp"]),
  "quote":    (["Quote/logo.svg"], ["Quote/logo.webp"]),
+ "report":   (["Report/logo.svg"], ["Report/logo.webp"]),
  "retina":   (["Retina/logo.svg", "Retina/desktop/assets/logo.svg"], ["Retina/logo.webp"]),
  "setup":    (["SimpleSetup/logo.svg"], ["SimpleSetup/logo.webp"]),
  "software": (["SoftwareCatalog/assets/images/logo.svg"],
@@ -92,9 +93,9 @@ GLYPHS.append(("musubi-glyph.svg", "Musubi/site/mark-glyph.svg"))
 
 
 # PNG icons are re-rendered from the stem's svg at the file's own size rather
-# than copied: there is no .png source here. Fiscal ships a 180x180
+# than copied: there is no .png source here. Fiscal and Report ship a 180x180
 # apple-touch-icon.png, which verify.py checks the same way.
-PNG = {"fiscal": ["Fiscal/apple-touch-icon.png"]}
+PNG = {"fiscal": ["Fiscal/apple-touch-icon.png"], "report": ["Report/apple-touch-icon.png"]}
 
 # The colour marks (<stem>-color.svg), only where a page has asked for one.
 # Never a favicon: verify.py holds every favicon to the gold mark.
@@ -130,6 +131,7 @@ COLOR = {"software": ["SoftwareCatalog/assets/images/logo-color.svg"],
          "password": ["Password/logo-color.svg"],
          "ping": ["Ping/logo-color.svg"],
          "quote": ["Quote/logo-color.svg"],
+         "report": ["Report/logo-color.svg"],
          "retina": ["Retina/logo-color.svg"],
          "stocks": ["Stocks/logo-color.svg"],
          "subs": ["SyncSubsStudio/logo-color.svg"],
