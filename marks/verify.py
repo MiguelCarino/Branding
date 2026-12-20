@@ -23,7 +23,7 @@ SITES = {
  "Law/index.html": "law",                 "Learn/index.html": "learn",
  "Donate/index.html": "donate",
  "Files/index.html": "files",
- "MusicGrid/index.html": "music",       "Musubi/site/index.html": "musubi",
+ "MusicGrid/index.html": "music",       "Clinic/site/index.html": "clinic",
  "NetplanConfig/index.html": "netplan",   "Offline/index.html": "offline",
  "Password/index.html": "password",       "Quote/index.html": "quote",
  "Report/index.html": "report",
