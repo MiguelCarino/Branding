@@ -58,7 +58,7 @@ PALETTE = ["#4285f4", "#ea4335", "#34a853", "#fbbc04"]
 # removing one does not shift the colours of every mark after it.
 RETIRED = {"multiweb", "media", "metadata"}   # MultiWeb, deleted 2026-10-29; Media+Metadata merged into Files 2026-10-31
 # Stems added after the colour order was fixed: a set start instead of a sorted slot, so adding one recolours nothing else.
-LATE = {"files": 0, "atrium": 1, "cerberus": 2, "tm": 0, "donate": 1, "shop": 2, "support": 0, "url": 1, "awards": 3, "clinic": 0}
+LATE = {"files": 0, "atrium": 1, "cerberus": 2, "tm": 0, "donate": 1, "shop": 2, "support": 0, "url": 1, "awards": 3, "clinic": 0, "report": 0}
 
 BARE_C = ('<path d="M 81.07 25.82 A 34.81 34.81 0 1 0 81.07 74.18" fill="none" '
           f'stroke="{GOLD}" stroke-width="16.38" stroke-linecap="butt"/>')
@@ -92,7 +92,7 @@ P = {
  "font":      '<path d="M12 22L5.5 12.5 8 4h8l2.5 8.5z"/><path d="M12 22v-8"/><circle cx="12" cy="12" r="1.8" fill="{F}" stroke="none"/>',
  "hardware":  '<rect x="6" y="6" width="12" height="12" rx="1.5" fill="{F}"/><path d="M9.5 2v4M14.5 2v4M9.5 18v4M14.5 18v4M2 9.5h4M2 14.5h4M18 9.5h4M18 14.5h4"/>',
  "hash":      '<path d="M5 16V10a7 7 0 0 1 14 0v6M8.5 21V11a3.5 3.5 0 0 1 7 0v10M12 11v10"/>',
- "images":    '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="{F}" stroke="none"/>',
+ "images":    '<path d="M12 2.5l9.5 4.75-9.5 4.75-9.5-4.75z" fill="{F}"/><path d="M2.5 12.25l9.5 4.75 9.5-4.75"/><path d="M2.5 17l9.5 4.75L21.5 17"/>',   # stacked layers: an image is built in layers (was a disc)
  "jellyfish": '<path d="M3.5 12a8.5 8.5 0 0 1 17 0z" fill="{F}"/><path d="M7.5 12c0 3-1.5 5-1.5 9M12 12v9M16.5 12c0 3 1.5 5 1.5 9"/>',
  "kanban":    '<rect x="2.5" y="3" width="4.8" height="12" rx="1" fill="{F}" stroke="none"/><rect x="9.6" y="3" width="4.8" height="18" rx="1" fill="{F}" stroke="none"/>'
               '<rect x="16.7" y="3" width="4.8" height="8" rx="1" fill="{F}" stroke="none"/>',
@@ -106,6 +106,7 @@ P = {
               '<path d="M16.24 7.76a6 6 0 0 1 0 8.48M7.76 16.24a6 6 0 0 1 0-8.48"/>'
               '<path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 19.07a10 10 0 0 1 0-14.14"/>',
  "quote":     '<path d="M5 3h14v18l-2.33-1.5L14.33 21 12 19.5 9.67 21 7.33 19.5 5 21z"/><path d="M9 9h6M9 13.5h6"/>',
+ "report":    '<path d="M3.5 12.5l5.5 5.5L20.5 6" stroke-width="4.2"/>',   # approved: report.carino.systems; line-only, drawn heavier to hold at 16px
  "retina":    '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3.8" fill="{F}" stroke="none"/>',
  "setup":     '<g transform="translate(2.2 1.6)"><path d="M14.5 3.2a5 5 0 0 0-5.3 6.6L3.6 15.4a2 2 0 0 0 2.8 2.8l5.6-5.6a5 5 0 0 0 6.6-5.3l-2.9 2.9-2.8-.8-.8-2.8z" fill="{F}"/></g>',
  "shop":      '<path d="M4.5 8.5h15l-1.3 12.5H5.8z" fill="{F}"/><path d="M8.5 8.5V6.8a3.5 3.5 0 0 1 7 0v1.7"/>',
@@ -170,6 +171,7 @@ MARKS = [
  ("password",     "Carino Password"),
  ("ping",         "Carino Ping"),
  ("quote",        "Carino Quote"),
+ ("report",       "Carino Report"),
  ("retina",       "Carino Retina"),
  ("setup",        "Carino Setup"),
  ("shop",         "Carino Shop"),
