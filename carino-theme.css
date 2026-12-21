@@ -312,7 +312,7 @@
 /* the sweep spans the words, not the whole row, so all four colours show */
 :root[data-carino-theme="color"] .guide-hero h1 { background-image: var(--ct-hero-text); width: fit-content; margin-inline: auto; }
 /* two lines on a phone: the box shrinks to the longer word, so its first letter starts green */
-@media (max-width: 480px) { :root[data-carino-theme="color"] .guide-hero h1 { width: min-content; } }
+@media (max-width: 640px) { :root[data-carino-theme="color"] .guide-hero h1 { width: min-content; } }
 :root[data-carino-theme="color"] .mark-big { filter: none; }
 :root[data-carino-theme="color"] .toc { background: var(--ct-glass); }
 :root[data-carino-theme="color"] .toc a.active { background: var(--ct-tonal); border-color: transparent; color: var(--ct-on-tonal); }
@@ -386,6 +386,8 @@
 }
 .ct-switch img { width: 28px; height: 28px; display: block; }
 .ct-switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* phones: the mark keeps its size, the area a finger presses reaches 44px */
+@media (max-width: 640px) { .ct-switch { position: relative; } .ct-switch::before { content: ""; position: absolute; inset: -6px; } }
 .ct-switch .ct-switch-color,
 :root[data-carino-theme="color"] .ct-switch .ct-switch-gold { display: none; }
 :root[data-carino-theme="color"] .ct-switch .ct-switch-color { display: block; }

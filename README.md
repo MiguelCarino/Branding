@@ -120,7 +120,8 @@ recurring gaps and the house rules for them:
 Use: any current browser (Chromium, Firefox or Safari), nothing to install. The
 documents print to PDF from a Chromium-based browser (above).
 Preview locally with `python3 -m http.server` in this folder.
-Tests: Node.js 20+, `node --test tests/*.test.mjs`
+Tests: Node.js 20+, `node --test tests/*.test.mjs` (the Export, the LibreJS labels, and that the
+reference page, `DESIGN.md`'s rules and `carino-ui.css` agree)
 (Fedora `sudo dnf install nodejs`, Debian/Ubuntu `sudo apt install nodejs`,
 Mac `brew install node`, Windows `winget install --id OpenJS.NodeJS.LTS`).
 
