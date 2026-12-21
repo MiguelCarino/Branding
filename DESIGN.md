@@ -59,6 +59,8 @@ Gold & Black is the default theme. The tokens it declares:
 
 - Text on a filled gold surface is `#050505`. A filled gold control's hover state is `#fbbf24`.
 - In data, gains are `--ok` and losses are `--err`. Gold stays the interactive colour, not a data series.
+- A landing or short hero's second headline line is solid gold, never a gradient. Colourful replaces it with
+  the theme's colour sweep; a page never sets one itself.
 - **Colourful** (`<html data-carino-theme="color">`) is a light theme with a blue accent (`#0b57d0`) and a dark
   variant that follows `prefers-color-scheme`. It remaps the same tokens and adds `--ct-*` tokens of its own.
   Without the attribute the page is Gold & Black, so a page with no JS still looks right. The marks' gold ring
@@ -79,16 +81,22 @@ nothing in between:
 `--fs-body` 16 · `--fs-lg` 16.8 · `--fs-h3` 19.2 · `--fs-h2` 24 · `--fs-h1` 30.4 · `--fs-display` 38.4 ·
 `--fs-hero` fluid 41.6–73.6 (px at a 16px root)
 
+- The inherited base is 15px (`body`), the one size that is not a step. Any text a component sizes itself takes
+  a `--fs-*` token.
 - `--fs-micro` is the legibility floor: no UI text goes below it. Decorative glyphs (watermark numerals, emoji,
   SVG canvas labels) may use any size.
 - Every figure uses `.num` (tabular numerals).
 
 ## Shape, space and layout
 
-- **Radius:** `--radius` 10px for general use. By component: 6px for buttons and inputs, 4px for toggles and
-  chips, 8px for alerts and dropdowns, 12px for cards, 14px for modals, 999px for pills and switches.
-- **Borders:** a 1px `--border` hairline that turns gold on hover or focus. Focus on inputs adds a 3px
-  `--accent-faint` ring.
+- **Radius:** `--radius` 10px for general use. By component: 6px for buttons and inputs, 4px for toggles,
+  chips and badges, 8px for alerts and dropdowns, 12px for cards, 14px for modals, 999px for pills, switches and
+  thin bars, 50% for circles. Nothing in between (`tests/design.test.mjs` checks `carino-ui.css`).
+- **Borders:** a 1px `--border` hairline that turns gold on hover or focus.
+- **Focus:** one ring for every control, 2px of `--accent` set 2px off it (`:focus-visible`). An input shows its
+  gold border and a 3px `--accent-glow` ring instead, and a slice draws its ring inside itself. A component
+  never removes the ring without drawing its own.
+- **Native controls** (checkboxes, radios, ranges) take the accent through `accent-color` on `:root`.
 - **Elevation:** dark surfaces get deeper black shadows, and interactive gold gets `--accent-glow`. A card lifts
   4px on hover. An entry card (Reference) never lifts.
 - **Navbar:** `--nav-h` 60px. It stays on screen, so sticky elements sit at `top: var(--nav-h)`. The navbar comes
@@ -96,7 +104,9 @@ nothing in between:
   chip goes to `./`. A page's controls move into it through `[data-carino-actions]` and use `.cs-btn` (32px).
 - **Breakpoints, only two:** at **900px** and below, a workspace rail becomes a drawer; at **640px** and below is
   the phone layout. Media queries can't read tokens, so these numbers are the rule.
-- **Gutter:** 16px on a phone. Touch targets on a phone are at least 44px.
+- **Gutter:** 16px on a phone.
+- **Touch targets** on a phone (640px and below) are at least 44px tall. Buttons, tabs and fields grow to it;
+  small chips, switches and icon buttons keep their size and get the rest as an invisible area around them.
 - **No footer.** A page ends where its content ends. Footer content goes in `[data-carino-about]`, which the
   navbar moves into its About & legal panel.
 
@@ -113,9 +123,9 @@ Rules that keep them consistent:
 
 - **One primary per view.** `.btn-primary`, or `.cs-btn.primary` in the navbar, marks the main action. Every
   other button is outlined or ghost.
-- **Status uses its own colour, never only gold:** `.alert`, `.toast`, `.pill` and `.live-chip` each take `ok`,
-  `warn`, `err` and `info`. Live data never fails silently: each freshness state (live, delayed, stale, paused,
-  error, sample) looks different.
+- **Status uses its own colour, never only gold:** `.alert`, `.toast` and `.pill` each take `ok`, `warn`, `err`
+  and `info`. Live data never fails silently: `.live-chip` has one look per freshness state (`live`, `delayed`,
+  `stale`, `paused`, `err`, `sample`).
 - **Reports** open in the report preview (`.rpv`) before anything is saved or printed, and offer PDF or HTML.
 - **Modals** sit above the navbar. The report preview sits below it.
 - **The privacy line** is required on Tool, Suite, Learning and Product pages, with the shared wording "Runs in

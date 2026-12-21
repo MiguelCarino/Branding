@@ -8,7 +8,9 @@
    the demo frames components are shown in, and the page-type sketches.
    ============================================================ */
 @import url("carino-ui.css");
-    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    /* scroll-padding-top is the navbar plus the section bar under it; the page
+       script keeps it at the bar's real height. */
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 100px); }
 
     /* ---- page shell ---- */
     main { max-width: 1080px; margin: 0 auto; padding: 0 24px 120px; }
@@ -53,12 +55,19 @@
       border: 1px solid var(--border); border-radius: 4px; padding: 5px 9px; transition: 0.15s;
     }
     .toc a:hover, .toc a.active { border-color: var(--accent); color: var(--accent); background: var(--accent-faint); }
-    /* Phones: one line that scrolls sideways, not six wrapped rows that pin
-       half the screen. */
-    @media (max-width: 640px) {
+    /* 900px and below: one line that scrolls sideways, not four to six wrapped
+       rows that pin a third of the screen. The page script keeps the open
+       section's tab in view. */
+    @media (max-width: 900px) {
       .toc { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; padding: 10px 12px; margin-bottom: 28px; }
       .toc::-webkit-scrollbar { display: none; }
       .toc a { flex: none; }
+    }
+    /* phones: a 44px touch target around each tab, the tab itself unchanged */
+    @media (max-width: 640px) {
+      .toc { padding: 0 12px; }
+      .toc a { position: relative; margin: 10px 0; }
+      .toc a::after { content: ""; position: absolute; inset: -9px -3px; }
     }
 
     .hero-actions { margin-top: 22px; display: flex; justify-content: center; gap: 10px; }
@@ -68,6 +77,18 @@
        in from the side it was switched toward. Print shows everything. */
     .spec { padding: 30px 0 60px; border-top: none; display: none; }
     .spec.active { display: block; }
+    /* A closed section is hidden="until-found" (the page script sets it): it
+       takes no room and draws nothing, yet the browser's find-in-page still
+       searches it and opens it on a match. Where content-visibility is
+       missing, the plain display:none above stays. */
+    @supports (content-visibility: hidden) {
+      .spec[hidden="until-found"] { display: block !important; content-visibility: hidden; padding: 0; }
+    }
+    /* previous / next at a section's foot */
+    .spec-pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border); }
+    .spec-pager .btn { min-width: 0; }
+    .spec-pager .sp-next { margin-left: auto; }
+    body.pdf-mode .spec-pager { display: none; }
     .spec.from-right { animation: spec-in-r 0.28s ease both; }
     .spec.from-left  { animation: spec-in-l 0.28s ease both; }
     @keyframes spec-in-r { from { opacity: 0; transform: translateX(48px); } to { opacity: 1; transform: none; } }
@@ -89,8 +110,8 @@
     body.pdf-mode .demo { box-shadow: 0 2px 10px rgba(0,0,0,0.18); }
 
     /* ---- #rpOverlay (Export PDF) is the fleet report preview, laid out by
-       .rpv in carino-ui.css 18b; nothing local but the inline anatomy demo in
-       section 19: a fixed-height rack and a fake sheet standing in for the
+       .rpv in carino-ui.css; nothing local but the inline anatomy demo in
+       the Modal section: a fixed-height rack and a fake sheet standing in for the
        document frame. ---- */
     .rpv-rack { height: 420px; display: flex; }
     .rpv-rack .rpv { height: 100%; }
@@ -100,10 +121,10 @@
       display: flex; flex-direction: column; gap: 7px;
       background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,0.28);
     }
-    .rpv-demo-sheet i { display: block; height: 6px; border-radius: 2px; background: #d6d8dc; }
+    .rpv-demo-sheet i { display: block; height: 6px; border-radius: 999px; background: #d6d8dc; }
     .rpv-demo-sheet i.h { height: 10px; width: 60%; background: #eab308; margin-bottom: 4px; }
     .rpv-demo-sheet i.s { width: 70%; }
-    @media (max-width: 700px) {
+    @media (max-width: 640px) {
       .rpv-rack { height: 520px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
       .rpv-demo-sheet { width: 160px; }
       /* the rack sits inside a demo card, narrower than a phone screen:
@@ -114,8 +135,8 @@
     /* ---- print / PDF export: the whole reference, one section per page ---- */
     @media print {
       body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      .toc, .hero-actions, .copy-btn { display: none !important; }
-      .spec { display: block !important; animation: none !important; break-before: page; padding: 30px 0; }
+      .toc, .hero-actions, .copy-btn, .spec-pager { display: none !important; }
+      .spec, .spec[hidden="until-found"] { display: block !important; content-visibility: visible !important; animation: none !important; break-before: page; padding: 30px 0; }
       .spec:first-of-type { break-before: auto; }
       .guide-hero { padding: 40px 24px 32px; }
     }
@@ -126,11 +147,16 @@
     }
     .spec-head h2 {
       font-family: var(--display); font-weight: 900; font-size: var(--fs-h1);
-      text-transform: uppercase; letter-spacing: 0.5px; margin: 4px 0 6px;
+      text-transform: uppercase; letter-spacing: 0.5px; line-height: 1.15; margin: 6px 0 8px;
     }
+    .spec-head h2:focus { outline: none; }   /* focused by the page script after a section switch */
     .spec-head p { color: var(--text-sec); margin: 0; max-width: 620px; font-size: var(--fs-sec); }
     .spec-head.has-copy { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
     .spec-head-text { min-width: 0; }
+    /* phones: Copy goes under the intro instead of squeezing it into a column */
+    @media (max-width: 640px) {
+      .spec-head.has-copy { flex-direction: column; gap: 12px; }
+    }
 
     .demo {
       background: var(--bg-card); border: 1px solid var(--border);
@@ -143,7 +169,7 @@
     }
     .demo + .demo-label { margin-top: 6px; }
 
-    /* ============ 1. the mark ============
+    /* ============ the mark ============
        Every site is the hub's gold C with a pictogram of its job in the bowl;
        the hub's bowl stays empty. A mark is square ink in a 100 box (x 13..90,
        y 7..93), so tiles are sized on width and never cropped. */
@@ -162,7 +188,7 @@
     .mark-spec dt { color: var(--text-sec); }
     .mark-spec dd { margin: 0; color: var(--accent); text-align: right; }
 
-    /* 41 of them, so the tile is the smallest thing that still reads: the
+    /* Dozens of them, so the tile is the smallest thing that still reads: the
        pictogram survives from about 32px and the ring from about 16. */
     .mark-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px,1fr)); gap: 10px; }
     .mark-tile {
@@ -192,9 +218,11 @@
       -webkit-mask: var(--g) center / contain no-repeat; mask: var(--g) center / contain no-repeat;
     }
 
-    /* ============ 2. color swatches ============ */
+    /* ============ color swatches ============ */
     .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px,1fr)); gap: 12px; }
-    .swatch { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; cursor: pointer; transition: 0.15s; }
+    /* a swatch is a <button>: a click, Enter or Space copies its value */
+    .swatch { display: block; width: 100%; padding: 0; font: inherit; color: inherit; text-align: left; background: transparent; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; cursor: pointer; transition: 0.15s; }
+    .swatch .chip, .swatch .meta, .swatch .name, .swatch .val { display: block; }
     .swatch:hover { border-color: var(--accent); transform: translateY(-2px); }
     .swatch .chip { height: 64px; }
     /* each chip sits on its own theme's page, so a translucent token shows what it
@@ -206,7 +234,7 @@
     .swatch .name { font-size: var(--fs-btn); font-weight: 600; }
     .swatch .val { font-family: var(--mono); font-size: var(--fs-label); color: var(--text-muted); }
 
-    /* ============ 3. themes ============
+    /* ============ themes ============
        A .tf frame declares its own tokens inline (the page script writes
        them from its tables), so a frame renders Gold & Black or Colourful
        whatever theme the page itself is in. */
@@ -326,7 +354,7 @@
     .type-sample .tag { font-family: var(--mono); font-size: var(--fs-micro); color: var(--text-muted); width: 130px; flex-shrink: 0; text-transform: uppercase; letter-spacing: 0.08em; }
     .type-sample .tok { margin-left: auto; flex-shrink: 0; font-family: var(--mono); font-size: var(--fs-micro); color: var(--text-muted); }
     .icon-btn-demo {
-      width: 38px; height: 38px; border: 1px solid var(--border); border-radius: 6px;
+      width: 38px; height: 38px; padding: 0; border: 1px solid var(--border); border-radius: 6px;
       display: inline-flex; align-items: center; justify-content: center;
       color: var(--text-muted); background: transparent; cursor: pointer; transition: 0.18s;
     }
@@ -341,7 +369,7 @@
     .modal-rack { display: flex; justify-content: center; }
     .modal-rack .modal { position: static; }
 
-    /* ============ 23. day/night world map ============ */
+    /* ============ day/night world map ============ */
     /* Muted geography so the gold accent reads on both hemispheres; the night
        veil is a single translucent path whose edge is the solar terminator.
        Reference implementation: Time (time.carino.systems). */
@@ -361,9 +389,12 @@
     .tz-hours .hl0 { stroke-width: 0.9; opacity: 0.6; stroke-dasharray: none; }
     .tz-hours .hll { font-family: var(--mono); font-size: 9px; fill: var(--accent); opacity: 0.72; paint-order: stroke; stroke: #050505; stroke-width: 2.5px; }
     .tzmap-legend { position: absolute; bottom: 7px; right: 10px; font-family: var(--mono); font-size: var(--fs-micro); color: var(--text-sec); background: rgba(5,5,5,0.55); padding: 2px 8px; border-radius: 10px; pointer-events: none; }
-    .note { font-family: var(--mono); font-size: var(--fs-btn); color: var(--text-muted); margin-top: 10px; line-height: 1.6; }
+    /* notes carry most of the guidance: prose in the body face at a readable
+       measure, with only the code inside them in mono */
+    .note { font-family: var(--sans); font-size: var(--fs-sm); color: var(--text-sec); margin-top: 10px; line-height: 1.6; max-width: 86ch; }
+    .note code { font-size: 0.95em; color: var(--text); }
 
-    /* ── Section animations (26) ──────────────────────────────────
+    /* ── Section animations ──────────────────────────────────
        The reference grid on branding.carino.systems. The animations
        themselves live in carino-anim.css — this is only the case they
        are shown in. */
@@ -385,7 +416,7 @@
     }
     .anim-cell .a-what { font-size: var(--fs-sm); color: var(--text-sec); line-height: 1.4; }
 
-    /* ============ 32. store ============
+    /* ============ store ============
        Software's storefront as fleet components: the featured banner, the
        shelf, the store card and the category tile. The markup is the same in
        both themes; only the --sto-* values change (with carino-ui's own
@@ -769,7 +800,7 @@
     .sto-frames > .tf { padding: 18px 20px; }
     @media (max-width: 640px) { .sto-frames > .tf { padding: 14px; } }
 
-    /* ============ 36. page types ============
+    /* ============ page types ============
        One card per type: its job, a sketch of the blocks it must have in
        order (the thin bar on top is the navbar every type shares), then the
        May and Never lines and the sites that are that type. */
@@ -788,7 +819,7 @@
     .pt-wire::before { content: ""; height: 6px; border-radius: 3px; background: var(--border); margin-bottom: 2px; }
     .pt-blk {
       font-family: var(--mono); font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.08em;
-      color: var(--text-sec); border: 1px dashed var(--border); border-radius: 5px; padding: 6px 8px;
+      color: var(--text-sec); border: 1px dashed var(--border); border-radius: 6px; padding: 6px 8px;
       text-decoration: none; overflow-wrap: anywhere;
     }
     .pt-blk.big { padding: 18px 8px; }
@@ -833,3 +864,24 @@
       linear-gradient(180deg, #07090d 0%, #050505 100%); }
 
     /* the reference page's own footer: Branding is a Reference page */
+
+    /* ============ phones ============
+       44px touch targets for this page's own controls (carino-ui.css does the
+       shared ones), and tighter grids so the long sections are shorter. */
+    @media (max-width: 640px) {
+      .sto-cta, .sto-all, .sto-chip, .sto-more { height: auto; min-height: 44px; }
+      .sto-save { width: 44px; height: 44px; top: 0; right: 0; }
+      .sto-dot { height: 44px; }
+      .sto-dots { margin-top: 0; }
+      .tsw { width: 44px; height: 44px; margin: 0 2px 0 -10px; }
+      .pt-blk { display: flex; align-items: center; min-height: 44px; }
+      .icon-btn-demo { width: 44px; height: 44px; }
+      .tf-snip pre.code { padding-top: 3.8rem; }
+      .mark-grid { grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 8px; }
+      .mark-tile { padding: 10px 4px; }
+      .mark-tile img { width: 40px; height: 40px; }
+      .mark-pairs { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+      .swatches { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+      .swatch .chip { height: 44px; }
+      .demo { padding: 16px; }
+    }

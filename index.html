@@ -53,6 +53,8 @@
   <link rel="stylesheet" href="carino-anim.css">
   <!-- Colourful theme + the switch; nothing applies until data-carino-theme="color". -->
   <link rel="stylesheet" href="carino-theme.css">
+  <!-- Without scripts nothing opens a section, so every section shows and the bar's links jump to them. -->
+  <noscript><style>.spec { display: block !important; }</style></noscript>
 </head>
 <body>
 <!-- Key words: the navbar shows them, translated, under its Language tab. -->
@@ -127,7 +129,7 @@
       <div class="spec-head">
         <div class="spec-num">01</div>
         <h2 data-i18n>The Mark</h2>
-        <p data-i18n-html>Every site in the fleet wears the hub&rsquo;s gold <code>C</code>. The hub&rsquo;s bowl stays empty &mdash; that is what makes it the parent rather than one more tool &mdash; and every tool&rsquo;s holds one pictogram of the job it does: a key for Password, an eye for Retina, a clock for Time. All 39 are generated and never hand-drawn: <code>marks/marks.py</code> in this repo draws them, <code>deploy.py</code> copies each to the paths its site actually looks for one at, and <code>verify.py</code> follows every site&rsquo;s own <code>&lt;link rel=icon&gt;</code> and asserts the bytes at the end of it are that site&rsquo;s own mark.</p>
+        <p data-i18n-html>Every site in the fleet wears the hub&rsquo;s gold <code>C</code>. The hub&rsquo;s bowl stays empty &mdash; that is what makes it the parent rather than one more tool &mdash; and every tool&rsquo;s holds one pictogram of the job it does: a key for Password, an eye for Retina, a clock for Time. All 49 are generated and never hand-drawn: <code>marks/marks.py</code> in this repo draws them, <code>deploy.py</code> copies each to the paths its site actually looks for one at, and <code>verify.py</code> follows every site&rsquo;s own <code>&lt;link rel=icon&gt;</code> and asserts the bytes at the end of it are that site&rsquo;s own mark.</p>
       </div>
 
       <div class="demo">
@@ -302,18 +304,18 @@
       <div class="demo">
         <div class="demo-label" data-i18n>Actions</div>
         <div class="demo-row">
-          <button class="btn btn-primary">Primary</button>
-          <button class="btn">Outline</button>
-          <button class="btn btn-ghost">Ghost</button>
-          <button class="btn disabled">Disabled</button>
-          <span class="icon-btn-demo" title="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span>
+          <button type="button" class="btn btn-primary">Primary</button>
+          <button type="button" class="btn">Outline</button>
+          <button type="button" class="btn btn-ghost">Ghost</button>
+          <button type="button" class="btn" disabled>Disabled</button>
+          <button type="button" class="icon-btn-demo" aria-label="Add" title="Add" data-i18n-title><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
         </div>
         <div class="demo-label" data-i18n>Toggle group (single-select / multi-toggle)</div>
         <div class="demo-row" id="toggleRow">
-          <button class="toggle-btn active">Full</button>
-          <button class="toggle-btn">Simple</button>
-          <button class="toggle-btn">Reference</button>
-          <button class="toggle-btn">IPv6</button>
+          <button type="button" class="toggle-btn active">Full</button>
+          <button type="button" class="toggle-btn">Simple</button>
+          <button type="button" class="toggle-btn">Reference</button>
+          <button type="button" class="toggle-btn">IPv6</button>
         </div>
       </div>
     </section>
@@ -327,9 +329,9 @@
       </div>
       <div class="demo">
         <div class="tabbar" id="tabbar">
-          <button class="tabbtn active" data-tab="0" data-i18n>Overview</button>
-          <button class="tabbtn" data-tab="1" data-i18n>History</button>
-          <button class="tabbtn" data-tab="2" data-i18n>Settings</button>
+          <button type="button" class="tabbtn active" data-tab="0" data-i18n>Overview</button>
+          <button type="button" class="tabbtn" data-tab="1" data-i18n>History</button>
+          <button type="button" class="tabbtn" data-tab="2" data-i18n>Settings</button>
         </div>
         <div class="tabpane" id="tabpane" data-i18n>The Overview panel is active. Tabs share a hairline baseline and shift the accent underline to the selected item.</div>
       </div>
@@ -344,18 +346,18 @@
       </div>
       <div class="demo">
         <div class="demo-row" style="align-items: flex-start;">
-          <div class="field"><label data-i18n>Text input</label><input class="input" value="enp1s0" /></div>
-          <div class="field"><label data-i18n>Select</label>
-            <select class="select"><option>networkd</option><option>NetworkManager</option></select>
+          <div class="field"><label for="demoText" data-i18n>Text input</label><input class="input" id="demoText" value="enp1s0" /></div>
+          <div class="field"><label for="demoSelect" data-i18n>Select</label>
+            <select class="select" id="demoSelect"><option>networkd</option><option>NetworkManager</option></select>
           </div>
-          <div class="field" style="flex:1;"><label data-i18n>Textarea</label><textarea class="textarea">network:
+          <div class="field" style="flex:1;"><label for="demoArea" data-i18n>Textarea</label><textarea class="textarea" id="demoArea">network:
   version: 2</textarea></div>
         </div>
         <div class="demo-row" style="margin-top:18px;">
           <label class="check"><input type="checkbox" checked> IPv4</label>
           <label class="check"><input type="checkbox"> IPv6</label>
-          <label class="switch"><input type="checkbox" checked><span class="track"></span></label>
-          <label class="switch"><input type="checkbox"><span class="track"></span></label>
+          <label class="switch"><input type="checkbox" checked aria-label="Notifications"><span class="track"></span></label>
+          <label class="switch"><input type="checkbox" aria-label="Sound"><span class="track"></span></label>
         </div>
       </div>
     </section>
@@ -365,7 +367,7 @@
       <div class="spec-head">
         <div class="spec-num">08</div>
         <h2 data-i18n>Alerts &amp; Status Messages</h2>
-        <p data-i18n-html>Translucent tinted boxes in the three semantic colors. Inline <code>code</code> and <b>bold</b> use a warm highlight.</p>
+        <p data-i18n-html>Translucent tinted boxes in the four semantic colors. Inline <code>code</code> and <b>bold</b> use a warm highlight.</p>
       </div>
       <div class="demo">
         <div class="alert ok" data-i18n>✔ No problems found. Configuration is valid.</div>
@@ -389,6 +391,7 @@
           <span class="pill ok" data-i18n>Connected</span>
           <span class="pill warn" data-i18n>Pending</span>
           <span class="pill err" data-i18n>Refused</span>
+          <span class="pill info" data-i18n>Queued</span>
           <span class="dot live" data-i18n>Live</span>
           <span class="dot" data-i18n>Idle</span>
         </div>
@@ -442,7 +445,7 @@
       </div>
       <div class="demo">
         <div class="diag-wrap">
-          <button class="diag-toggle" id="diagToggle"><span class="dot live"></span> <span data-i18n data-i18n-wrap>Status</span></button>
+          <button type="button" class="diag-toggle" id="diagToggle"><span class="dot live"></span> <span data-i18n data-i18n-wrap>Status</span></button>
           <div class="diag-dropdown" id="diagDropdown">
             <div class="diag-section" data-i18n>Session</div>
             <div class="diag-row"><span class="diag-lbl" data-i18n>Uptime</span><span class="diag-val" id="diagUptime">0s</span></div>
@@ -573,9 +576,9 @@
       <div class="demo">
         <div class="demo-label" data-i18n>Control recipe (.cs-btn — shown in a preview strip)</div>
         <div class="portal-demo">
-          <button class="cs-btn" data-i18n>Undo</button>
-          <button class="cs-btn" data-i18n>Redo</button>
-          <button class="cs-btn disabled" data-i18n>Export</button>
+          <button type="button" class="cs-btn" data-i18n>Undo</button>
+          <button type="button" class="cs-btn" data-i18n>Redo</button>
+          <button type="button" class="cs-btn" disabled data-i18n>Export</button>
           <a class="cs-btn" href="#portal" data-i18n>Help</a>
         </div>
         <div class="demo-label" style="margin-top:18px;" data-i18n>Contract markup (in the app's own HTML)</div>
@@ -615,7 +618,7 @@
         <p data-i18n>The drag-and-drop file input: dashed hairline at rest, gold glow while a file hovers, solid green once one lands. Drag anything over the first zone to see the live state.</p>
       </div>
       <div class="demo">
-        <div class="dropzone" id="dzLive">
+        <div class="dropzone" id="dzLive" role="button" tabindex="0">
           <div class="dz-icon">📄</div>
           <span data-i18n-html data-i18n-wrap>Drop a file here or <strong>browse</strong></span>
           <div class="dz-hint" data-i18n>Any type · processed locally</div>
@@ -638,18 +641,18 @@
       </div>
       <div class="demo">
         <div class="demo-row">
-          <button class="btn btn-primary" id="modalOpenBtn" data-i18n>Open live modal</button>
-          <button class="btn btn-ghost" id="dialogOpenBtn" data-i18n>Open as native dialog</button>
+          <button type="button" class="btn btn-primary" id="modalOpenBtn" data-i18n>Open live modal</button>
+          <button type="button" class="btn btn-ghost" id="dialogOpenBtn" data-i18n>Open as native dialog</button>
         </div>
         <div class="demo-label" style="margin-top:18px;" data-i18n>Anatomy (inline preview via .modal-rack)</div>
         <div class="modal-rack">
           <div class="modal">
             <div class="modal-head">
               <div><div class="modal-title" data-i18n>Confirm export</div><div class="modal-sub">3 files · 1.2 MB</div></div>
-              <button class="modal-x" aria-label="Close">✕</button>
+              <button type="button" class="modal-x" aria-label="Close">✕</button>
             </div>
             <div class="modal-body" data-i18n>The archive bundles every generated file plus a README with the source URL. Nothing leaves the browser.</div>
-            <div class="modal-foot"><button class="btn btn-ghost" data-i18n>Cancel</button><button class="btn btn-primary" data-i18n>Export</button></div>
+            <div class="modal-foot"><button type="button" class="btn btn-ghost" data-i18n>Cancel</button><button type="button" class="btn btn-primary" data-i18n>Export</button></div>
           </div>
         </div>
         <div class="demo-label" style="margin-top:18px;" data-i18n>Report preview (inline anatomy via .rpv-rack)</div>
@@ -713,8 +716,8 @@
           <div class="ws">
             <aside class="ws-rail">
               <div class="t-label" data-i18n>Settings</div>
-              <div class="field"><label data-i18n>Format</label><select class="select"><option>PNG</option><option>WEBP</option></select></div>
-              <div class="field"><label data-i18n>Quality</label><input class="input" value="92" /></div>
+              <div class="field"><label for="wsF1" data-i18n>Format</label><select class="select" id="wsF1"><option>PNG</option><option>WEBP</option></select></div>
+              <div class="field"><label for="wsF2" data-i18n>Quality</label><input class="input" id="wsF2" value="92" /></div>
               <label class="check"><input type="checkbox" checked> <span data-i18n data-i18n-wrap>Keep metadata</span></label>
               <div class="ws-rail-foot"><p class="privacy-line" data-i18n>Runs in your browser. Nothing you add here is uploaded.</p></div>
             </aside>
@@ -730,7 +733,7 @@
           <div class="ws drawer-demo">
             <aside class="ws-rail">
               <div class="t-label" data-i18n>Settings</div>
-              <div class="field"><label data-i18n>Format</label><select class="select"><option>PNG</option><option>WEBP</option></select></div>
+              <div class="field"><label for="wsF3" data-i18n>Format</label><select class="select" id="wsF3"><option>PNG</option><option>WEBP</option></select></div>
               <div class="ws-rail-foot"><p class="privacy-line" data-i18n>Runs in your browser. Nothing you add here is uploaded.</p></div>
             </aside>
             <div class="ws-pane"><span data-i18n data-i18n-wrap>The content pane owns its own scroll and takes every remaining pixel. Results, previews, and tables render here while the rail keeps the controls in reach.</span></div>
@@ -739,7 +742,7 @@
         <div class="demo-label" style="margin-top:18px;" data-i18n>Column: three settings or fewer</div>
         <div class="ws-frame">
           <div class="col">
-            <div class="field"><label data-i18n>Length</label><input class="input" value="20" /></div>
+            <div class="field"><label for="wsF4" data-i18n>Length</label><input class="input" id="wsF4" value="20" /></div>
             <div><button type="button" class="btn btn-primary" data-i18n>Generate</button></div>
             <p class="privacy-line" data-i18n>Runs in your browser. Nothing you add here is uploaded.</p>
           </div>
@@ -983,6 +986,7 @@
           </header>
         </div>
         <div class="note" data-i18n-html><strong>Rules.</strong> The headline is two lines in sentence case, the second in solid gold: never uppercase, never a gradient. One sentence of lede names the product in bold, then up to four situations. A motif under the mark (dicom’s heartbeat) is optional and decorative: <code>aria-hidden</code>, still under reduced motion, removed on phones. A Product adds its systems line (<code>.sys-line</code>: version · systems · licence) above its install buttons; a Reference site puts its counts and reviewed date in <code>.lh-stats</code>.</div>
+        <div class="note" data-i18n>In the Colourful theme the second line takes the theme’s colour sweep in place of gold. The theme does that; a page never sets a gradient itself.</div>
         <div class="note" data-i18n-html>Classes: <code>.landing-hero</code> › <code>.lh-wrap</code> › <code>.lh-mark</code> (<code>img.mark</code>, optional <code>svg.lh-motif</code>), <code>h1</code> with <code>.gold</code>, <code>.lh-lede</code>, <code>.lh-situations</code>, <code>.lh-stats</code> or <code>.sys-line</code>, <code>.lh-actions</code>. The mark is the site’s own <code>logo.svg</code>.</div>
       </div>
     </section>
@@ -1001,7 +1005,7 @@
             <h1><span data-i18n>See what a file says</span><br><span class="gold" data-i18n>about itself.</span></h1>
             <p class="sh-lede" data-i18n>Drop a photo, a PDF or a song to read and edit its hidden details.</p>
             <div class="sh-input">
-              <div class="dropzone"><div data-i18n-html>Drop a file here or <strong>browse</strong></div><div class="dz-hint" data-i18n>Read in this browser</div></div>
+              <div class="dropzone" role="button" tabindex="0"><div data-i18n-html>Drop a file here or <strong>browse</strong></div><div class="dz-hint" data-i18n>Read in this browser</div></div>
             </div>
             <div class="examples"><span class="ex-label" data-i18n>Try:</span><button type="button" class="chip-tag" data-i18n>A photo</button><button type="button" class="chip-tag" data-i18n>A PDF</button><button type="button" class="chip-tag" data-i18n>An MP3</button></div>
             <p class="privacy-line" data-i18n>Runs in your browser. Nothing you add here is uploaded.</p>
@@ -1432,11 +1436,13 @@
     // ---- section 1: the mark ----------------------------------------
     // Stems in the generator's own order, the hub first. Nothing here is
     // translated: they are subdomains, which are proper nouns.
-    const MARK_STEMS = ["carino", "aldis", "asobi", "branding", "compass", "currency",
-      "cve", "cybercity", "dcm", "desk", "dicom", "distro", "files", "fiscal", "font",
-      "hardware", "hash", "images", "jellyfish", "kanban", "law", "learn", "music",
-      "netplan", "offline", "password", "ping", "quote", "retina", "setup", "software",
-      "stocks", "subs", "teleprompter", "test", "time", "topo", "tv", "vitae"];
+    const MARK_STEMS = ["carino", "aldis", "asobi", "atrium", "awards", "branding",
+      "cerberus", "clinic", "compass", "currency", "cve", "cybercity", "dcm", "desk",
+      "dicom", "distro", "donate", "files", "fiscal", "font", "hardware", "hash",
+      "images", "jellyfish", "kanban", "law", "learn", "music", "netplan", "offline",
+      "password", "ping", "quote", "report", "retina", "setup", "shop", "software",
+      "stocks", "subs", "support", "teleprompter", "test", "time", "tm", "topo", "tv",
+      "url", "vitae"];
     (() => {
       const grid = document.getElementById("markGrid");
       grid.innerHTML = MARK_STEMS.map(s =>
@@ -1467,12 +1473,13 @@
     ];
     // One swatch: a chip, the token's name and value; a click copies the value.
     function makeSwatch(name, val) {
-      const el = document.createElement("div");
+      const el = document.createElement("button");
+      el.type = "button";
       el.className = "swatch";
       el.dataset.val = val;
       el.title = TT("Click to copy") + " " + val;
-      el.innerHTML = '<div class="chip" style="background-image:linear-gradient(' + val + ',' + val + ')"></div>' +
-        '<div class="meta"><div class="name">' + name + '</div><div class="val">' + val + '</div></div>';
+      el.innerHTML = '<span class="chip" style="background-image:linear-gradient(' + val + ',' + val + ')"></span>' +
+        '<span class="meta"><span class="name">' + name + '</span><span class="val">' + val + '</span></span>';
       el.onclick = () => {
         const flash = () => { el.querySelector(".val").textContent = TT("copied!"); setTimeout(() => el.querySelector(".val").textContent = val, 900); };
         // Same clipboard-with-fallback path as copyText — navigator.clipboard is
@@ -2321,25 +2328,83 @@ ${THEME_HEAD}
     /* ---- ToC as sliding tabs: one section at a time. Scrolling past a
        section's end slides to the next tab; past its top, to the previous. ---- */
     (() => {
-      const tabs  = [...document.querySelectorAll(".toc a")];
+      const root  = document.documentElement;
+      const toc   = document.querySelector(".toc");
+      const tabs  = [...toc.querySelectorAll("a")];
       const specs = [...document.querySelectorAll("main .spec")];
       let cur = -1;
-      function show(id, edge) {
+      // The navbar and this bar stay on screen, so a section lands under both:
+      // scroll-padding-top follows the bar's real height (one row or several).
+      function pad() {
+        const nav = parseFloat(getComputedStyle(root).getPropertyValue("--nav-h")) || 60;
+        root.style.scrollPaddingTop = (nav + toc.offsetHeight + 8) + "px";
+      }
+      pad();
+      window.addEventListener("resize", pad);
+      if (window.ResizeObserver) new ResizeObserver(pad).observe(toc);
+      // o.scroll: "bottom" lands at the section's end (arriving from below feels
+      // continuous), false leaves the page where it is, anything else puts the
+      // section's top under the bar. o.focus moves focus to the heading.
+      function show(id, o) {
+        o = o || {};
         let idx = specs.findIndex(s => s.id === id);
         if (idx < 0) idx = 0;
-        if (idx === cur) return;
-        const dir = idx > cur ? "from-right" : "from-left";
-        specs.forEach(s => s.classList.remove("active", "from-left", "from-right"));
-        specs[idx].classList.add("active", cur < 0 ? "active" : dir);
-        tabs.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + specs[idx].id));
-        cur = idx;
-        if (location.hash !== "#" + specs[idx].id) history.replaceState(null, "", "#" + specs[idx].id);
-        // "bottom" lands at the end of the section (arriving from below feels continuous)
-        window.scrollTo({ top: edge === "bottom" ? document.documentElement.scrollHeight : 0 });
+        if (idx !== cur) {
+          const dir = idx > cur ? "from-right" : "from-left";
+          specs.forEach((s, i) => {
+            s.classList.remove("active", "from-left", "from-right");
+            // hidden="until-found": the browser's find-in-page still searches a
+            // closed section, and opens it through beforematch below
+            if (i === idx) s.removeAttribute("hidden"); else s.setAttribute("hidden", "until-found");
+          });
+          specs[idx].classList.add("active", cur < 0 || o.scroll === false ? "active" : dir);
+          tabs.forEach(a => {
+            const on = a.getAttribute("href") === "#" + specs[idx].id;
+            a.classList.toggle("active", on);
+            if (on) {
+              a.setAttribute("aria-current", "true");
+              // keep the open section's tab in view when the bar scrolls sideways
+              toc.scrollTo({ left: a.offsetLeft - (toc.clientWidth - a.offsetWidth) / 2, behavior: "instant" });
+            } else a.removeAttribute("aria-current");
+          });
+          cur = idx;
+        }
+        if (o.hash !== false && location.hash !== "#" + specs[idx].id) history.replaceState(null, "", "#" + specs[idx].id);
+        if (o.scroll === "bottom") window.scrollTo({ top: root.scrollHeight, behavior: "instant" });
+        else if (o.scroll !== false) specs[idx].scrollIntoView({ block: "start", behavior: "instant" });
+        if (o.focus) {
+          const h = specs[idx].querySelector("h2");
+          if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+        }
       }
-      tabs.forEach(a => a.addEventListener("click", (e) => { e.preventDefault(); show(a.getAttribute("href").slice(1)); }));
+      tabs.forEach(a => a.addEventListener("click", (e) => { e.preventDefault(); show(a.getAttribute("href").slice(1), { focus: true }); }));
+      specs.forEach(s => s.addEventListener("beforematch", () => show(s.id, { scroll: false })));
       window.addEventListener("hashchange", () => show(location.hash.slice(1)));
-      show(location.hash.slice(1) || specs[0].id);
+      // A plain visit opens on the hero with the first section under it and adds
+      // no #hash; a link to a section opens that section under the bar.
+      const first = location.hash.slice(1);
+      if (first && specs.some(s => s.id === first)) {
+        show(first);
+        window.addEventListener("load", () => { pad(); if (specs[cur].id === first && window.scrollY > 0) specs[cur].scrollIntoView({ block: "start", behavior: "instant" }); });
+      } else show(specs[0].id, { hash: false, scroll: false });
+
+      // Previous and next at the foot of every section: the touch and keyboard
+      // way through the reference (the wheel paging below needs a wheel).
+      window.brandingPager = function () {
+        specs.forEach((s, i) => {
+          let nav = s.querySelector(".spec-pager");
+          if (!nav) { nav = document.createElement("nav"); nav.className = "spec-pager"; s.appendChild(nav); }
+          nav.setAttribute("aria-label", TT("Sections"));
+          const link = (j, cls, text) => j < 0 || j >= specs.length ? "<span></span>" :
+            '<a class="btn ' + cls + '" href="#' + specs[j].id + '">' + text.replace("{name}", tabs[j] ? tabs[j].textContent : specs[j].id) + '</a>';
+          nav.innerHTML = link(i - 1, "sp-prev", "← {name}") + link(i + 1, "sp-next", "{name} →");
+        });
+      };
+      window.brandingPager();
+      document.querySelector("main").addEventListener("click", (e) => {
+        const a = e.target.closest(".spec-pager a");
+        if (a) { e.preventDefault(); show(a.getAttribute("href").slice(1), { focus: true }); }
+      });
 
       // Overscroll navigation: accumulate wheel delta at a section's edge;
       // past the threshold, slide. Cooldown stops momentum from double-jumping.
@@ -2360,7 +2425,7 @@ ${THEME_HEAD}
         if (Math.abs(acc) >= THRESH) {
           acc = 0;
           coolUntil = now + 700;
-          show(specs[cur + (down ? 1 : -1)].id, down ? "top" : "bottom");
+          show(specs[cur + (down ? 1 : -1)].id, { scroll: down ? "top" : "bottom" });
         }
       }, { passive: true });
     })();
@@ -2479,12 +2544,14 @@ ${THEME_HEAD}
             const isSpec = el.classList.contains("spec");
             // capture every section off-screen at the 1032px content width
             // (main is 1080px max minus 24px side padding) for uniform pages
-            if (isSpec) el.style.cssText = "display:block;position:absolute;left:-12000px;top:0;width:1032px;";
+            // (a closed section is hidden="until-found": lift that while it is drawn)
+            const wasHidden = isSpec ? el.getAttribute("hidden") : null;
+            if (isSpec) { el.removeAttribute("hidden"); el.style.cssText = "display:block;position:absolute;left:-12000px;top:0;width:1032px;"; }
             let canvas;
             try {
               canvas = await html2canvas(el, { backgroundColor: "#ffffff", scale: 2, logging: false, onclone: pdfColors });
             } finally {
-              if (isSpec) el.style.cssText = "";
+              if (isSpec) { el.style.cssText = ""; if (wasHidden !== null && !el.classList.contains("active")) el.setAttribute("hidden", wasHidden); }
             }
             // each part starts a fresh page; tall captures flow onto more pages
             const sliceH = Math.floor(canvas.width * (contentH / imgW));
@@ -2718,6 +2785,7 @@ ${THEME_HEAD}
       });
       const active = document.querySelector("#tabbar .tabbtn.active");
       if (active) document.getElementById("tabpane").textContent = TT(PANES[+active.dataset.tab]);
+      if (window.brandingPager) window.brandingPager();
       buildAnimGrid();
       fchipsUpdate();
       paintThemes();

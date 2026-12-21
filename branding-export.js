@@ -237,7 +237,9 @@
                 d.setAttribute('value', s.value);
             }
         });
-        Array.prototype.forEach.call(c.querySelectorAll('.copy-btn, .hero-actions, script, template'), function (n) { n.remove(); });
+        // a closed section is hidden="until-found" on the page; the file shows every one
+        if (c.getAttribute('hidden') === 'until-found') c.removeAttribute('hidden');
+        Array.prototype.forEach.call(c.querySelectorAll('.copy-btn, .hero-actions, .spec-pager, script, template'), function (n) { n.remove(); });
         [c].concat(Array.prototype.slice.call(c.querySelectorAll('*'))).forEach(function (n) {
             Array.prototype.slice.call(n.attributes).forEach(function (a) {
                 if (/^data-i18n/.test(a.name) || /^on/i.test(a.name)) n.removeAttribute(a.name);
