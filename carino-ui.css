@@ -666,7 +666,7 @@
        A tool's empty state: it sits IN the work pane (never as a band above
        it) and leaves as soon as there is work. Mark, a two-line claim with
        the second line gold, a lede of two lines at most, one input target,
-       example chips, then the privacy line. .rail-head is the compact form
+       then example chips. .rail-head is the compact form
        for tools that always open with content (Desk, Password, Aldis): the
        name and lede only, never the mark, which the navbar already shows. */
     .short-hero { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; max-width: 640px; margin: 0 auto; padding: 40px 16px; }
@@ -681,23 +681,6 @@
     /* example chips: the empty state's second door — "Try: …" */
     .examples { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
     .examples .ex-label { font-family: var(--mono); font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-right: 2px; }
-
-    /* ============ privacy line ============
-       Required on Tool, Suite, Learning and Product pages. Canonical wording
-       (an i18n key, shared fleet-wide): "Runs in your browser. Nothing you add
-       here is uploaded." Any outside request is named in the same line as a
-       .pl-also clause — the line must be literally true. */
-    /* Block, not flex: a sentence and its .pl-also clause flow as one paragraph. */
-    .privacy-line { display: block; margin: 0; padding-left: 20px; text-indent: -20px; font-family: var(--mono); font-size: var(--fs-label); line-height: 1.55; color: var(--text-muted); text-align: left; }
-    /* Inline with a hanging indent, so the lock stays on the first line
-       whatever padding a page gives the line. */
-    .privacy-line::before {
-      content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 8px; vertical-align: -1px; background: var(--ok);
-      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='11' width='16' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E") center / contain no-repeat;
-              mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='11' width='16' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E") center / contain no-repeat;
-    }
-    .privacy-line .pl-also { color: var(--text-sec); }
-    .short-hero .privacy-line { display: inline-block; text-align: left; }
 
     /* ============ workspace shell ============
        Tool chrome: a 340px settings rail on the LEFT, scrolling on its own,

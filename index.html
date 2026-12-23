@@ -122,7 +122,6 @@
       <a href="#code" data-i18n>Code</a>
       <a href="#terminal" data-i18n>Command</a>
       <a href="#entry" data-i18n>Entry Card</a>
-      <a href="#privacy" data-i18n>Privacy Line</a>
     </div>
     <div class="toc-links" data-group="g4">
       <a href="#dataviz" data-i18n>Data Viz</a>
@@ -740,7 +739,6 @@
               <div class="field"><label for="wsF1" data-i18n>Format</label><select class="select" id="wsF1"><option>PNG</option><option>WEBP</option></select></div>
               <div class="field"><label for="wsF2" data-i18n>Quality</label><input class="input" id="wsF2" value="92" /></div>
               <label class="check"><input type="checkbox" checked> <span data-i18n data-i18n-wrap>Keep metadata</span></label>
-              <div class="ws-rail-foot"><p class="privacy-line" data-i18n>Runs in your browser. Nothing you add here is uploaded.</p></div>
             </aside>
             <div class="ws-pane">
               <button type="button" class="cs-btn ws-toggle" data-ws-toggle style="margin-bottom:12px;" data-i18n>☰ Settings</button>
@@ -755,7 +753,6 @@
             <aside class="ws-rail">
               <div class="t-label" data-i18n>Settings</div>
               <div class="field"><label for="wsF3" data-i18n>Format</label><select class="select" id="wsF3"><option>PNG</option><option>WEBP</option></select></div>
-              <div class="ws-rail-foot"><p class="privacy-line" data-i18n>Runs in your browser. Nothing you add here is uploaded.</p></div>
             </aside>
             <div class="ws-pane"><span data-i18n data-i18n-wrap>The content pane owns its own scroll and takes every remaining pixel. Results, previews, and tables render here while the rail keeps the controls in reach.</span></div>
           </div>
@@ -765,10 +762,9 @@
           <div class="col">
             <div class="field"><label for="wsF4" data-i18n>Length</label><input class="input" id="wsF4" value="20" /></div>
             <div><button type="button" class="btn btn-primary" data-i18n>Generate</button></div>
-            <p class="privacy-line" data-i18n>Runs in your browser. Nothing you add here is uploaded.</p>
           </div>
         </div>
-        <div class="note" data-i18n-html>Inputs go at the top of the rail or in the pane’s empty state (a <a href="#shorthero">Short Hero</a>), settings below them, and the privacy line in <code>.ws-rail-foot</code>. Every output goes in one Export menu in the navbar through <code>data-carino-actions</code>, never in the rail. Classes: <code>.ws</code> › <code>.ws-rail</code> (+ <code>.ws-rail-foot</code>) and <code>.ws-pane</code>; <code>.ws-toggle</code>; <code>.col</code>. Load <code>carino-ui.js</code> for the drawer. Reference: Files, Topo, Netplan.</div>
+        <div class="note" data-i18n-html>Inputs go at the top of the rail or in the pane’s empty state (a <a href="#shorthero">Short Hero</a>), and settings below them. Every output goes in one Export menu in the navbar through <code>data-carino-actions</code>, never in the rail. Classes: <code>.ws</code> › <code>.ws-rail</code> (+ <code>.ws-rail-foot</code>) and <code>.ws-pane</code>; <code>.ws-toggle</code>; <code>.col</code>. Load <code>carino-ui.js</code> for the drawer. Reference: Files, Topo, Netplan.</div>
       </div>
     </section>
 
@@ -1017,7 +1013,7 @@
       <div class="spec-head">
         <div class="spec-num">28</div>
         <h2 data-i18n>Short Hero</h2>
-        <p data-i18n-html>A tool’s empty state. It sits inside the work pane, never as a band above it, and leaves as soon as there is work. It holds the one input target, example chips as a second way in, and the privacy line. Reference: Files and Topo.</p>
+        <p data-i18n-html>A tool’s empty state. It sits inside the work pane, never as a band above it, and leaves as soon as there is work. It holds the one input target and example chips as a second way in. Reference: Files and Topo.</p>
       </div>
       <div class="demo">
         <div class="pane-frame">
@@ -1029,7 +1025,6 @@
               <div class="dropzone" role="button" tabindex="0"><div data-i18n-html>Drop a file here or <strong>browse</strong></div><div class="dz-hint" data-i18n>Read in this browser</div></div>
             </div>
             <div class="examples"><span class="ex-label" data-i18n>Try:</span><button type="button" class="chip-tag" data-i18n>A photo</button><button type="button" class="chip-tag" data-i18n>A PDF</button><button type="button" class="chip-tag" data-i18n>An MP3</button></div>
-            <p class="privacy-line" data-i18n>Runs in your browser. Nothing you add here is uploaded.</p>
           </div>
         </div>
         <div class="demo-label" style="margin-top:18px;" data-i18n>Rail head: for tools that always open with content</div>
@@ -1039,34 +1034,14 @@
           </div>
         </div>
         <div class="note" data-i18n-html><strong>Rules.</strong> One <code>&lt;h1&gt;</code> per page, naming the job in plain words, not the product in capitals. The lede is two lines at most. Every tool has example chips or an “Open the example” link, and sample data says it is sample. Tools that always open with content (Desk, Netplan, Password, Aldis, Teleprompter) use <code>.rail-head</code> at the top of the rail instead.</div>
-        <div class="note" data-i18n-html>Classes: <code>.short-hero</code> › <code>img.mark</code>, <code>h1</code>, <code>.sh-lede</code>, <code>.sh-input</code>, <code>.examples</code> (<code>.ex-label</code> + <code>button.chip-tag</code>), <code>.privacy-line</code>. Compact form: <code>.short-hero.rail-head</code>.</div>
+        <div class="note" data-i18n-html>Classes: <code>.short-hero</code> › <code>img.mark</code>, <code>h1</code>, <code>.sh-lede</code>, <code>.sh-input</code>, <code>.examples</code> (<code>.ex-label</code> + <code>button.chip-tag</code>). Compact form: <code>.short-hero.rail-head</code>.</div>
       </div>
     </section>
 
-    <!-- 29. PRIVACY LINE -->
-    <section class="spec" id="privacy">
-      <div class="spec-head">
-        <div class="spec-num">29</div>
-        <h2 data-i18n>Privacy Line</h2>
-        <p data-i18n-html>One sentence, the same on every site, saying where the visitor’s things go. It must be literally true, so a page that contacts anything names it in the same line.</p>
-      </div>
-      <div class="demo">
-        <div class="privacy-stack">
-          <p class="privacy-line" data-i18n>Runs in your browser. Nothing you add here is uploaded.</p>
-          <p class="privacy-line"><span data-i18n>Runs in your browser. Nothing you add here is uploaded.</span>&nbsp;<span class="pl-also" data-i18n>Exchange rates come from frankfurter.app; nothing you type is sent.</span></p>
-          <p class="privacy-line"><span data-i18n>Runs in your browser. Nothing you add here is uploaded.</span>&nbsp;<span class="pl-also" data-i18n>In Chrome, speech is recognised by Google’s servers unless the on-device pack is installed.</span></p>
-          <p class="privacy-line" data-i18n>Progress is saved in this browser only. No account, nothing sent anywhere.</p>
-          <p class="privacy-line" data-i18n>Your answers stay in this link and this browser. Nothing is sent anywhere.</p>
-        </div>
-        <div class="note" data-i18n-html><strong>Where it goes.</strong> Tool: in the empty state and pinned to the foot of the rail. Suite: at the end of the hero’s lede. Learning: under the progress pill, worded for progress. Questionnaire: under the result. Product: under the install block. Live data names its source in the footer line instead (see <a href="#dataviz">Data Viz</a>).</div>
-        <div class="note" data-i18n-html>The first sentence is one i18n key shared fleet-wide; disclosure clauses go in <code>.pl-also</code>. Where a page sends nothing at all, back the claim with a meta CSP that limits <code>connect-src</code>, as Password does.</div>
-      </div>
-    </section>
-
-    <!-- 30. FILTER CHIPS -->
+    <!-- 29. FILTER CHIPS -->
     <section class="spec" id="fchips">
       <div class="spec-head">
-        <div class="spec-num">30</div>
+        <div class="spec-num">29</div>
         <h2 data-i18n>Filter Chips</h2>
         <p data-i18n-html>A Reference page’s first control: a sticky bar of facet chips with the number of entries shown. One choice per facet, and clicking a chosen chip clears it. Reference: Law.</p>
       </div>
@@ -1089,10 +1064,10 @@
       </div>
     </section>
 
-    <!-- 31. ENTRY CARD -->
+    <!-- 30. ENTRY CARD -->
     <section class="spec" id="entry">
       <div class="spec-head">
-        <div class="spec-num">31</div>
+        <div class="spec-num">30</div>
         <h2 data-i18n>Entry Card &amp; Source Line</h2>
         <p data-i18n-html>The dense card of a Reference page. Every entry ends in a source line: the publisher’s domain, a link, and the month it was last checked.</p>
       </div>
@@ -1125,10 +1100,10 @@
       </div>
     </section>
 
-    <!-- 32. STORE -->
+    <!-- 31. STORE -->
     <section class="spec" id="store">
       <div class="spec-head">
-        <div class="spec-num">32</div>
+        <div class="spec-num">31</div>
         <h2 data-i18n>Store</h2>
         <p data-i18n-html>Software’s storefront, made fleet components: a featured banner, shelves that scroll sideways, the store card and the category tile. Each is shown live in a Gold &amp; Black frame and a Colourful one. The markup is the same in both; only the <code>--sto-*</code> tokens change. The Colourful frame is light or dark as your system is, which is what <code>carino-theme.css</code> shows on a real page.</p>
       </div>
@@ -1167,10 +1142,10 @@
       </div>
     </section>
 
-    <!-- 33. LAB -->
+    <!-- 32. LAB -->
     <section class="spec" id="lab">
       <div class="spec-head">
-        <div class="spec-num">33</div>
+        <div class="spec-num">32</div>
         <h2 data-i18n>Lab &amp; Progress</h2>
         <p data-i18n-html>Learning pages end every topic in something to try. An inline lab sits at the stage it teaches; the step player walks an algorithm one step at a time. Reference: Learn (inline labs) and Hash (step player).</p>
       </div>
@@ -1199,10 +1174,10 @@
       </div>
     </section>
 
-    <!-- 34. FOOTER -->
+    <!-- 33. FOOTER -->
     <section class="spec" id="footer">
       <div class="spec-head">
-        <div class="spec-num">34</div>
+        <div class="spec-num">33</div>
         <h2 data-i18n>About</h2>
         <p data-i18n-html>No page has a footer. The navbar’s About button opens one popup: what the site is, then what this page must say, then contact and the legal and privacy page.</p>
       </div>
@@ -1219,10 +1194,10 @@
       </div>
     </section>
 
-    <!-- 35. PLAY CONTROLS -->
+    <!-- 34. PLAY CONTROLS -->
     <section class="spec" id="play">
       <div class="spec-head">
-        <div class="spec-num">35</div>
+        <div class="spec-num">34</div>
         <h2 data-i18n>Play Controls</h2>
         <p data-i18n-html>Games and ambient pieces share one stage and one set of keys, so a visitor who knows one knows them all. The stage takes every pixel under the navbar; help and pause open in a <a href="#modal">Modal</a>.</p>
       </div>
@@ -1251,10 +1226,10 @@
       </div>
     </section>
 
-    <!-- 36. PAGE TYPES -->
+    <!-- 35. PAGE TYPES -->
     <section class="spec" id="pagetypes">
       <div class="spec-head">
-        <div class="spec-num">36</div>
+        <div class="spec-num">35</div>
         <h2 data-i18n>Page Types</h2>
         <p data-i18n-html>Every Carino site is one page, and every page is one of eight types. The type fixes the layout: the blocks it must have, in order, the ones it may add, and the ones it never has. A site declares its type in <code>Carino-Systems/baseline/sites.json</code> as <code>"type"</code>; <code>"also"</code> names a second type whose blocks it borrows.</p>
       </div>
@@ -1282,7 +1257,6 @@
               <a class="pt-blk big" href="#workspace" data-i18n>Workspace</a>
               <a class="pt-blk" href="#shorthero" data-i18n>Short hero, as the empty state</a>
               <a class="pt-blk" href="#dropzone" data-i18n>Input and output, one place each</a>
-              <a class="pt-blk" href="#privacy" data-i18n>Privacy line</a>
             </div>
             <div class="pt-rule"><span class="pt-k" data-i18n>May</span> <span data-i18n>Keyboard keys, a help modal, a Bridge hand-off, one column for three settings or fewer, a light page when it is the exported document.</span></div>
             <div class="pt-rule never"><span class="pt-k" data-i18n>Never</span> <span data-i18n>An account, a second top bar, or anything sent to a server without saying so.</span></div>
@@ -1293,11 +1267,11 @@
             <div class="pt-head"><div class="c-title" data-i18n>Suite</div><span class="chip-tag">suite</span></div>
             <div class="pt-job" data-i18n>Several tools under one name. Each module keeps the Tool layout.</div>
             <div class="pt-wire">
-              <a class="pt-blk" href="#shorthero" data-i18n>Short hero, ending in the privacy line</a>
+              <a class="pt-blk" href="#shorthero" data-i18n>Short hero</a>
               <a class="pt-blk" href="#slice" data-i18n>Slice menu</a>
               <a class="pt-blk big" href="#workspace" data-i18n>Module, in the Tool layout</a>
             </div>
-            <div class="pt-rule"><span class="pt-k" data-i18n>May</span> <span data-i18n>A Live data or Learning module, which names its outside sources instead of the privacy line.</span></div>
+            <div class="pt-rule"><span class="pt-k" data-i18n>May</span> <span data-i18n>A Live data or Learning module, which names its outside sources.</span></div>
             <div class="pt-rule never"><span class="pt-k" data-i18n>Never</span> <span data-i18n>Modules in the navbar, tabs as the module chooser, or a module you cannot link to by #hash.</span></div>
             <div class="pt-refs"><a class="chip-tag" href="https://dcm.carino.systems/">dcm</a><a class="chip-tag" href="https://files.carino.systems/">files</a><a class="chip-tag" href="https://retina.carino.systems/">retina</a></div>
           </div>
@@ -1364,7 +1338,6 @@
               <a class="pt-blk" href="#landing" data-i18n>Systems, version and licence</a>
               <a class="pt-blk big" href="#terminal" data-i18n>Install, with copyable commands</a>
               <a class="pt-blk" href="#modal" data-i18n>Dialogs: features, docs, technical</a>
-              <a class="pt-blk" href="#privacy" data-i18n>Privacy line</a>
             </div>
             <div class="pt-rule"><span class="pt-k" data-i18n>May</span> <span data-i18n>Screenshots, a changelog, one tab per operating system.</span></div>
             <div class="pt-rule never"><span class="pt-k" data-i18n>Never</span> <span data-i18n>An install step you cannot copy, or a page that hides which systems it runs on.</span></div>
@@ -1657,7 +1630,7 @@
     document.getElementById("themeSnipCopy").addEventListener("click", function () { copyText(THEME_HEAD, this); });
     paintThemes();
 
-    // ---- section 32: store ----------------------------------------------
+    // ---- section 31: store ----------------------------------------------
     // Software's storefront, each component in a Gold & Black frame and a
     // Colourful one. The markup is identical; carino-branding.css gives each
     // frame its --sto-* values. The Colourful frame is light or dark as the
