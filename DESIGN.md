@@ -7,9 +7,9 @@ The values live in code, and when this file and the code disagree, the code wins
 |---|---|
 | Tokens, base, every production component | [`carino-ui.css`](carino-ui.css) |
 | Behaviour for the drawer, `#module` router, Export menu, modals | [`carino-ui.js`](carino-ui.js) |
-| Colourful theme and the theme switch | [`carino-theme.css`](carino-theme.css), [`carino-theme.js`](carino-theme.js) |
+| Colourful and Pink Moe themes and the theme switch | [`carino-theme.css`](carino-theme.css), [`carino-theme.js`](carino-theme.js) |
 | Section animations | [`carino-anim.css`](carino-anim.css) |
-| The gold C and every product mark | [`marks/`](marks/README.md) |
+| The C and every product mark | [`marks/`](marks/README.md) |
 | Page types, with live examples of every component | [branding.carino.systems](https://branding.carino.systems/) (`index.html`) |
 | Use of the name and marks | [`TRADEMARK.md`](TRADEMARK.md) |
 
@@ -19,6 +19,7 @@ When the style changes, edit `carino-ui.css` first, then update the reference pa
 
 - **Gold on black, one accent.** Sharp Gold (`--accent`, `#eab308`) is the only accent colour, used for
   interaction, focus, the active state and the brand. Green, red and blue appear only to show status.
+  A theme changes which colour the accent is (blue in Colourful, rose in Pink Moe), never how many there are.
 - **A single page with a declared type.** Every site is a single page of one of eight types (below), and the
   type decides which blocks the page has.
 - **Tokens, never raw values.** Colours, font sizes, fonts, radius and the navbar height come from tokens.
@@ -36,7 +37,7 @@ site byte for byte. Fix the canonical copy here, never a site's copy.
 ```html
 <link rel="stylesheet" href="carino-ui.css">
 <link rel="stylesheet" href="site.css">
-<link rel="stylesheet" href="carino-theme.css">   <!-- optional: the Colourful theme -->
+<link rel="stylesheet" href="carino-theme.css">   <!-- optional: Colourful and Pink Moe -->
 <script src="carino-navbar.js" data-app="Name" defer></script>
 ```
 
@@ -63,8 +64,59 @@ Gold & Black is the default theme. The tokens it declares:
   the theme's colour sweep; a page never sets one itself.
 - **Colourful** (`<html data-carino-theme="color">`) is a light theme with a blue accent (`#0b57d0`) and a dark
   variant that follows `prefers-color-scheme`. It remaps the same tokens and adds `--ct-*` tokens of its own.
-  Without the attribute the page is Gold & Black, so a page with no JS still looks right. The marks' gold ring
-  stays gold in both themes. Full spec: `SoftwareCatalog/docs/THEMES.md`.
+  Without the attribute the page is Gold & Black, so a page with no JS still looks right.
+  Full spec: `SoftwareCatalog/docs/THEMES.md`.
+- **Pink Moe** (`<html data-carino-theme="moe">`) is a soft light theme: a blush page under white cards, plum
+  ink and one deep rose accent, with a plum-black dark variant that follows `prefers-color-scheme` the same
+  way (`<html data-theme="light">` opts out). It remaps the same tokens, keeps its own values in `--moe-*`
+  and points every `--ct-*` name at them, so a rule written for Colourful's tokens serves both themes.
+- The marks' ring is gold in Gold & Black and Colourful; it is rose `#d6457f` in Pink Moe marks
+  (`<stem>-moe.svg`), which are shown only by the theme switch and moe artwork.
+
+Pink Moe's tokens, light / dark:
+
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `--bg` | `#fdf6f8` | `#1a1217` | page |
+| `--bg-card` | `#ffffff` | `#231920` | cards, panels, rails, modals |
+| `--bg-elev` | `#f8eaef` | `#2d2029` | wells |
+| `--border` | `#f0d5de` | `#54404b` | hairlines for cards and dividers, never a control's edge |
+| `--moe-line-strong` | `#ad6f87` | `#96768a` | the edge of an input, select, textarea or off switch (3:1 or better) |
+| `--accent` / `--border-hv` | `#b02a62` | `#f5a6c3` | the accent; border on hover and focus |
+| `--text` / `--text-sec` / `--text-muted` | `#2b1d23` / `#584650` / `#735a66` | `#f9eef2` / `#d0bcc5` / `#b09aa4` | primary / secondary / labels |
+| `--ok` / `--warn` / `--err` / `--info` | `#186a2c` / `#945e00` / `#962706` / `#1c5c9e` | `#7fd4a0` / `#f5cf6a` / `#ff8563` / `#93c0f7` | status only |
+| `--moe-on-accent` | `#ffffff` | `#43102a` | text on a filled accent |
+| `--moe-accent-strong` | `#8c1d4b` | `#f9c2d6` | a filled accent under the pointer |
+| `--moe-tonal` / `--moe-on-tonal` | `#fbdbe6` / `#5c0f31` | `#4f1f37` / `#ffd9e6` | the active item's fill and the text on it |
+| `--gold-text` | rose sweep `#b83f72 → #b02a62 → #8c1d4b` | `#fbd3e1 → #f5a6c3 → #e07fa6` | the wordmark |
+| `--moe-ring` | `#d6457f` | `#d6457f` | the moe marks' ring |
+| `--moe-gold` | `#eab308` | `#eab308` | the sparkle, decoration only |
+
+- Every text pair is WCAG AA or better in both variants; the lowest is `--warn` on a well, 4.66:1
+  (`tests/moe.test.mjs` computes them from `carino-theme.css`).
+- Text on `--moe-tonal` is always `--moe-on-tonal`: never the accent, a status colour or, on light,
+  `--text-muted`.
+- Status always carries its glyph (check, !, x, i) or a word; no ornament replaces it and `err` is never a
+  bare coloured dot: the freshness stamp (`.fresh`) shows `!` when stale and `×` on an error, and keeps its
+  dot only when fresh or paused. The strawberry category colour (`--moe-red`) is never used for status.
+- Selected text takes the tonal pair.
+- Gold stays as a jewel: the four-point sparkle is always `#eab308`, never text and never on a control.
+- **Ornaments** (Pink Moe only): heart, sparkle, notched petal and blossom, a polka-dot ground and the
+  dotted "petal rule" (`2px dotted var(--moe-petal)`). All are decorative and hidden from assistive
+  technology. At most three in a viewport (the polka ground and the petal rule do not count), never behind
+  body text, never inside a control, and corner ornaments are hidden at 640px and below. The polka ground
+  goes only on surfaces that hold art, not prose. The theme draws none on a site's landing or short hero;
+  only the reference page's hero carries them.
+- **The switch.** `carino-theme.js` puts one mark-button left of the navbar's "Carino". With two themes it is a
+  `role="switch"`. A site offers Pink Moe by adding `data-mark-moe="<its moe mark>"` to the script tag (and
+  `'moe'` to its head snippet): the button then cycles Gold & Black, Colourful, Pink Moe and is named
+  "Theme: X. Switch to Y". Three is the most a cycle carries; a fourth theme turns it into a radiogroup
+  menu. Without `data-mark-moe` a stored `moe` is ignored and the site stays as it was.
+- **`theme-color`** follows the theme's page colour, the same in the head snippet and in `carino-theme.js`:
+  `#050505` for Gold & Black, `#eef3fc` / `#0e1420` for Colourful, `#fdf6f8` / `#1a1217` for Pink Moe.
+- The favicon, app icon, `logo.svg`, the default share card and `404.html` stay gold in every theme: they
+  are cached or scriptless and cannot know the theme. `og/branding-moe.svg` is a Pink Moe share card kept
+  as an alternate that no page links.
 
 ## Type
 
@@ -92,13 +144,19 @@ nothing in between:
 - **Radius:** `--radius` 10px for general use. By component: 6px for buttons and inputs, 4px for toggles,
   chips and badges, 8px for alerts and dropdowns, 12px for cards, 14px for modals, 999px for pills, switches and
   thin bars, 50% for circles. Nothing in between (`tests/design.test.mjs` checks `carino-ui.css`).
+  Pink Moe sets `--radius` to 12px and makes buttons and chips pills (999px); every other component keeps
+  its radius.
 - **Borders:** a 1px `--border` hairline that turns gold on hover or focus.
 - **Focus:** one ring for every control, 2px of `--accent` set 2px off it (`:focus-visible`). An input shows its
   gold border and a 3px `--accent-glow` ring instead, and a slice draws its ring inside itself. A component
-  never removes the ring without drawing its own.
+  never removes the ring without drawing its own. In Pink Moe a field takes the ring as well, because its
+  resting edge is already a mid rose; a switch draws the ring on its track, a store category tile draws it
+  in the accent (its fill is a pastel), the theme switch draws it inside the button and the navbar's product
+  name is underlined.
 - **Native controls** (checkboxes, radios, ranges) take the accent through `accent-color` on `:root`.
 - **Elevation:** dark surfaces get deeper black shadows, and interactive gold gets `--accent-glow`. A card lifts
-  4px on hover. An entry card (Reference) never lifts.
+  4px on hover. An entry card (Reference) never lifts. In Pink Moe elevation replaces glow: cards rest on
+  the hairline with a soft plum shadow, and a filled button rests on a 2px edge that it presses into.
 - **Navbar:** `--nav-h` 60px. It stays on screen, so sticky elements sit at `top: var(--nav-h)`. The navbar comes
   from `carino-navbar.js` (no page builds its own) and has two links: the gold wordmark goes to the hub, the app
   chip goes to `./`. A page's controls move into it through `[data-carino-actions]` and use `.cs-btn` (32px).
@@ -156,7 +214,11 @@ the Carino navbar.
 
 - Transitions are short (0.15–0.25s) and only signal state changes.
 - Section animations (`carino-anim.css`) are ambient. They're gold strokes on black, one per category, looping
-  seamlessly over 1.5–4s, and animate only `stroke-dashoffset`, `transform` and `opacity`.
+  seamlessly over 1.5–4s, and animate only `stroke-dashoffset`, `transform` and `opacity`. Colourful and
+  Pink Moe recolour the strokes in `carino-theme.css` (one category colour each) and change nothing else;
+  `carino-anim.css` is the same file in every theme.
+- Pink Moe's ornaments are still. The one exception is the reference hero's largest sparkle, which twinkles
+  (opacity and scale) and rests under reduced motion.
 - Everything honours `prefers-reduced-motion`. Animations stop and hold a legible still frame instead of
   disappearing. On play pages, sound starts muted and any motion over 5s has a pause.
 
@@ -165,6 +227,14 @@ the Carino navbar.
 - The hub's **gold C** has an empty bowl. Each product's mark puts one pictogram of its job in the bowl. Use
   the **mark** (`<stem>.svg`) for a dock, hero or share card, and the **glyph** (`<stem>-glyph.svg`,
   `currentColor`) at text size and under about 32px. `marks/marks.py` draws all of them, so don't hand-edit them.
+- The **colour mark** (`<stem>-color.svg`) keeps the gold ring and paints the pictogram in four colours;
+  Colourful shows it. The **Pink Moe mark** (`<stem>-moe.svg`, the hub's included) has the same ring in rose
+  `#d6457f` (gold is 1.80:1 on the moe page, rose 3.93:1), a pictogram in wisteria, sky, leaf and peach, and one
+  gold sparkle in the top-right corner. It is shown only by the theme switch and moe artwork, is never a
+  favicon, and has no `.webp` or glyph of its own: the glyph is `currentColor` and already follows the theme.
+- The reference page's fleet grids show the gold and colour marks as files, on the theme's well. On a light
+  theme the gold ring is faint there (1.64:1 on Pink Moe's well); it is not meant to be read at that
+  contrast, which is why Pink Moe has marks of its own.
 - Pictograms are drawn from primitives (never copied from an icon set), use as few parts as possible, and
   include at least one solid shape so they survive at 16px.
 - Products are named **"Carino <Name>"**. The name and marks are trademarks: a fork drops them but keeps the
@@ -172,5 +242,9 @@ the Carino navbar.
 
 ## Print
 
-`documents/` holds the letter-size letterhead and document template in three themes (`negro`, `blanco`, `azul`,
-set by `data-theme`). To make a PDF, print from a Chromium browser with no margins and background graphics on.
+`documents/` holds the letter-size letterhead and document template in four themes (`negro`, `blanco`, `azul`,
+`rosa`, set by `data-theme`: `black`, `white`, `blue`, `pink`). This `data-theme` is the documents' own and
+has nothing to do with a web page's `<html data-theme="light">`. `rosa` is Pink Moe on paper: a rose C,
+heart bullets, dotted signature lines and a gold sparkle pair on the first page. It prints a full-page tint,
+so `blanco` stays the ink-saving choice. To make a PDF, print from a Chromium browser with no margins and
+background graphics on.

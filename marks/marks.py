@@ -12,8 +12,12 @@ is drawn in two variants from ONE pictogram, so they cannot drift apart:
     <stem>-color.svg  the mark with a colourful pictogram: the ring stays gold,
                       each part of the pictogram takes the next PALETTE colour.
                       For the playful pages (Software first); never the favicon.
+    <stem>-moe.svg    the Pink Moe mark: rose ring, pictogram in MOE_PALETTE, one
+                      gold sparkle in the top-right corner. Every stem, the hub
+                      included. Shown only by the theme switch and moe artwork;
+                      never the favicon, no webp, no glyph of its own.
 
-Run it and it rewrites all three for every site, plus sheet.html (the review
+Run it and it rewrites all of them for every site, plus sheet.html (the review
 page) and dicom-options/:
 
     python3 marks.py        # needs rsvg-convert and magick for the webp
@@ -60,6 +64,16 @@ RETIRED = {"multiweb", "media", "metadata"}   # MultiWeb, deleted 2026-10-29; Me
 # Stems added after the colour order was fixed: a set start instead of a sorted slot, so adding one recolours nothing else.
 LATE = {"files": 0, "atrium": 1, "cerberus": 2, "tm": 0, "donate": 1, "shop": 2, "support": 0, "url": 1, "awards": 3, "clinic": 0, "report": 0}
 
+# The Pink Moe variant (<html data-carino-theme="moe">). The ring is rose: gold
+# is 1.80:1 on the moe page. No palette colour is pink, so the pictogram always
+# separates from the ring; peach is last because it sits closest to it.
+MOE_RING = "#d6457f"
+MOE_PALETTE = ["#8a5cc2", "#3f86c9", "#3f9440", "#d4663a"]   # wisteria, sky, leaf, peach
+# One gold sparkle in the free top-right corner: 9 units across, centred (89, 13).
+MOE_DECO = ('<path d="M12 2Q12.9 11.1 22 12Q12.9 12.9 12 22Q11.1 12.9 2 12Q11.1 11.1 12 2Z" '
+            'transform="translate(83.6 7.6) scale(0.45)" fill="#eab308"/>')
+
+# wallpapers/make_wallpapers.py reads this path with a regex: keep its text.
 BARE_C = ('<path d="M 81.07 25.82 A 34.81 34.81 0 1 0 81.07 74.18" fill="none" '
           f'stroke="{GOLD}" stroke-width="16.38" stroke-linecap="butt"/>')
 
@@ -194,16 +208,16 @@ def esc(s):
     return s.replace("&", "&amp;").replace('"', "&quot;")
 
 
-def mark_svg(label, body):
+def mark_svg(label, body, ring=GOLD, ink=GOLD, deco=""):
     """The ring, with the pictogram (if any) scaled into its bowl."""
     inner = ""
     if body is not None:
         tx, ty = CX - 12 * SCALE, CY - 12 * SCALE
         inner = (f'<g transform="translate({tx:.3f} {ty:.3f}) scale({SCALE:.5f})" fill="none" '
-                 f'stroke="{GOLD}" stroke-width="{MARK_STROKE}" stroke-linecap="round" '
-                 f'stroke-linejoin="round">{body.replace("{F}", GOLD)}</g>')
+                 f'stroke="{ink}" stroke-width="{MARK_STROKE}" stroke-linecap="round" '
+                 f'stroke-linejoin="round">{body.replace("{F}", ink)}</g>')
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" '
-            f'width="512" height="512" role="img" aria-label="{esc(label)}">{BARE_C}{inner}</svg>')
+            f'width="512" height="512" role="img" aria-label="{esc(label)}">{BARE_C.replace(GOLD, ring)}{inner}{deco}</svg>')
 
 
 def top_level_parts(body):
@@ -223,11 +237,11 @@ def top_level_parts(body):
     return parts
 
 
-def color_body(stem, body):
-    """Each top-level part stroked and filled in the next PALETTE colour."""
+def color_body(stem, body, palette=PALETTE):
+    """Each top-level part stroked and filled in the next palette colour."""
     if stem in PC:
         out = PC[stem]
-        for i, c in enumerate(PALETTE):
+        for i, c in enumerate(palette):
             out = out.replace("{C%d}" % i, c)
         return out
     # Each mark starts its cycle on a different one of the first three
@@ -236,7 +250,7 @@ def color_body(stem, body):
     first = LATE[stem] if stem in LATE else (order.index(stem) % 3 if stem in P else 0)
     out = []
     for i, part in enumerate(top_level_parts(body)):
-        c = PALETTE[(first + i) % len(PALETTE)]
+        c = palette[(first + i) % len(palette)]
         head_end = part.index(">") + (0 if part[part.index(">") - 1] != "/" else -1)
         head = part[:head_end]
         if 'stroke="' not in head:   # keep an explicit stroke="none"
@@ -250,6 +264,12 @@ def color_svg(label, stem, body):
     return mark_svg(label, color_body(stem, body)) if body is not None else None
 
 
+def moe_svg(label, stem, body):
+    """The Pink Moe mark: rose ring, MOE_PALETTE pictogram, the sparkle."""
+    return mark_svg(label, color_body(stem, body, MOE_PALETTE) if body is not None else None,
+                    ring=MOE_RING, ink=MOE_RING, deco=MOE_DECO)
+
+
 def glyph_svg(label, body):
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" '
             f'role="img" aria-label="{esc(label)}" fill="none" stroke="currentColor" '
@@ -257,28 +277,36 @@ def glyph_svg(label, body):
             f'{body.replace("{F}", "currentColor")}</svg>')
 
 
-def sheet_row(name, src, glyph, color_src=None):
+def sheet_row(name, src, glyph, color_src=None, moe_src=None):
     g = glyph or ""
     small = g.replace('width="24" height="24"', 'width="16" height="16"')
     return (f'<div class="row"><span class="name">{name}</span>'
             + "".join(f'<img src="{src}" width="{s}" height="{s}" alt="">' for s in (128, 64, 32, 16))
             + (f'<span class="g light"><img src="{color_src}" width="64" height="64" alt="">'
                f'<img src="{color_src}" width="32" height="32" alt=""></span>' if color_src else "")
+            + (f'<span class="g moe"><img src="{moe_src}" width="64" height="64" alt="">'
+               f'<img src="{moe_src}" width="32" height="32" alt=""></span>' if moe_src else "")
             + (f'<span class="g dark">{g}{small}</span><span class="g light">{g}</span>' if g else "")
             + '</div>')
 
 
-SHEET_CSS = ("body{margin:0;background:#0c0a09;color:#e7e5e4;font:13px system-ui;padding:16px}"
-             ".grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(760px,1fr));gap:6px 24px}"
-             ".row{display:flex;align-items:center;gap:14px;border-bottom:1px solid #292524;padding:4px 0}"
-             ".name{width:200px;flex:none}"
-             ".g{display:inline-flex;gap:10px;align-items:center;padding:6px 8px;border-radius:6px}"
-             ".dark{color:#e7e5e4}.light{background:#fafaf9;color:#1c1917}")
+SHEET_HEAD = "body{margin:0;background:#0c0a09;color:#e7e5e4;font:13px system-ui;padding:16px}"
+SHEET_GRID = ".grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(%dpx,1fr));gap:6px 24px}"
+SHEET_REST = (".row{display:flex;align-items:center;gap:14px;border-bottom:1px solid #292524;padding:4px 0}"
+              ".name{width:200px;flex:none}"
+              ".g{display:inline-flex;gap:10px;align-items:center;padding:6px 8px;border-radius:6px}"
+              ".dark{color:#e7e5e4}.light{background:#fafaf9;color:#1c1917}")
+SHEET_CSS = SHEET_HEAD + SHEET_GRID % 760 + SHEET_REST
+# The main sheet has one more cell per row, on the moe page colour.
+SHEET_CSS_MOE = SHEET_HEAD + SHEET_GRID % 900 + SHEET_REST + ".moe{background:#fdf6f8}"
 
 
-def sheet(title, rows):
-    return (f'<!doctype html><meta charset="utf-8"><title>{title}</title><style>{SHEET_CSS}</style>'
-            '<p>mark 128/64/32/16 &middot; colour mark 64/32 on light &middot; glyph 24/16 on dark &middot; glyph on light</p>'
+def sheet(title, rows, moe=False):
+    return (f'<!doctype html><meta charset="utf-8"><title>{title}</title>'
+            f'<style>{SHEET_CSS_MOE if moe else SHEET_CSS}</style>'
+            '<p>mark 128/64/32/16 &middot; colour mark 64/32 on light &middot; '
+            + ('moe mark 64/32 on the moe page &middot; ' if moe else '')
+            + 'glyph 24/16 on dark &middot; glyph on light</p>'
             f'<div class="grid">{"".join(rows)}</div>')
 
 
@@ -347,7 +375,9 @@ if __name__ == "__main__":
             write(os.path.join(OUT, f"{stem}-glyph.svg"), g)
             color = f"{stem}-color.svg"
             write(os.path.join(OUT, color), color_svg(label, stem, body))
-        rows.append(sheet_row(stem, f"{stem}.svg", g, color))
+        moe = f"{stem}-moe.svg"
+        write(os.path.join(OUT, moe), moe_svg(label, stem, body))
+        rows.append(sheet_row(stem, f"{stem}.svg", g, color, moe))
         if not raster:
             continue
         # 50x50 lossless webp: the size and format the fleet's favicons already use.
@@ -356,7 +386,7 @@ if __name__ == "__main__":
         subprocess.run(["magick", png, "-define", "webp:lossless=true",
                         os.path.join(OUT, f"{stem}.webp")], check=True)
         os.remove(png)
-    write(os.path.join(OUT, "sheet.html"), sheet("Carino marks", rows))
+    write(os.path.join(OUT, "sheet.html"), sheet("Carino marks", rows, moe=True))
     n = dicom_options()
     print(f"{len(MARKS)} marks written to {OUT}, {n} DICOM options"
           + ("" if raster else "  (svg only: no rsvg-convert/magick)"))
