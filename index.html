@@ -27,15 +27,15 @@
   <script type="application/json" id="carino-head-i18n">{"es": {"title": "Carino Branding — Referencia del sistema de diseño", "desc": "La referencia viva del sistema de diseño: tokens, componentes y fragmentos listos para copiar para cada proyecto Carino.", "line": "El sistema de diseño de todos los sitios Carino."}, "pt-BR": {"title": "Carino Branding — Referência do design system", "desc": "A referência viva do design system: tokens, componentes e trechos prontos para copiar para todos os projetos Carino.", "line": "O sistema de design de todos os sites Carino."}, "ja": {"title": "Carino Branding — デザインシステム リファレンス", "desc": "常に最新のデザインシステム リファレンス。すべてのCarinoプロジェクト向けのトークン、コンポーネント、コピー用スニペット。", "line": "すべての Carino サイトのデザインシステム。"}, "ru": {"title": "Carino Branding — справочник дизайн-системы", "desc": "Живой справочник дизайн-системы: токены, компоненты и готовые к копированию фрагменты для всех проектов Carino.", "line": "Дизайн-система, на которой построены все сайты Carino."}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Carino Branding", "url": "https://branding.carino.systems/", "description": "The living design-system reference — tokens, components and copy-ready snippets for every Carino project.", "operatingSystem": "Any (runs in a web browser)", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Miguel Cariño", "url": "https://carino.systems/"}}</script>
   <!-- /carino:head -->
-  <!-- Theme before first paint, so neither theme flashes the other:
-       ?theme=gold|color (review links; not stored) > carino-theme cookie
+  <!-- Theme before first paint, so no theme flashes another:
+       ?theme=gold|color|moe (review links; not stored) > carino-theme cookie
        (shared across *.carino.systems) > localStorage > Gold & Black. -->
   <meta name="theme-color" content="#050505" id="carinoThemeColor">
   <script>
   // @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&dn=expat.txt Expat
   (function () {
     var d = document.documentElement, t = null;
-    function pick(v) { return v === 'gold' ? 'gold' : (v === 'color' || v === 'colour') ? 'color' : null; }
+    function pick(v) { return v === 'gold' ? 'gold' : (v === 'color' || v === 'colour') ? 'color' : v === 'moe' ? 'moe' : null; }
     try { t = pick(new URLSearchParams(location.search).get('theme')); } catch (e) {}
     if (!t) { try { var m = document.cookie.match(/(?:^|;\s*)carino-theme=([^;]*)/); if (m) t = pick(decodeURIComponent(m[1])); } catch (e) {} }
     if (!t) { try { t = pick(localStorage.getItem('carino-theme')); } catch (e) {} }
@@ -43,7 +43,9 @@
     d.setAttribute('data-carino-theme', t);
     var dark = d.getAttribute('data-theme') !== 'light' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
     var meta = document.getElementById('carinoThemeColor');
-    if (meta) meta.content = t === 'gold' ? '#050505' : (dark ? '#0e1420' : '#eef3fc');
+    // theme-color per theme: [light, dark]
+    var META = { gold: ['#050505', '#050505'], color: ['#eef3fc', '#0e1420'], moe: ['#fdf6f8', '#1a1217'] };
+    if (meta) meta.content = META[t][dark ? 1 : 0];
   })();
   // @license-end
   </script>
@@ -51,7 +53,7 @@
   <link rel="stylesheet" href="fonts/carino-fonts.css">
   <link rel="stylesheet" href="carino-branding.css">
   <link rel="stylesheet" href="carino-anim.css">
-  <!-- Colourful theme + the switch; nothing applies until data-carino-theme="color". -->
+  <!-- Colourful and Pink Moe + the switch; nothing applies until data-carino-theme is "color" or "moe". -->
   <link rel="stylesheet" href="carino-theme.css">
   <!-- Without scripts nothing opens a section, so every section shows and the bar's links jump to them. -->
   <noscript><style>.spec { display: block !important; } .toc-links { display: flex !important; }</style></noscript>
@@ -169,15 +171,17 @@
       </div>
 
       <div class="demo">
-        <div class="demo-label" data-i18n>Three variants</div>
+        <div class="demo-label" data-i18n>Four variants</div>
         <div class="mark-lockup">
           <img class="mark-big" src="marks/retina.svg" alt="" width="128" height="128">
           <img class="mark-big" src="marks/retina-color.svg" alt="" width="128" height="128">
+          <img class="mark-big" src="marks/retina-moe.svg" alt="" width="128" height="128">
           <span class="mark-glyph" style="--g:url(marks/retina-glyph.svg);width:48px;height:48px"></span>
           <span class="mark-glyph" style="--g:url(marks/retina-glyph.svg);width:24px;height:24px"></span>
         </div>
         <div class="note" data-i18n-html>Every tool is drawn twice from one pictogram, so the two cannot drift apart. The <b>mark</b> &mdash; ring and pictogram, gold on transparency &mdash; identifies the app in a dock, a hero or a share card. The <b>glyph</b> &mdash; the pictogram alone, stroke 2 on a 24 grid, in <code>currentColor</code> &mdash; is for text-sized places: a list row, a navbar tag. It sits beside each mark as <code>marks/&lt;site&gt;-glyph.svg</code>.</div>
         <div class="note" data-i18n-html>The <b>colour mark</b> keeps the gold ring and paints each part of the pictogram in the next palette colour. It is the Colourful theme&rsquo;s mark: the theme switch and a Colourful page&rsquo;s hero use it, never a favicon. It sits beside each mark as <code>marks/&lt;site&gt;-color.svg</code>.</div>
+        <div class="note" data-i18n-html>The <b>Pink Moe mark</b> turns the ring rose, <code>#d6457f</code>, paints the pictogram in four soft colours and adds one gold sparkle in the free corner. It is the Pink Moe theme&rsquo;s mark: the theme switch and Pink Moe artwork use it, never a favicon. It sits beside each mark as <code>marks/&lt;site&gt;-moe.svg</code>.</div>
       </div>
 
       <div class="demo">
@@ -195,7 +199,7 @@
       <div class="demo">
         <div class="demo-label" data-i18n>The fleet in colour</div>
         <div class="mark-grid" id="markGridColor"></div>
-        <div class="note" data-i18n-html>The same pictograms, one palette colour per part. The hub has no pictogram, so it has no colour mark: the gold <code>C</code> stands for the fleet in both themes.</div>
+        <div class="note" data-i18n-html>The same pictograms, one palette colour per part. The hub has no pictogram, so it has no colour mark: the gold <code>C</code> stands for the fleet in Gold &amp; Black and in Colourful. The Pink Moe marks, the hub&rsquo;s included, are under <a href="#themes">Themes</a>.</div>
       </div>
     </section>
 
@@ -218,13 +222,13 @@
       <div class="spec-head">
         <div class="spec-num">03</div>
         <h2 data-i18n>Themes</h2>
-        <p data-i18n-html>Two skins over one markup, picked by <code>&lt;html data-carino-theme&gt;</code>. <b>Gold &amp; Black</b> is the default and the identity: no attribute, no script and no stored choice all land on it. <b>Colourful</b> is a light skin with a dark variant that follows the system. It gives the same tokens new values, so every component that reads them follows on its own. The switch is the site&rsquo;s mark, left of the navbar&rsquo;s <b>Carino</b>.</p>
+        <p data-i18n-html>Three skins over one markup, picked by <code>&lt;html data-carino-theme&gt;</code>. <b>Gold &amp; Black</b> is the default and the identity: no attribute, no script and no stored choice all land on it. <b>Colourful</b> is a light skin with a dark variant that follows the system. <b>Pink Moe</b> is a blush-pink skin with plum ink and one deep rose, and a dark variant of its own. Both give the same tokens new values, so every component that reads them follows on its own. The switch is the site&rsquo;s mark, left of the navbar&rsquo;s <b>Carino</b>.</p>
       </div>
 
       <div class="demo">
-        <div class="demo-label" data-i18n>One interface, three renderings</div>
+        <div class="demo-label" data-i18n>One interface, five renderings</div>
         <div class="tf-trio" id="themeTrio"></div>
-        <div class="note" data-i18n-html>Each frame sets its own token values, so all three look the same whatever theme the page is in. The markup is identical: <code>--bg</code>, <code>--accent</code> and <code>--text</code> change and the components follow. Gold &amp; Black marks a choice with a solid gold fill and black text; Colourful with a tonal blue pill, and fills its primary button in the accent. The mark&rsquo;s ring stays gold in all three.</div>
+        <div class="note" data-i18n-html>Each frame sets its own token values, so all five look the same whatever theme the page is in. The markup is identical: <code>--bg</code>, <code>--accent</code> and <code>--text</code> change and the components follow. Gold &amp; Black marks a choice with a solid gold fill and black text; Colourful with a tonal blue pill and Pink Moe with a tonal rose one, and both fill the primary button in the accent. The mark&rsquo;s ring is gold in the first three and rose in Pink Moe.</div>
       </div>
 
       <div class="demo">
@@ -233,13 +237,24 @@
         <div class="demo-label tf-sub" data-i18n>Colourful tokens · dark</div>
         <div class="swatches" id="ctSwatchesDark"></div>
         <div class="note" data-i18n-html>The names from <a href="#tokens">Color Tokens</a> with new values, in <code>carino-theme.css</code> under <code>:root[data-carino-theme="color"]</code>. Dark applies under <code>prefers-color-scheme: dark</code>, and <code>&lt;html data-theme="light"&gt;</code> keeps a site light. Still one accent: a single interactive blue, <code>#0b57d0</code> on light and <code>#a8c7fa</code> on dark. The <code>--ct-*</code> tokens exist only in Colourful: the text on a filled accent, the tonal pill and the neutral cover an icon sits on.</div>
-        <div class="note" data-i18n-html><strong>Contrast.</strong> All text meets WCAG AA in all three renderings. The lowest pair is muted text on a well: 5.6:1 on light, 5.5:1 on dark. On light, the navbar&rsquo;s <b>Carino</b> keeps its gold but deepens to <code>#c26a06 → #92400e</code> so it still reads on white.</div>
+        <div class="note" data-i18n-html><strong>Contrast.</strong> All text meets WCAG AA in Gold &amp; Black and in both Colourful renderings. The lowest pair is muted text on a well: 5.6:1 on light, 5.5:1 on dark. On light, the navbar&rsquo;s <b>Carino</b> keeps its gold but deepens to <code>#c26a06 → #92400e</code> so it still reads on white.</div>
+      </div>
+
+      <div class="demo">
+        <div class="demo-label" data-i18n>Pink Moe tokens · light</div>
+        <div class="swatches" id="moeSwatchesLight"></div>
+        <div class="demo-label tf-sub" data-i18n>Pink Moe tokens · dark</div>
+        <div class="swatches" id="moeSwatchesDark"></div>
+        <div class="note" data-i18n-html>The same names again, under <code>:root[data-carino-theme="moe"]</code>, with the dark values under <code>prefers-color-scheme: dark</code> and the same <code>&lt;html data-theme="light"&gt;</code> opt-out. Still one accent: a deep rose, <code>#b02a62</code> on light and <code>#f5a6c3</code> on dark. The <code>--moe-*</code> tokens exist only in Pink Moe, and every <code>--ct-*</code> name is an alias of one, so a rule written for Colourful serves both. <code>--moe-line-strong</code> is the edge of a field or a switch, because <code>--border</code> is only a hairline here. Text on <code>--moe-tonal</code> is always <code>--moe-on-tonal</code>. <code>--radius</code> grows to 12px and buttons and chips become pills; nothing else changes shape.</div>
+        <div class="note" data-i18n-html><strong>Contrast.</strong> All text meets WCAG AA in both renderings. The lowest pair on light is <code>--warn</code> on a well, 4.7:1; on dark it is muted text on the tonal fill, 5.0:1. The status colours differ in lightness as well as hue, and each still carries its glyph or a word. The navbar&rsquo;s <b>Carino</b> turns rose with the mark&rsquo;s ring, 4.9:1 or better on the page. Gold stays as one small jewel, the sparkle <code>--moe-gold</code>: decoration only, never text and never on a control.</div>
       </div>
 
       <div class="demo">
         <div class="demo-label" data-i18n>Category colours and icon hues</div>
         <div class="tf-pair" id="themeCats"></div>
+        <div class="tf-pair tf-more" id="themeCatsMoe"></div>
         <div class="note" data-i18n-html>Colourful gives every category its own colour. <code>.ct-cat-*</code> sets four values: <code>--c</code> the fill, <code>--on</code> the text on it, <code>--t</code> a tonal fill and <code>--tt</code> the text on that. <code>.ct-hue-0</code>&hellip;<code>6</code> paint an icon from <code>--ta</code> to <code>--tb</code>; on dark the lighter one carries it. An icon sits on the neutral <code>--ct-cover</code>, never on a filled tile. The strokes <code>--ct-blue</code>&hellip;<code>--ct-indigo</code> draw this page&rsquo;s animations, slice numerals and page-type cards. Gold &amp; Black has no category colours: there, gold is the only colour.</div>
+        <div class="note" data-i18n-html>Pink Moe has the same eight classes and seven hues in its own palette, softer and warmer. Its red is a strawberry, set apart from the brick red of <code>--err</code> and never used for a status. On dark the fills turn pastel and carry deep ink of their own hue.</div>
       </div>
 
       <div class="demo">
@@ -247,23 +262,32 @@
         <div class="tf-pair" id="themeSwitchDemo"></div>
         <dl class="mark-spec tsw-spec">
           <div><dt data-i18n>Shows</dt><dd data-i18n>The current theme’s mark, 28px</dd></div>
-          <div><dt data-i18n>Hover</dt><dd data-i18n>The other theme’s mark, fine pointers only</dd></div>
+          <div><dt data-i18n>Hover</dt><dd data-i18n>The next theme’s mark, fine pointers only</dd></div>
+          <div><dt data-i18n>Order</dt><dd data-i18n>Gold &amp; Black, Colourful, Pink Moe, then round again</dd></div>
           <div><dt data-i18n>Hit area</dt><dd>32 &times; 32px &middot; radius 8px</dd></div>
           <div><dt data-i18n>Spacing</dt><dd>margin 0 8px 0 -4px</dd></div>
           <div><dt data-i18n>Focus</dt><dd>2px solid --accent &middot; offset 1px</dd></div>
           <div><dt data-i18n>Placement</dt><dd data-i18n>Immediately left of the navbar brand</dd></div>
-          <div><dt data-i18n>Name</dt><dd data-i18n-html>“Toggle theme” · <code>role="switch"</code></dd></div>
+          <div><dt data-i18n>Name, two themes</dt><dd data-i18n-html>“Toggle theme” · <code>role="switch"</code></dd></div>
+          <div><dt data-i18n>Name, three themes</dt><dd data-i18n-html>“Theme: Pink Moe. Switch to Gold &amp; Black” · a plain <code>&lt;button&gt;</code></dd></div>
           <div><dt data-i18n>Transition</dt><dd data-i18n>A circle grown from the switch, .62s</dd></div>
         </dl>
         <div class="demo-row tsw-try"><button type="button" class="btn" id="themeTryBtn" data-i18n>Switch this page</button></div>
-        <div class="note" data-i18n-html>The switch is the site&rsquo;s own mark, so every site already has one. <code>carino-theme.js</code> inserts it as a real <code>&lt;button&gt;</code> just before <code>#carinoNav .cn-brand .brand-name</code>, without editing <code>carino-navbar.js</code>. It shows the current theme and, under a mouse, the theme a click switches to; touch skips the hover, which would stick after a tap. The new theme grows as a circle out of the switch (View Transitions), and changes at once without the API, in a hidden tab or under <code>prefers-reduced-motion</code>. The two marks above switch their own frame; the button switches this page.</div>
+        <div class="note" data-i18n-html>The switch is the site&rsquo;s own mark, so every site already has one. <code>carino-theme.js</code> inserts it as a real <code>&lt;button&gt;</code> just before <code>#carinoNav .cn-brand .brand-name</code>, without editing <code>carino-navbar.js</code>. It shows the current theme and, under a mouse, the theme a click switches to; touch skips the hover, which would stick after a tap. The new theme grows as a circle out of the switch (View Transitions), and changes at once without the API, in a hidden tab or under <code>prefers-reduced-motion</code>. The three marks above each step their own frame; the button steps this page.</div>
+        <div class="note" data-i18n-html><strong>Two themes or three.</strong> A site offers Pink Moe only when its <code>carino-theme.js</code> tag carries <code>data-mark-moe</code>; the attribute has no default path, and without it the switch is the two-theme switch it always was. With it a click steps Gold &amp; Black, Colourful, Pink Moe and round again, so any theme is two presses away at most. If the Pink Moe mark fails to load, the switch goes back to two themes. A fourth theme would turn the cycle into a menu.</div>
       </div>
 
       <div class="demo">
         <div class="demo-label" data-i18n>Colour marks</div>
         <div class="mark-grid mark-pairs" id="markColorGrid"></div>
         <div class="note" data-i18n-html><code>marks/marks.py</code> writes <code>&lt;site&gt;-color.svg</code> beside every mark. The ring stays gold; each part of the pictogram takes the next palette colour, in the order <code>#4285f4</code> blue, <code>#ea4335</code> red, <code>#34a853</code> green, <code>#fbbc04</code> yellow. Yellow is last because it sits closest to the gold ring. The first colour rotates by stem through the first three, so one-part pictograms are not all blue side by side. A pictogram that reads better solid once each part has its own colour gets an override in <code>PC</code>, like Software&rsquo;s four tiles. The hub has no pictogram, so it has no colour mark.</div>
-        <div class="note" data-i18n-html><strong>Never a favicon.</strong> The tab icon <code>&lt;site&gt;.webp</code>, the share card and the app icon stay the gold mark in both themes: a favicon is cached and cannot know the theme. A colour mark appears only where the theme is known, on the switch and inside a Colourful page.</div>
+        <div class="note" data-i18n-html><strong>Never a favicon.</strong> The tab icon <code>&lt;site&gt;.webp</code>, the share card and the app icon stay the gold mark in every theme: a favicon is cached and cannot know the theme. A colour mark or a Pink Moe mark appears only where the theme is known, on the switch and inside a page in that theme.</div>
+      </div>
+
+      <div class="demo">
+        <div class="demo-label" data-i18n>Pink Moe marks</div>
+        <div class="mark-grid mark-moe" id="markMoeGrid"></div>
+        <div class="note" data-i18n-html><code>marks/marks.py</code> also writes <code>&lt;site&gt;-moe.svg</code>, for all 49. The ring turns rose, <code>#d6457f</code>, with its geometry untouched. The pictogram is painted like a colour mark, in <code>#8a5cc2</code> wisteria, <code>#3f86c9</code> sky, <code>#3f9440</code> leaf and <code>#d4663a</code> peach. Peach is last because it sits closest to the ring, and none of the four is pink, so the pictogram always stands apart from the ring. One gold sparkle sits in the free top-right corner; at 28px it is a glint. The hub has one too: the rose ring and the sparkle, its bowl still empty.</div>
       </div>
 
       <div class="demo">
@@ -272,19 +296,20 @@
           <table class="data">
             <thead><tr><th>#</th><th data-i18n>Read from</th><th data-i18n>Kept</th><th data-i18n>Reach</th></tr></thead>
             <tbody>
-              <tr><td>1</td><td><code>?theme=gold|color</code></td><td data-i18n>Not stored; a click drops it from the URL</td><td data-i18n>This visit, for review links</td></tr>
+              <tr><td>1</td><td><code>?theme=gold|color|moe</code></td><td data-i18n>Not stored; a click drops it from the URL</td><td data-i18n>This visit, for review links</td></tr>
               <tr><td>2</td><td data-i18n-html><code>carino-theme</code> cookie</td><td data-i18n-html><code>Path=/</code>, a year, <code>SameSite=Lax</code>, <code>Secure</code> on https</td><td data-i18n-html>Every subdomain, through <code>Domain=.carino.systems</code></td></tr>
               <tr><td>3</td><td><code>localStorage</code></td><td data-i18n>Written with the cookie</td><td data-i18n-html>This origin; the <code>storage</code> event moves other open tabs</td></tr>
               <tr><td>4</td><td data-i18n>Default</td><td>&mdash;</td><td data-i18n>Gold &amp; Black</td></tr>
             </tbody>
           </table>
         </div>
-        <div class="note" data-i18n-html>The first one found wins. <code>?theme=</code> also takes <code>colour</code>. The cookie outranks <code>localStorage</code> so a choice made on one subdomain carries to the others. Every switch fires <code>carino:themechange</code> with <code>detail.theme</code>, and the <code>theme-color</code> meta follows: <code>#050505</code>, <code>#eef3fc</code> on light, <code>#0e1420</code> on dark. Its id is <code>carinoThemeColor</code>, the fleet name; software.carino.systems still uses the older <code>scThemeColor</code>.</div>
+        <div class="note" data-i18n-html>The first one found wins. <code>?theme=</code> also takes <code>colour</code>. The cookie outranks <code>localStorage</code> so a choice made on one subdomain carries to the others. Every switch fires <code>carino:themechange</code> with <code>detail.theme</code>, and the <code>theme-color</code> meta follows: <code>#050505</code> for Gold &amp; Black, <code>#eef3fc</code> on light and <code>#0e1420</code> on dark for Colourful, <code>#fdf6f8</code> and <code>#1a1217</code> for Pink Moe. Its id is <code>carinoThemeColor</code>, the fleet name; software.carino.systems still uses the older <code>scThemeColor</code>.</div>
+        <div class="note" data-i18n-html>The stored values are <code>gold</code>, <code>color</code> and <code>moe</code>. A site that does not offer Pink Moe reads a stored <code>moe</code> as Gold &amp; Black and leaves it stored, so the choice comes back on the sites that do.</div>
 
         <div class="demo-label tf-sub" data-i18n>The no-flash head snippet</div>
         <div class="terminal-wrapper tf-snip"><pre class="code" id="themeHeadSnippet"></pre><button type="button" class="copy-btn term-copy" id="themeSnipCopy"><span data-i18n>Copy</span></button></div>
-        <div class="note" data-i18n-html>Verbatim from this page&rsquo;s head. It goes right after <code>&lt;!-- /carino:head --&gt;</code> and before any stylesheet, never inside the generated block, so the theme is set before first paint and neither theme flashes the other. Every read is in a <code>try</code>, so a sandboxed frame still gets a theme.</div>
-        <div class="note" data-i18n-html><strong>Accessibility.</strong> The switch is <code>role="switch"</code>, on for Colourful, with <code>aria-checked</code> kept in step. Its name and tooltip are &ldquo;Toggle theme&rdquo; in every language, redone on <code>carino:langchange</code>. Enter and Space toggle it, and focus draws a 2px ring in the theme&rsquo;s accent. Hover needs <code>(hover: hover) and (pointer: fine)</code>, and reduced motion swaps the circle for an instant change.</div>
+        <div class="note" data-i18n-html>Verbatim from this page&rsquo;s head. It goes right after <code>&lt;!-- /carino:head --&gt;</code> and before any stylesheet, never inside the generated block, so the theme is set before first paint and no theme flashes another. Every read is in a <code>try</code>, so a sandboxed frame still gets a theme.</div>
+        <div class="note" data-i18n-html><strong>Accessibility.</strong> With two themes the switch is <code>role="switch"</code>, on for Colourful, with <code>aria-checked</code> kept in step, and its name and tooltip are &ldquo;Toggle theme&rdquo;. With three it is a plain button, because a switch has two states: its name says where it is and where a click goes, and a polite live region says the new theme after each click. Both names are in every language and redone on <code>carino:langchange</code>. Enter and Space work it, and focus draws a 2px ring in the theme&rsquo;s accent. Hover needs <code>(hover: hover) and (pointer: fine)</code>, and reduced motion swaps the circle for an instant change.</div>
       </div>
     </section>
 
@@ -986,7 +1011,8 @@
           <header class="landing-hero">
             <div class="lh-wrap">
               <div class="lh-mark" aria-hidden="true">
-                <img class="mark" src="marks/branding.svg" alt="" width="100" height="100">
+                <img class="mark mk-gold" src="marks/branding.svg" alt="" width="100" height="100">
+                <img class="mark mk-moe" src="marks/branding-moe.svg" alt="" width="100" height="100">
               </div>
               <h1><span data-i18n>One look across every site.</span><br><span class="gold" data-i18n>Copy it, don’t redraw it.</span></h1>
               <p class="lh-lede" data-i18n-html><strong>Carino Branding</strong> holds the tokens and components every Carino site is built from.</p>
@@ -1004,6 +1030,7 @@
         </div>
         <div class="note" data-i18n-html><strong>Rules.</strong> The headline is two lines in sentence case, the second in solid gold: never uppercase, never a gradient. One sentence of lede names the product in bold, then up to four situations. A motif under the mark (dicom’s heartbeat) is optional and decorative: <code>aria-hidden</code>, still under reduced motion, removed on phones. A Product adds its systems line (<code>.sys-line</code>: version · systems · licence) above its install buttons; a Reference site puts its counts and reviewed date in <code>.lh-stats</code>.</div>
         <div class="note" data-i18n>In the Colourful theme the second line takes the theme’s colour sweep in place of gold. The theme does that; a page never sets a gradient itself.</div>
+        <div class="note" data-i18n-html>In Pink Moe the second line is the theme&rsquo;s solid rose and a small heart marks each situation. The hero shows the site&rsquo;s Pink Moe mark: the page carries both images, <code>.mark.mk-gold</code> and <code>.mark.mk-moe</code>, and shows the one for its theme.</div>
         <div class="note" data-i18n-html>Classes: <code>.landing-hero</code> › <code>.lh-wrap</code> › <code>.lh-mark</code> (<code>img.mark</code>, optional <code>svg.lh-motif</code>), <code>h1</code> with <code>.gold</code>, <code>.lh-lede</code>, <code>.lh-situations</code>, <code>.lh-stats</code> or <code>.sys-line</code>, <code>.lh-actions</code>. The mark is the site’s own <code>logo.svg</code>.</div>
       </div>
     </section>
@@ -1018,7 +1045,8 @@
       <div class="demo">
         <div class="pane-frame">
           <div class="short-hero">
-            <img class="mark" src="marks/files.svg" alt="" width="48" height="48">
+            <img class="mark mk-gold" src="marks/files.svg" alt="" width="48" height="48">
+            <img class="mark mk-moe" src="marks/files-moe.svg" alt="" width="48" height="48">
             <h1><span data-i18n>See what a file says</span><br><span class="gold" data-i18n>about itself.</span></h1>
             <p class="sh-lede" data-i18n>Drop a photo, a PDF or a song to read and edit its hidden details.</p>
             <div class="sh-input">
@@ -1105,7 +1133,7 @@
       <div class="spec-head">
         <div class="spec-num">31</div>
         <h2 data-i18n>Store</h2>
-        <p data-i18n-html>Software’s storefront, made fleet components: a featured banner, shelves that scroll sideways, the store card and the category tile. Each is shown live in a Gold &amp; Black frame and a Colourful one. The markup is the same in both; only the <code>--sto-*</code> tokens change. The Colourful frame is light or dark as your system is, which is what <code>carino-theme.css</code> shows on a real page.</p>
+        <p data-i18n-html>Software’s storefront, made fleet components: a featured banner, shelves that scroll sideways, the store card and the category tile. Each is shown live in three frames: Gold &amp; Black, Colourful and Pink Moe. The markup is the same in all three; only the <code>--sto-*</code> tokens change. The Colourful and Pink Moe frames are light or dark as your system is, which is what <code>carino-theme.css</code> shows on a real page.</p>
       </div>
 
       <div class="demo">
@@ -1130,6 +1158,7 @@
         <div class="sto-label"><div class="demo-label" data-i18n>Category tile</div><button type="button" class="copy-btn" data-sto-copy="cat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span data-i18n>Copy</span></button></div>
         <div class="sto-frames" id="stoCats"></div>
         <div class="note" data-i18n-html><code>.sto-cat</code> with a category class, <code>.sto-c-blue</code>…<code>.sto-c-grey</code>, around <code>.sto-cat-name</code>, <code>.sto-cat-n</code> and the <code>.sto-cat-ic</code> glyph. Colourful fills the tile with its category colour. Gold &amp; Black keeps the tile black and tints only the icon, the category colour mixed 42% into gold, with a gold rim on hover. One rule draws both: <code>--sto-cat-fill</code> is 100% in Colourful and 0% in Gold &amp; Black.</div>
+        <div class="note" data-i18n-html>Pink Moe fills the tile too, but the other way round: a pastel fill under deep ink of the same hue, 8:1 or better, where Colourful sets white on a saturated fill. Its covers carry a faint dot grid, and each icon is a two-stop sweep of its own hue.</div>
       </div>
 
       <div class="demo">
@@ -1406,7 +1435,7 @@
   </div>
   <script src="carino-navbar.js" data-app="Branding" data-repo="Branding" data-license="MIT" defer></script>
   <!-- The theme switch: the Branding mark, left of the navbar's "Carino". -->
-  <script src="carino-theme.js" data-mark="marks/branding.svg" data-mark-color="marks/branding-color.svg" defer></script>
+  <script src="carino-theme.js" data-mark="marks/branding.svg" data-mark-color="marks/branding-color.svg" data-mark-moe="marks/branding-moe.svg" defer></script>
   <!-- Section-animation geometry; the motion lives in carino-anim.css. -->
   <script src="carino-anim.js" defer></script>
   <!-- The workspace drawer and the slice router (only the drawer runs here). -->
@@ -1426,6 +1455,8 @@
     // i18n bridge — i18n.js is deferred, so window.t only exists once this
     // inline script has already run; resolve it lazily at call time.
     const TT = (s) => (window.t ? window.t(s) : s);
+    // text going into markup or an attribute
+    const stoEsc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
     // ---- section 1: the mark ----------------------------------------
     // Stems in the generator's own order, the hub first. Nothing here is
@@ -1519,6 +1550,45 @@
     const CT_HUES = [["#5e97f6", "#1a73e8"], ["#f07368", "#d93025"], ["#fbc02d", "#ea8600"],
       ["#4cc06b", "#1e8e3e"], ["#b373f0", "#8430ce"], ["#33c3d4", "#00838f"], ["#f06aa8", "#c2185b"]];
     const HUE_GLYPHS = ["retina", "topo", "stocks", "password", "files", "learn", "time"];
+    // Pink Moe's values exactly as carino-theme.css declares them, in the same
+    // shape: the carino-ui tokens it remaps, then the --moe-* tokens of its own.
+    const MOE_TOKENS = [
+      ["--accent", "#b02a62", "#f5a6c3"], ["--bg", "#fdf6f8", "#1a1217"],
+      ["--bg-elev", "#f8eaef", "#2d2029"], ["--bg-card", "#ffffff", "#231920"],
+      ["--border", "#f0d5de", "#54404b"], ["--border-hv", "#b02a62", "#f5a6c3"],
+      ["--text", "#2b1d23", "#f9eef2"],
+      ["--text-sec", "#584650", "#d0bcc5"], ["--text-muted", "#735a66", "#b09aa4"],
+      ["--accent-faint", "rgba(176,42,98,0.06)", "rgba(245,166,195,0.07)"],
+      ["--accent-glow", "rgba(176,42,98,0.14)", "rgba(245,166,195,0.16)"],
+      ["--accent-dim", "rgba(176,42,98,0.30)", "rgba(245,166,195,0.34)"],
+      ["--ok", "#186a2c", "#7fd4a0"], ["--warn", "#945e00", "#f5cf6a"],
+      ["--err", "#962706", "#ff8563"], ["--info", "#1c5c9e", "#93c0f7"],
+      ["--stage-grad", "radial-gradient(760px 340px at 16% -14%, rgba(214,69,127,0.13) 0%, transparent 70%), radial-gradient(620px 300px at 86% -10%, rgba(138,92,194,0.07) 0%, transparent 70%), linear-gradient(180deg,#fbeaf0 0%,#fdf6f8 100%)", "radial-gradient(760px 340px at 16% -14%, rgba(245,166,195,0.12) 0%, transparent 70%), radial-gradient(620px 300px at 86% -10%, rgba(208,176,242,0.07) 0%, transparent 70%), linear-gradient(180deg,#21161d 0%,#1a1217 100%)"],
+      ["--gold-text", "linear-gradient(130deg,#b83f72 0%,#b02a62 55%,#8c1d4b 100%)", "linear-gradient(130deg,#fbd3e1 0%,#f5a6c3 55%,#e07fa6 100%)"],
+      ["--moe-on-accent", "#ffffff", "#43102a"], ["--moe-accent-strong", "#8c1d4b", "#f9c2d6"],
+      ["--moe-press", "#8c1d4b", "#b85d85"],
+      ["--moe-tonal", "#fbdbe6", "#4f1f37"], ["--moe-on-tonal", "#5c0f31", "#ffd9e6"],
+      ["--moe-cover", "#fbeef2", "#1f151b"], ["--moe-line-strong", "#ad6f87", "#96768a"],
+      ["--moe-petal", "#f6c6d6", "#5a2540"], ["--moe-ring", "#d6457f", "#d6457f"],
+      ["--moe-gold", "#eab308", "#eab308"],
+    ];
+    // .ct-cat-* under Pink Moe, in CT_CATS's shape
+    const MOE_CATS = [
+      ["blue",   "Blue",   ["#2f6fb5", "#fff", "#d6e6f7", "#12395f"], ["#9cc4f5", "#0f2a4a", "rgba(156,196,245,.15)", "#9cc4f5"]],
+      ["red",    "Red",    ["#c84a4a", "#fff", "#fbdddb", "#6b1c1c"], ["#ffa3a8", "#4a0f14", "rgba(255,163,168,.15)", "#ffa3a8"]],
+      ["amber",  "Amber",  ["#96600a", "#fff", "#f8e6bf", "#553400"], ["#f2c878", "#3d2a00", "rgba(242,200,120,.14)", "#f2c878"]],
+      ["green",  "Green",  ["#2e7d4f", "#fff", "#d5eedd", "#123f26"], ["#93d6ac", "#0b2e1a", "rgba(147,214,172,.15)", "#93d6ac"]],
+      ["purple", "Purple", ["#8250b8", "#fff", "#e9dcf7", "#3f2466"], ["#d0b0f2", "#2e1452", "rgba(208,176,242,.15)", "#d0b0f2"]],
+      ["teal",   "Teal",   ["#17787c", "#fff", "#d2eeed", "#0b4245"], ["#8dd6d4", "#06302f", "rgba(141,214,212,.14)", "#8dd6d4"]],
+      ["pink",   "Pink",   ["#b02a62", "#fff", "#fbdbe6", "#5c0f31"], ["#f5a6c3", "#43102a", "rgba(245,166,195,.14)", "#f5a6c3"]],
+      ["grey",   "Grey",   ["#584650", "#fff", "#ece3e7", "#3d3238"], ["#d9c9d0", "#2b1d23", "rgba(249,238,242,.09)", "#d9c9d0"]],
+    ];
+    // .ct-hue-0..6 under Pink Moe: [--ta, --tb] on light, then on dark, where
+    // --tb takes --ta as in Colourful
+    const MOE_HUES = [["#4a86cc", "#2f6fb5", "#c4dcf9", "#9cc4f5"], ["#d95c62", "#c84a4a", "#ffc9cc", "#ffa3a8"],
+      ["#b07818", "#96600a", "#f8dca6", "#f2c878"], ["#3b925e", "#2e7d4f", "#b9e6c9", "#93d6ac"],
+      ["#a070d6", "#8250b8", "#e2cdf8", "#d0b0f2"], ["#268f93", "#17787c", "#b5e6e4", "#8dd6d4"],
+      ["#d6457f", "#b02a62", "#f9c2d6", "#f5a6c3"]];
 
     // A frame forces one rendering on everything inside it by declaring the
     // tokens itself; inline custom properties beat whatever the page inherits.
@@ -1538,8 +1608,25 @@
         "--tf-on-accent": "#062e6f", "--tf-pick": "#004a77", "--tf-on-pick": "#c2e7ff",
         "--tf-cover": "#131b28", "--tf-shadow": "0 1px 2px rgba(0,0,0,.5)",
         "--tf-radius": "999px", "--gold-text": GOLD_SWEEP, "color-scheme": "dark" }),
+      // --gold-text comes with the table: the wordmark is rose in Pink Moe
+      moe: Object.assign(Object.fromEntries(MOE_TOKENS.map(r => [r[0], r[1]])), {
+        "--tf-on-accent": "#ffffff", "--tf-pick": "#fbdbe6", "--tf-on-pick": "#5c0f31",
+        "--tf-cover": "#fbeef2", "--tf-shadow": "0 1px 2px rgba(92,15,49,.10), 0 1px 3px 1px rgba(92,15,49,.05)",
+        "--tf-radius": "12px", "color-scheme": "light" }),
+      "moe-dark": Object.assign(Object.fromEntries(MOE_TOKENS.map(r => [r[0], r[2]])), {
+        "--tf-on-accent": "#43102a", "--tf-pick": "#4f1f37", "--tf-on-pick": "#ffd9e6",
+        "--tf-cover": "#1f151b", "--tf-shadow": "0 1px 2px rgba(0,0,0,.50)",
+        "--tf-radius": "12px", "color-scheme": "dark" }),
     };
-    const FRAME_NAME = { gold: "Gold & Black", light: "Colourful · light", dark: "Colourful · dark" };
+    const FRAME_NAME = { gold: "Gold & Black", light: "Colourful · light", dark: "Colourful · dark",
+      moe: "Pink Moe · light", "moe-dark": "Pink Moe · dark" };
+    // Light or dark, as carino-theme.css would show a themed page on this system.
+    const stoScheme = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
+    const stoKind = () => stoScheme && stoScheme.matches &&
+      document.documentElement.getAttribute("data-theme") !== "light" ? "dark" : "light";
+    // a theme's frame on this system: gold, light | dark, moe | moe-dark
+    const themeFrame = (t) => t === "gold" ? "gold" : t === "moe" ? (stoKind() === "dark" ? "moe-dark" : "moe") : stoKind();
+    const THEME_NAME = { gold: "Gold & Black", color: "Colourful", moe: "Pink Moe" };
     function frameHTML(kind, inner) {
       const vars = FRAMES[kind];
       const style = Object.keys(vars).map(k => k + ":" + vars[k]).join(";");
@@ -1549,7 +1636,7 @@
     const SEARCH_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>';
     // The same mini interface in each frame: a search pill, a chip row, a card.
     function miniUI(kind) {
-      const mark = kind === "gold" ? "marks/retina.svg" : "marks/retina-color.svg";
+      const mark = kind === "gold" ? "marks/retina.svg" : /^moe/.test(kind) ? "marks/retina-moe.svg" : "marks/retina-color.svg";
       return '<div class="tm-search">' + SEARCH_ICON + '<span>' + TT("Search the fleet") + '</span></div>' +
         '<div class="tm-chips"><span class="tm-chip on">' + TT("All") + '</span><span class="tm-chip">' +
         TT("Medical") + '</span><span class="tm-chip">' + TT("Network") + '</span></div>' +
@@ -1560,36 +1647,41 @@
         TT("Details") + '</span></div></div>';
     }
     function catsUI(kind) {
-      const dark = kind === "dark";
-      return '<div class="tc-grid">' + CT_CATS.map(([id, name, L, D]) => {
+      const dark = /dark$/.test(kind), moe = /^moe/.test(kind);
+      return '<div class="tc-grid">' + (moe ? MOE_CATS : CT_CATS).map(([id, name, L, D]) => {
         const v = dark ? D : L;
         return '<div class="tc"><span class="tc-fill" style="background:' + v[0] + ';color:' + v[1] + '">' + TT(name) +
           '</span><span class="tc-tonal" style="background:' + v[2] + ';color:' + v[3] + '">' + TT(name) +
           '</span><code>.ct-cat-' + id + '</code></div>';
-      }).join("") + '</div><div class="th-row">' + CT_HUES.map(([a, b], i) =>
+      }).join("") + '</div><div class="th-row">' + (moe ? MOE_HUES.map(h => dark ? h.slice(2) : h) : CT_HUES).map(([a, b], i) =>
         '<div class="th"><span class="th-cover"><span class="mark-glyph" style="--g:url(marks/' + HUE_GLYPHS[i] +
         '-glyph.svg);width:26px;height:26px;background:linear-gradient(135deg,' + a + ',' + (dark ? a : b) +
         ')"></span></span><code>.ct-hue-' + i + '</code></div>').join("") + '</div>';
     }
-    // The switch, in a strip shaped like the navbar's left end. Each one flips
-    // only its own frame; the page's real switch is in the navbar.
-    const switchState = ["gold", "light"];
-    function switchUI(kind) {
-      const on = kind !== "gold";
-      return '<div class="tsw-bar"><button type="button" class="tsw" role="switch" aria-checked="' + on +
-        '" aria-label="' + TT("Toggle theme") + '" title="' + TT("Toggle theme") + '">' +
+    // The switch, in a strip shaped like the navbar's left end: the three-theme
+    // form, a plain button named for where it is and where a click goes. Each
+    // one steps only its own frame; the page's real switch is in the navbar.
+    const SWITCH_ORDER = ["gold", "color", "moe"];
+    const switchState = ["gold", "color", "moe"];
+    function switchUI(theme) {
+      const next = SWITCH_ORDER[(SWITCH_ORDER.indexOf(theme) + 1) % SWITCH_ORDER.length];
+      const name = TT("Theme: {current}. Switch to {next}").replace("{current}", TT(THEME_NAME[theme])).replace("{next}", TT(THEME_NAME[next]));
+      return '<div class="tsw-bar"><button type="button" class="tsw" aria-label="' + stoEsc(name) + '" title="' + stoEsc(name) + '">' +
         '<img class="tsw-g" src="marks/branding.svg" alt="" width="28" height="28">' +
-        '<img class="tsw-c" src="marks/branding-color.svg" alt="" width="28" height="28"></button>' +
+        '<img class="tsw-c" src="marks/branding-color.svg" alt="" width="28" height="28">' +
+        '<img class="tsw-m" src="marks/branding-moe.svg" alt="" width="28" height="28"></button>' +
         '<span class="tsw-brand">Carino</span><span class="tsw-tag">Branding</span></div>';
     }
     function paintThemes() {
       document.getElementById("themeTrio").innerHTML =
-        ["gold", "light", "dark"].map(k => frameHTML(k, miniUI(k))).join("");
+        ["gold", "light", "dark", "moe", "moe-dark"].map(k => frameHTML(k, miniUI(k))).join("");
       document.getElementById("themeCats").innerHTML =
         ["light", "dark"].map(k => frameHTML(k, catsUI(k))).join("");
+      document.getElementById("themeCatsMoe").innerHTML =
+        ["moe", "moe-dark"].map(k => frameHTML(k, catsUI(k))).join("");
       const sw = document.getElementById("themeSwitchDemo");
       const focused = sw.contains(document.activeElement) ? [...sw.querySelectorAll(".tsw")].indexOf(document.activeElement) : -1;
-      sw.innerHTML = switchState.map(k => frameHTML(k, switchUI(k))).join("");
+      sw.innerHTML = switchState.map(t => frameHTML(themeFrame(t), switchUI(t))).join("");
       if (focused >= 0) sw.querySelectorAll(".tsw")[focused].focus();
       document.getElementById("themeSnipCopy").setAttribute("aria-label", TT("Copy the snippet"));
     }
@@ -1597,9 +1689,10 @@
       const btn = e.target.closest(".tsw");
       if (!btn) return;
       const i = [...e.currentTarget.querySelectorAll(".tsw")].indexOf(btn);
-      switchState[i] = switchState[i] === "gold" ? "light" : "gold";
+      switchState[i] = SWITCH_ORDER[(SWITCH_ORDER.indexOf(switchState[i]) + 1) % SWITCH_ORDER.length];
       paintThemes();
     });
+    if (stoScheme && stoScheme.addEventListener) stoScheme.addEventListener("change", paintThemes);
     document.getElementById("themeTryBtn").addEventListener("click", () => {
       const real = document.getElementById("ctSwitch");
       if (real) real.click();
@@ -1608,7 +1701,12 @@
       const host = document.getElementById(id);
       CT_TOKENS.forEach(r => host.appendChild(makeSwatch(r[0], r[col])));
     });
-    // Gold beside colour, at the same size, each on the ground it is drawn for.
+    // the two gradients are left out: a swatch shows one colour
+    [["moeSwatchesLight", 1], ["moeSwatchesDark", 2]].forEach(([id, col]) => {
+      const host = document.getElementById(id);
+      MOE_TOKENS.filter(r => !/gradient\(/.test(r[1])).forEach(r => host.appendChild(makeSwatch(r[0], r[col])));
+    });
+    // Gold, colour and Pink Moe at the same size, each on the ground it is drawn for.
     const COLOR_STEMS = ["aldis", "asobi", "branding", "compass", "currency", "cve", "cybercity",
       "dcm", "desk", "dicom", "distro", "files", "fiscal", "font", "hardware", "hash", "images",
       "jellyfish", "kanban", "law", "learn", "music", "netplan", "offline",
@@ -1617,7 +1715,13 @@
     document.getElementById("markColorGrid").innerHTML = COLOR_STEMS.map(s =>
       '<div class="mark-pair"><span class="mp mp-g"><img src="marks/' + s + '.svg" alt="" width="40" height="40" loading="lazy"></span>' +
       '<span class="mp mp-c"><img src="marks/' + s + '-color.svg" alt="" width="40" height="40" loading="lazy"></span>' +
+      '<span class="mp mp-m"><img src="marks/' + s + '-moe.svg" alt="" width="40" height="40" loading="lazy"></span>' +
       '<span class="mp-name">' + s + '</span></div>').join("");
+    // every Pink Moe mark, the hub's first, on the theme's own page colour
+    document.getElementById("markMoeGrid").innerHTML = MARK_STEMS.map(s =>
+      '<div class="mark-tile">' +
+      '<img src="marks/' + s + '-moe.svg" alt="" width="52" height="52" loading="lazy">' +
+      '<span>' + s + '</span></div>').join("");
     // The head snippet, read from this page's own <head> so it is verbatim.
     const THEME_META = '<meta name="theme-color" content="#050505" id="carinoThemeColor">';
     const themeHeadScript = (() => {
@@ -1631,10 +1735,11 @@
     paintThemes();
 
     // ---- section 31: store ----------------------------------------------
-    // Software's storefront, each component in a Gold & Black frame and a
-    // Colourful one. The markup is identical; carino-branding.css gives each
-    // frame its --sto-* values. The Colourful frame is light or dark as the
-    // system is, the way carino-theme.css would show it on a real page.
+    // Software's storefront, each component in three frames: Gold & Black,
+    // Colourful and Pink Moe. The markup is identical; carino-branding.css
+    // gives each frame its --sto-* values. The Colourful and Pink Moe frames
+    // are light or dark as the system is, the way carino-theme.css would show
+    // them on a real page.
     const stoGlyph = d => "url('data:image/svg+xml," + encodeURIComponent(
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>') + "')";
     const stoMark = stem => "url(marks/" + stem + "-glyph.svg)";
@@ -1694,7 +1799,6 @@
       const p = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || "";
       return /win/i.test(p) ? "win" : /mac|iphone|ipad/i.test(p) ? "mac" : "lin";
     })();
-    const stoEsc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
     // Every builder takes the translator, so a copied snippet is the English
     // markup whatever language the page is showing.
@@ -1755,14 +1859,10 @@
     };
     const STO_HOST = { hero: "stoHero", shelf: "stoShelf", card: "stoCards", cat: "stoCats" };
     const STO_NAME = { hero: "Featured banner", shelf: "Shelf", card: "Store card", cat: "Category tile" };
-    const stoScheme = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
-    const stoKind = () => stoScheme && stoScheme.matches &&
-      document.documentElement.getAttribute("data-theme") !== "light" ? "dark" : "light";
     function paintStore() {
-      const kind = stoKind();
       Object.keys(STO_BUILD).forEach(k => {
         const inner = STO_BUILD[k](TT);
-        document.getElementById(STO_HOST[k]).innerHTML = frameHTML("gold", inner) + frameHTML(kind, inner);
+        document.getElementById(STO_HOST[k]).innerHTML = SWITCH_ORDER.map(t => frameHTML(themeFrame(t), inner)).join("");
       });
       document.querySelectorAll("[data-sto-copy]").forEach(b =>
         b.setAttribute("aria-label", TT("Copy the {name} snippet").replace("{name}", TT(STO_NAME[b.dataset.stoCopy]))));
@@ -1820,8 +1920,9 @@
       const open = s => s.replace(/(<button type="button" class="sto-chip[^>]*?) hidden>/g, "$1>").replace(/<button type="button" class="sto-more"[^>]*>\+\d+<\/button>/g, "");
       const live = !(parts.length === 1 && part === "cat");
       return "<!-- Carino Branding · " + title + " · " + SITE + "/#store\n" +
-        "     Needs carino-ui.css; Colourful also needs carino-theme.css. Gold & Black\n" +
-        "     is the default, and the two themes differ only in the --sto-* tokens." +
+        "     Needs carino-ui.css; Colourful and Pink Moe also need carino-theme.css.\n" +
+        "     Gold & Black is the default, and the three themes differ only in the\n" +
+        "     --sto-* tokens." +
         (live ? "\n     The script at the end wires the controls; drop it if the site has its own. -->\n" : " -->\n") +
         "<style>\n" + stoCSS(names) + "\n</style>\n\n" + parts.map(p => nl(open(STO_BUILD[p](s => s)))).join("\n\n") +
         (live ? "\n\n" + STO_SCRIPT : "");
@@ -1957,8 +2058,8 @@
     }, 1000);
     // the Theme row names the page's own rendering
     function diagTheme() {
-      document.getElementById("diagTheme").textContent = TT(document.documentElement.getAttribute("data-carino-theme") !== "color"
-        ? "Gold & Black" : "Colourful · " + stoKind());
+      const t = document.documentElement.getAttribute("data-carino-theme");
+      document.getElementById("diagTheme").textContent = TT(FRAME_NAME[themeFrame(t === "color" || t === "moe" ? t : "gold")]);
     }
     window.addEventListener("carino:themechange", diagTheme);
     if (stoScheme && stoScheme.addEventListener) stoScheme.addEventListener("change", diagTheme);
@@ -2185,7 +2286,8 @@ body { font-size: 15px; }  /* body base: 15-16px */`;
     const themesSnippet = () =>
 `<!-- Carino Branding \u00b7 Themes \u00b7 ${SITE}/#themes
      Gold & Black is the default; Colourful applies only under
-     <html data-carino-theme="color">. Ship the files locally (no CDN). -->
+     <html data-carino-theme="color"> and Pink Moe under "moe". Ship the
+     files locally (no CDN). -->
 
 <!-- 1. In <head>: after the generated carino:head block, before any stylesheet -->
 ${THEME_HEAD}
@@ -2193,9 +2295,12 @@ ${THEME_HEAD}
 <!-- 2. After carino-ui.css and the site's own stylesheet -->
 <link rel="stylesheet" href="${SITE}/carino-theme.css">
 
-<!-- 3. After carino-navbar.js: the site's own mark, gold and colour -->
+<!-- 3. After carino-navbar.js: the site's own mark in each theme.
+     data-mark-moe is what offers Pink Moe: leave it out and the switch
+     stays Gold & Black | Colourful. -->
 <script src="${SITE}/carino-theme.js" data-mark="marks/<site>.svg"
-        data-mark-color="marks/<site>-color.svg" defer><\/script>`;
+        data-mark-color="marks/<site>-color.svg"
+        data-mark-moe="marks/<site>-moe.svg" defer><\/script>`;
     const COPY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
 
     function fallbackCopy(text, cb) {
@@ -2489,6 +2594,8 @@ ${THEME_HEAD}
       const HTML_W = 1032;                // the HTML file's paper width (the PDF's capture width)
       const FOOT = "Carino Branding · branding.carino.systems";
       const FOOT_PT = 8;                  // jsPDF font size, in points
+      // the rule over the foot line: gold, or the marks' rose in Pink Moe
+      const footRule = () => document.documentElement.getAttribute("data-carino-theme") === "moe" ? [214, 69, 127] : [234, 179, 8];
       // The status is kept as its English key plus numbers, so a language
       // switch while the dialog is open can say it again in the new language.
       let lastStatus = null;
@@ -2531,6 +2638,7 @@ ${THEME_HEAD}
         const imgW = pw - 2 * M;            // content width on the page
         const contentH = ph - 2 * M - 14;   // leave room for the footer line
         const pages = [];
+        const rule = footRule();
         let pageNo = 0;
         const newPage = () => {
           if (pageNo > 0) pdf.addPage();
@@ -2539,7 +2647,7 @@ ${THEME_HEAD}
           pdf.setFontSize(FOOT_PT); pdf.setTextColor(150);
           pdf.text(FOOT, M, ph - 16);
           pdf.text(String(pageNo), pw - M, ph - 16, { align: "right" });
-          pdf.setDrawColor(234, 179, 8); pdf.setLineWidth(0.75);
+          pdf.setDrawColor(rule[0], rule[1], rule[2]); pdf.setLineWidth(0.75);
           pdf.line(M, ph - 24, pw - M, ph - 24);
         };
         await document.fonts.ready;
@@ -2578,14 +2686,14 @@ ${THEME_HEAD}
               pages.push({ src, h: drawH });
             }
           }
-          return { pdf, pages, pw, ph, M };
+          return { pdf, pages, pw, ph, M, rule };
         } finally {
           document.body.classList.remove("pdf-mode");
         }
       }
 
       // The frame's page: A4 sheets (the PDF's own px size) on grey. The footer
-      // sits where jsPDF puts it: text baseline 16px and the gold rule 24px
+      // sits where jsPDF puts it: text baseline 16px and the rule 24px
       // above the sheet's bottom edge, in the PDF's built-in Helvetica.
       function sheetsHtml(b) {
         const fs = FOOT_PT / 0.75;          // pt -> px (the px_scaling unit)
@@ -2593,7 +2701,7 @@ ${THEME_HEAD}
           "html{background:#d6d8dc;scrollbar-width:thin}body{margin:0;padding:16px 16px 0}" +
           ".sheet{position:relative;width:" + b.pw + "px;height:" + b.ph + "px;margin:0 auto 16px;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.28);overflow:hidden}" +
           ".sheet img{position:absolute;display:block;left:" + b.M + "px;top:" + b.M + "px;width:" + (b.pw - 2 * b.M) + "px}" +
-          ".rule{position:absolute;left:" + b.M + "px;right:" + b.M + "px;top:" + (b.ph - 24) + "px;border-top:0.75px solid rgb(234,179,8)}" +
+          ".rule{position:absolute;left:" + b.M + "px;right:" + b.M + "px;top:" + (b.ph - 24) + "px;border-top:0.75px solid rgb(" + b.rule.join(",") + ")}" +
           ".foot{position:absolute;top:" + (b.ph - 16 - 0.85 * fs).toFixed(2) + "px;font:" + fs.toFixed(2) + "px/1 Helvetica,Arial,'Liberation Sans',sans-serif;color:rgb(150,150,150);white-space:nowrap}" +
           ".foot.l{left:" + b.M + "px}.foot.r{right:" + b.M + "px}" +
           // printed: the sheets are A4 at 96 dpi already, so each fills one page

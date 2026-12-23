@@ -4,7 +4,8 @@
  * html2canvas + jsPDF (index.html): the hero, then every section from a fresh
  * A4 page, captured at the 1032px content width on white paper (.pdf-mode),
  * with "Carino Branding · branding.carino.systems", the page number and a
- * gold rule at the foot of each page. This file makes the same report as one
+ * gold rule at the foot of each page (rose when the page is in Pink Moe, as
+ * the mark's ring is). This file makes the same report as one
  * standalone HTML file: the same hero and sections, as live text, on the same
  * white paper and in the same theme, with the page's stylesheets and the
  * fonts the text needs written into it, and no script. Printed, it gives the
@@ -79,17 +80,24 @@
         return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
+    // The rule under each page and between sections: gold, or the Pink Moe
+    // marks' rose in a file made from a page in that theme.
+    function ruleColour(theme) {
+        return theme === 'moe' ? 'rgb(214,69,127)' : 'rgb(234,179,8)';
+    }
+
     // What the file adds to the page's own styles: the PDF's paper and pages.
-    function paperCss() {
+    function paperCss(theme) {
+        var rule = ruleColour(theme);
         var foot = 'font:10.67px/1 Helvetica,Arial,"Liberation Sans",sans-serif;color:rgb(150,150,150);' +
-            'vertical-align:top;padding-top:6px;border-top:0.75px solid rgb(234,179,8)';
+            'vertical-align:top;padding-top:6px;border-top:0.75px solid ' + rule;
         return [
             'html,body{background:#fff}',
             'body{margin:0}',
             '.bx-doc{max-width:' + WIDTH + 'px;margin:0 auto;padding:0 0 48px}',
             '.bx-doc main{max-width:none;margin:0;padding:0}',
             '.bx-doc .spec{display:block!important;animation:none!important}',
-            '.bx-doc main .spec{border-top:2px solid rgb(234,179,8)}',
+            '.bx-doc main .spec{border-top:2px solid ' + rule + '}',
             '@page{size:A4;margin:' + MARGIN + 'px ' + MARGIN + 'px ' + MARGIN_FOOT + 'px;' +
                 '@bottom-left{content:"' + FOOT + '";' + foot + '}' +
                 '@bottom-right{content:counter(page);' + foot + '}}',
@@ -111,7 +119,7 @@
             '<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
             '<title>' + esc(o.title || 'Carino Branding') + '</title>\n' +
             '<style>\n' + (o.css || '') + '\n</style>\n' +
-            '<style id="bxPaper">\n' + paperCss() + '\n</style>\n' +
+            '<style id="bxPaper">\n' + paperCss(attrs['data-carino-theme']) + '\n</style>\n' +
             '</head>\n<body class="pdf-mode">\n<div class="bx-doc">\n' + (o.hero || '') +
             '\n<main>\n' + (o.specs || []).join('\n') + '\n</main>\n</div>\n</body>\n</html>\n';
     }
@@ -315,7 +323,7 @@
     root.BrandingExport = {
         FOOT: FOOT, WIDTH: WIDTH, ZOOM: ZOOM,
         parseRanges: parseRanges, rangesHit: rangesHit, codePoints: codePoints,
-        keepFontFace: keepFontFace, absUrls: absUrls, sheetCss: sheetCss, paperCss: paperCss, shell: shell,
+        keepFontFace: keepFontFace, absUrls: absUrls, sheetCss: sheetCss, paperCss: paperCss, ruleColour: ruleColour, shell: shell,
         build: build,
     };
 }(typeof window !== 'undefined' ? window : this));

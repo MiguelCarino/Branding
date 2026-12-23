@@ -12,11 +12,14 @@ all: 48 tools plus the hub.
 | `<stem>.svg` | the **mark**: ring + pictogram, 100 x 100, gold on transparency |
 | `<stem>.webp` | the mark at 50x50, lossless — the favicon every page links |
 | `<stem>-glyph.svg` | the **glyph**: the pictogram alone, 24 grid, stroke 2, `currentColor` |
+| `<stem>-color.svg` | the **colour mark**: gold ring, each part of the pictogram in the next `PALETTE` colour. For the Colourful theme and playful pages; never the favicon |
+| `<stem>-moe.svg` | the **Pink Moe mark**: rose ring `#d6457f`, pictogram in `MOE_PALETTE`, one gold sparkle top right. All 49 stems, the hub included; never the favicon |
 
-plus `sheet.html` (every mark at 128/64/32/16 and every glyph at 24/16, on dark
-and light) and `dicom-options/`.
+plus `sheet.html` (every mark at 128/64/32/16, the colour and moe marks at
+64/32, and every glyph at 24/16, on dark and light) and `dicom-options/`.
 
-    python3 marks.py        # needs rsvg-convert and magick for the webp
+    python3 marks.py        # needs rsvg-convert and magick for the webp;
+                            # without them it writes the SVGs and leaves the webp alone
     python3 deploy.py       # run from anywhere; paths are under ~/Github
     python3 verify.py
 
@@ -25,6 +28,34 @@ plus the hub's vendored `Carino-Systems/assets/marks/` and the profile site's
 `MiguelCarino/assets/`, and re-renders Fiscal's 180px `apple-touch-icon.png`.
 `verify.py` follows each site's own `<link rel=icon>` and asserts the bytes at
 the end of it are that site's mark, all distinct.
+
+## The Pink Moe marks
+
+The ring is gold in Gold & Black and Colourful. In Pink Moe
+(`<html data-carino-theme="moe">`) it is rose, `#d6457f`, because gold is
+1.80:1 on the moe page (`#fdf6f8`) and rose is 3.93:1. The geometry is the
+same path; only the colour changes. The `<stem>-moe.svg` files are shown only
+by the theme switch and moe artwork. The favicon, app icons, `logo.svg`, the
+default share card and `404.html` stay gold: they are cached or scriptless and
+cannot know the theme.
+
+* **Pictogram:** painted like the colour mark, with the same per-stem starting
+  offset, in `MOE_PALETTE`: wisteria `#8a5cc2`, sky `#3f86c9`, leaf `#3f9440`,
+  peach `#d4663a`. None is pink, so the pictogram always separates from the
+  ring. Every colour is 3.13:1 or better on the light grounds and 3.57:1 or
+  better on the dark ones.
+* **Sparkle:** one gold four-point glint, 9 units across, centred (89, 13),
+  clear of the ring. At 28px it is a 2.5px glint; that is accepted.
+* **Hub:** `carino-moe.svg` is the rose ring and the sparkle, bowl empty.
+* **Not generated:** no `-moe.webp` and no moe glyph. `<stem>-glyph.svg` is
+  `currentColor` and already follows the theme.
+* **Deployed beside the colour mark:** `deploy.py` copies each one to its site
+  as `logo-moe.svg`, next to `logo-color.svg`, to the hub's `assets/marks/` and
+  to `Branding/logo-moe.svg`. The file changes nothing by itself: a site shows it
+  only once it offers the theme (`data-mark-moe`). `verify.py` is unchanged; it
+  checks favicons, and those stay gold.
+* **Never hand-edited:** change `MOE_RING`, `MOE_PALETTE` or `MOE_DECO` in
+  `marks.py` and run it again.
 
 ## The geometry
 
