@@ -24,7 +24,7 @@ When the style changes, edit `carino-ui.css` first, then update the reference pa
 - **Tokens, never raw values.** Colours, font sizes, fonts, radius and the navbar height come from tokens.
   A site may add new tokens (`--kind-*`, `--cat-*`) but never redefines one that `carino-ui.css` declares.
 - **Local and self-contained.** Fonts, scripts and stylesheets are local copies, with no CDN and no
-  dependency on another site. Pages run in the browser, and the privacy line says so only when it is true.
+  dependency on another site. Pages run in the browser.
 - **Every engine.** Chromium, Firefox and Safari are equal targets (README, "Cross-browser conventions").
 
 ## Adopting it
@@ -116,7 +116,7 @@ All of them are in `carino-ui.css` and shown with markup on the reference page: 
 controls and switches, alerts, chips, pills and status dots, cards and panels, the diagnostics dropdown, data
 tables, code and command blocks, the spinner, progress bar and EKG, toasts, the navbar action portal and Export menu,
 dropzone, modal, report preview, key caps, the data viz set (stat tile, delta, sparkline, range bar, rule row,
-freshness), currency cards, the landing hero, short hero, privacy line, workspace shell, slice menu, filter chips,
+freshness), currency cards, the landing hero, short hero, workspace shell, slice menu, filter chips,
 entry card and source line, lab and step player, and the play stage.
 
 Rules that keep them consistent:
@@ -128,27 +128,24 @@ Rules that keep them consistent:
   `stale`, `paused`, `err`, `sample`).
 - **Reports** open in the report preview (`.rpv`) before anything is saved or printed, and offer PDF or HTML.
 - **Modals** sit above the navbar. The report preview sits below it.
-- **The privacy line** is required on Tool, Suite, Learning and Product pages, with the shared wording "Runs in
-  your browser. Nothing you add here is uploaded." Any outside request is named in a `.pl-also` clause, so the
-  line is literally true.
 - **The `hidden` attribute always wins** over a component's `display`.
 
 ## Page types
 
 The type fixes the blocks a page **must** have (in order), **may** add and **never** has. A site declares it in
 `Carino-Systems/baseline/sites.json` as `"type"` (plus an optional `"also"`). A new type is added here first.
-Section 36 of the reference page (`#pagetypes`) is the full definition.
+Section 35 of the reference page (`#pagetypes`) is the full definition.
 
 | Type | What it is | Must have |
 |---|---|---|
 | `hub` | the fleet's front door; exactly one | hero, spotlight, plate wall, safety cards |
-| `tool` | input in, result out | workspace, short hero as the empty state, privacy line |
-| `suite` | several tools under one name | short hero with privacy line, slice menu, modules in the Tool layout |
+| `tool` | input in, result out | workspace, short hero as the empty state |
+| `suite` | several tools under one name | short hero, slice menu, modules in the Tool layout |
 | `live` | outside data that keeps changing | source badge and Updated in the navbar, refresh controls, dashboard |
 | `reference` | curated facts, one JSON per entry | hero with reviewed date, filter chips, entry cards, source and checked date |
 | `learn` | teaches by doing | hero with progress, module grid, lab first, stages with done ticks |
 | `play` | games and ambient pieces | stage, optional dock, help and pause in a modal |
-| `product` | software you install; the page explains it, doesn't run it | hero, systems/version/licence, copyable install commands, dialogs, privacy line |
+| `product` | software you install; the page explains it, doesn't run it | hero, systems/version/licence, copyable install commands, dialogs |
 
 A few of the "never" rules: a search box is never a page's first control, a module always has a `#hash` link,
 old data is never shown as current, nothing is sent to a server without saying so, and every install step can

@@ -848,7 +848,6 @@
     .hero-frame { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--bg); }
     .pane-frame { border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); }
     .rail-frame { max-width: 340px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-card); padding: 16px; }
-    .privacy-stack { display: flex; flex-direction: column; gap: 12px; }
 
     @media (min-width: 641px) { .slice-frame .slice-menu:not(.collapsed) { height: 200px; } }
     .slice-frame .slice-menu.collapsed { position: static; height: 50px; border-width: 1px; border-radius: 8px; }
