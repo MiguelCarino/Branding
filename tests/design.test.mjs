@@ -76,5 +76,14 @@ test('every status component takes ok, warn, err and info', () => {
 });
 
 test('no section opens before a script says so, and no-script visitors see them all', () => {
-    assert.match(INDEX, /<noscript><style>\.spec \{ display: block !important; \}<\/style><\/noscript>/);
+    assert.match(INDEX, /<noscript><style>\.spec \{ display: block !important; \} \.toc-links \{ display: flex !important; \}<\/style><\/noscript>/);
+});
+
+test('the section bar links every section once, in six groups', () => {
+    const nav = INDEX.slice(INDEX.indexOf('<nav class="toc"'), INDEX.indexOf('</nav>'));
+    const linked = [...nav.matchAll(/<a href="#([\w]+)"/g)].map((r) => r[1]).sort();
+    const secs = [...INDEX.matchAll(/<section class="spec" id="([\w]+)"/g)].map((r) => r[1]).sort();
+    assert.deepEqual(linked, secs);
+    assert.equal((nav.match(/class="toc-group"/g) || []).length, 6);
+    assert.equal((nav.match(/class="toc-links"/g) || []).length, 6);
 });
