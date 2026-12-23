@@ -16,6 +16,13 @@
 
 const I18N = {
     es: {
+        // ---- the section bar's groups ----
+        'Foundations': 'Fundamentos',
+        'Controls': 'Controles',
+        'Feedback': 'Avisos',
+        'Content': 'Contenido',
+        'Data': 'Datos',
+        'Layout': 'Estructura',
         // ---- navigation, the info pill, the icon button, the Colourful headline note ----
         'Sections': 'Secciones',
         'Add': 'Añadir',
@@ -600,6 +607,13 @@ const I18N = {
         "<strong>PDF or HTML.</strong> Every report offers its file in two formats. The switch, <code>.rpv-format</code> (File · PDF | HTML), sits in the column right above <code>.rpv-name</code>, outside the scrolling <code>.rpv-opts</code>. The one Download button at the foot and the file name follow it, and the choice is remembered for the site. <code>carino-pdf.js</code> (canonical here; <code>propagate.sh</code> copies it with <code>carino-html2canvas.js</code> beside it) draws the switch with <code>CarinoPdf.formatSwitch({ onChange })</code> and makes either file from the exact document the preview shows with <code>CarinoPdf.download({ html, name, format })</code>. The PDF is laid out as the browser prints the document: its <code>@media print</code> rules, its <code>@page</code> size and margins (A4 and 15 mm when it has none) and its page breaks, each page a picture. The HTML is one standalone file with no script. While a PDF is made, Download is disabled and the status says “Creating the PDF…”. A report that already writes a PDF with real text keeps it and adds an HTML version that matches it, as Export on this page does.": "<strong>PDF o HTML.</strong> Todo informe ofrece su archivo en dos formatos. El selector, <code>.rpv-format</code> (Archivo · PDF | HTML), va en la columna justo encima de <code>.rpv-name</code>, fuera del desplazamiento de <code>.rpv-opts</code>. El único botón Descargar del pie y el nombre del archivo lo siguen, y la elección se recuerda para el sitio. <code>carino-pdf.js</code> (canónico aquí; <code>propagate.sh</code> lo copia con <code>carino-html2canvas.js</code> al lado) dibuja el selector con <code>CarinoPdf.formatSwitch({ onChange })</code> y crea cualquiera de los dos archivos a partir del documento exacto que muestra la vista previa con <code>CarinoPdf.download({ html, name, format })</code>. El PDF se compone como el navegador imprime el documento: sus reglas <code>@media print</code>, el tamaño y los márgenes de su <code>@page</code> (A4 y 15 mm si no tiene) y sus saltos de página, cada página una imagen. El HTML es un único archivo independiente sin script. Mientras se crea un PDF, Descargar queda desactivado y el estado dice “Creando el PDF…”. Un informe que ya escribe un PDF con texto real lo conserva y añade una versión HTML que coincide con él, como hace Exportar en esta página.",
     },
     'pt-BR': {
+        // ---- the section bar's groups ----
+        'Foundations': 'Fundamentos',
+        'Controls': 'Controles',
+        'Feedback': 'Avisos',
+        'Content': 'Conteúdo',
+        'Data': 'Dados',
+        'Layout': 'Estrutura',
         // ---- navigation, the info pill, the icon button, the Colourful headline note ----
         'Sections': 'Seções',
         'Add': 'Adicionar',
@@ -1184,6 +1198,13 @@ const I18N = {
         "<strong>PDF or HTML.</strong> Every report offers its file in two formats. The switch, <code>.rpv-format</code> (File · PDF | HTML), sits in the column right above <code>.rpv-name</code>, outside the scrolling <code>.rpv-opts</code>. The one Download button at the foot and the file name follow it, and the choice is remembered for the site. <code>carino-pdf.js</code> (canonical here; <code>propagate.sh</code> copies it with <code>carino-html2canvas.js</code> beside it) draws the switch with <code>CarinoPdf.formatSwitch({ onChange })</code> and makes either file from the exact document the preview shows with <code>CarinoPdf.download({ html, name, format })</code>. The PDF is laid out as the browser prints the document: its <code>@media print</code> rules, its <code>@page</code> size and margins (A4 and 15 mm when it has none) and its page breaks, each page a picture. The HTML is one standalone file with no script. While a PDF is made, Download is disabled and the status says “Creating the PDF…”. A report that already writes a PDF with real text keeps it and adds an HTML version that matches it, as Export on this page does.": "<strong>PDF ou HTML.</strong> Todo relatório oferece seu arquivo em dois formatos. O seletor, <code>.rpv-format</code> (Arquivo · PDF | HTML), fica na coluna logo acima de <code>.rpv-name</code>, fora da rolagem de <code>.rpv-opts</code>. O único botão Baixar no pé e o nome do arquivo o acompanham, e a escolha é lembrada para o site. <code>carino-pdf.js</code> (canônico aqui; <code>propagate.sh</code> o copia com <code>carino-html2canvas.js</code> ao lado) desenha o seletor com <code>CarinoPdf.formatSwitch({ onChange })</code> e cria qualquer um dos arquivos a partir do documento exato que a pré-visualização mostra com <code>CarinoPdf.download({ html, name, format })</code>. O PDF é diagramado como o navegador imprime o documento: suas regras <code>@media print</code>, o tamanho e as margens do seu <code>@page</code> (A4 e 15 mm quando não há) e suas quebras de página, cada página uma imagem. O HTML é um único arquivo independente, sem script. Enquanto um PDF é criado, Baixar fica desativado e o status diz “Criando o PDF…”. Um relatório que já gera um PDF com texto real o mantém e acrescenta uma versão HTML equivalente, como faz Exportar nesta página.",
     },
     ja: {
+        // ---- the section bar's groups ----
+        'Foundations': '基礎',
+        'Controls': 'コントロール',
+        'Feedback': 'フィードバック',
+        'Content': 'コンテンツ',
+        'Data': 'データ',
+        'Layout': 'レイアウト',
         // ---- navigation, the info pill, the icon button, the Colourful headline note ----
         'Sections': 'セクション',
         'Add': '追加',
@@ -1768,6 +1789,13 @@ const I18N = {
         "<strong>PDF or HTML.</strong> Every report offers its file in two formats. The switch, <code>.rpv-format</code> (File · PDF | HTML), sits in the column right above <code>.rpv-name</code>, outside the scrolling <code>.rpv-opts</code>. The one Download button at the foot and the file name follow it, and the choice is remembered for the site. <code>carino-pdf.js</code> (canonical here; <code>propagate.sh</code> copies it with <code>carino-html2canvas.js</code> beside it) draws the switch with <code>CarinoPdf.formatSwitch({ onChange })</code> and makes either file from the exact document the preview shows with <code>CarinoPdf.download({ html, name, format })</code>. The PDF is laid out as the browser prints the document: its <code>@media print</code> rules, its <code>@page</code> size and margins (A4 and 15 mm when it has none) and its page breaks, each page a picture. The HTML is one standalone file with no script. While a PDF is made, Download is disabled and the status says “Creating the PDF…”. A report that already writes a PDF with real text keeps it and adds an HTML version that matches it, as Export on this page does.": "<strong>PDF または HTML。</strong>すべてのレポートはファイルを 2 つの形式で提供します。切り替え <code>.rpv-format</code>（ファイル · PDF | HTML）は列の中で <code>.rpv-name</code> のすぐ上、スクロールする <code>.rpv-opts</code> の外に置きます。下端のひとつだけのダウンロードボタンとファイル名はこれに従い、選択はサイトごとに記憶されます。<code>carino-pdf.js</code>（正本はここ。<code>propagate.sh</code> が <code>carino-html2canvas.js</code> と一緒にコピーします）は <code>CarinoPdf.formatSwitch({ onChange })</code> で切り替えを描き、<code>CarinoPdf.download({ html, name, format })</code> でプレビューに表示しているそのままの文書からどちらのファイルも作ります。PDF はブラウザーが文書を印刷するとおりに組まれます。<code>@media print</code> ルール、<code>@page</code> の用紙サイズと余白（指定がなければ A4 と 15 mm）、改ページに従い、各ページは画像です。HTML はスクリプトを含まない単独のファイルひとつです。PDF の作成中はダウンロードが無効になり、状態欄に「PDF を作成中…」と表示されます。すでに本物のテキストを持つ PDF を書き出すレポートはそれを残し、それに合わせた HTML 版を加えます。このページの書き出しもそうしています。",
     },
     ru: {
+        // ---- the section bar's groups ----
+        'Foundations': 'Основы',
+        'Controls': 'Элементы управления',
+        'Feedback': 'Обратная связь',
+        'Content': 'Содержимое',
+        'Data': 'Данные',
+        'Layout': 'Компоновка',
         // ---- navigation, the info pill, the icon button, the Colourful headline note ----
         'Sections': 'Разделы',
         'Add': 'Добавить',

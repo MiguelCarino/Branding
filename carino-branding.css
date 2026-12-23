@@ -35,39 +35,45 @@
       font-family: var(--mono); font-size: var(--fs-mono); line-height: 1.7;
     }
 
-    /* ---- section table of contents ---- */
+    /* ---- section bar ----
+       Two short rows instead of one wall of 36 tabs: six groups on top, and
+       under them only the sections of the open group. Each row is one line;
+       it centres while it fits and scrolls sideways when it does not (the
+       page script keeps the open group and section in view). */
     .toc {
-      position: sticky; top: var(--nav-h); z-index: 50;
-      display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
-      /* Full-bleed already: <body> carries no horizontal padding, so the
-         -24px side margins this used to have bled out of a container that was
-         never inset — 1488px of ToC in a 1440px viewport, and a horizontal
-         scrollbar on every page of the reference at every width. */
-      padding: 14px 12px; margin: 0 0 48px;
-      /* -webkit- first: Safari (all versions to date) only honours the prefixed
-         property, so without this the sticky ToC has no blur on WebKit. */
+      position: sticky; top: var(--nav-h); z-index: 50; margin: 0 0 48px;
+      /* -webkit- first: Safari only honours the prefixed property. */
       background: rgba(5,5,5,0.86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
+    .toc-groups, .toc-links { position: relative; display: flex; overflow-x: auto; scrollbar-width: none; padding: 0 12px; }
+    .toc-groups::-webkit-scrollbar, .toc-links::-webkit-scrollbar { display: none; }
+    /* auto margins centre a row that fits and collapse when it overflows */
+    .toc-groups::before, .toc-groups::after, .toc-links::before, .toc-links::after { content: ""; margin: auto; }
+    .toc-groups { gap: 4px; border-bottom: 1px solid var(--border); }
+    .toc-group {
+      flex: none; min-height: 44px; padding: 0 16px; cursor: pointer; background: transparent; border: 0;
+      border-bottom: 2px solid transparent; margin-bottom: -1px;
+      font-family: var(--mono); font-size: var(--fs-btn); font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.12em; color: var(--text-muted); transition: 0.15s;
+    }
+    .toc-group:hover { color: var(--text); }
+    .toc-group.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .toc-group:focus-visible { outline-offset: -3px; }
+    .toc-links { display: none; gap: 8px; padding-top: 12px; padding-bottom: 12px; }
+    .toc-links.on { display: flex; }
     .toc a {
-      font-family: var(--mono); font-size: var(--fs-micro); text-transform: uppercase;
-      letter-spacing: 0.08em; color: var(--text-sec); text-decoration: none;
-      border: 1px solid var(--border); border-radius: 4px; padding: 5px 9px; transition: 0.15s;
+      flex: none; position: relative; font-family: var(--mono); font-size: var(--fs-label); text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--text-sec); text-decoration: none; white-space: nowrap;
+      border: 1px solid var(--border); border-radius: 4px; padding: 6px 12px; transition: 0.15s;
     }
     .toc a:hover, .toc a.active { border-color: var(--accent); color: var(--accent); background: var(--accent-faint); }
-    /* 900px and below: one line that scrolls sideways, not four to six wrapped
-       rows that pin a third of the screen. The page script keeps the open
-       section's tab in view. */
-    @media (max-width: 900px) {
-      .toc { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; padding: 10px 12px; margin-bottom: 28px; }
-      .toc::-webkit-scrollbar { display: none; }
-      .toc a { flex: none; }
-    }
-    /* phones: a 44px touch target around each tab, the tab itself unchanged */
+    @media (max-width: 900px) { .toc { margin-bottom: 28px; } }
+    /* phones: a 44px touch target around each section link, the link itself unchanged */
     @media (max-width: 640px) {
-      .toc { padding: 0 12px; }
-      .toc a { position: relative; margin: 10px 0; }
-      .toc a::after { content: ""; position: absolute; inset: -9px -3px; }
+      .toc-group { padding: 0 12px; }
+      .toc-links { padding-top: 10px; padding-bottom: 10px; }
+      .toc a::after { content: ""; position: absolute; inset: -9px -4px; }
     }
 
     .hero-actions { margin-top: 22px; display: flex; justify-content: center; gap: 10px; }

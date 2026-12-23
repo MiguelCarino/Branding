@@ -54,7 +54,7 @@
   <!-- Colourful theme + the switch; nothing applies until data-carino-theme="color". -->
   <link rel="stylesheet" href="carino-theme.css">
   <!-- Without scripts nothing opens a section, so every section shows and the bar's links jump to them. -->
-  <noscript><style>.spec { display: block !important; }</style></noscript>
+  <noscript><style>.spec { display: block !important; } .toc-links { display: flex !important; }</style></noscript>
 </head>
 <body>
 <!-- Key words: the navbar shows them, translated, under its Language tab. -->
@@ -83,43 +83,64 @@
     </div>
   </div>
 
-  <nav class="toc">
-    <a href="#marks" data-i18n>Mark</a>
-    <a href="#tokens" data-i18n>Color</a>
-    <a href="#themes" data-i18n>Themes</a>
-    <a href="#type" data-i18n>Type</a>
-    <a href="#buttons" data-i18n>Buttons</a>
-    <a href="#tabs" data-i18n>Tabs</a>
-    <a href="#forms" data-i18n>Forms</a>
-    <a href="#alerts" data-i18n>Alerts</a>
-    <a href="#badges" data-i18n>Badges</a>
-    <a href="#cards" data-i18n>Cards</a>
-    <a href="#dropdown" data-i18n>Dropdown</a>
-    <a href="#table" data-i18n>Table</a>
-    <a href="#code" data-i18n>Code</a>
-    <a href="#loading" data-i18n>Loading</a>
-    <a href="#slice" data-i18n>Slice Menu</a>
-    <a href="#toast" data-i18n>Toast</a>
-    <a href="#portal" data-i18n>Action Portal</a>
-    <a href="#dropzone" data-i18n>Dropzone</a>
-    <a href="#modal" data-i18n>Modal</a>
-    <a href="#terminal" data-i18n>Command</a>
-    <a href="#workspace" data-i18n>Workspace</a>
-    <a href="#kbd" data-i18n>Keys</a>
-    <a href="#map" data-i18n>Map</a>
-    <a href="#dataviz" data-i18n>Data Viz</a>
-    <a href="#currency" data-i18n>Currency</a>
-    <a href="#anim" data-i18n>Animations</a>
-    <a href="#landing" data-i18n>Landing Hero</a>
-    <a href="#shorthero" data-i18n>Short Hero</a>
-    <a href="#privacy" data-i18n>Privacy Line</a>
-    <a href="#fchips" data-i18n>Filter Chips</a>
-    <a href="#entry" data-i18n>Entry Card</a>
-    <a href="#store" data-i18n>Store</a>
-    <a href="#lab" data-i18n>Lab</a>
-    <a href="#footer" data-i18n>About</a>
-    <a href="#play" data-i18n>Play</a>
-    <a href="#pagetypes" data-i18n>Page Types</a>
+  <!-- The section bar: six groups on top, the open group's sections under them. -->
+  <nav class="toc" aria-label="Sections">
+    <div class="toc-groups">
+      <button type="button" class="toc-group" data-group="g0" data-i18n>Foundations</button>
+      <button type="button" class="toc-group" data-group="g1" data-i18n>Controls</button>
+      <button type="button" class="toc-group" data-group="g2" data-i18n>Feedback</button>
+      <button type="button" class="toc-group" data-group="g3" data-i18n>Content</button>
+      <button type="button" class="toc-group" data-group="g4" data-i18n>Data</button>
+      <button type="button" class="toc-group" data-group="g5" data-i18n>Layout</button>
+    </div>
+    <div class="toc-links" data-group="g0">
+      <a href="#marks" data-i18n>Mark</a>
+      <a href="#tokens" data-i18n>Color</a>
+      <a href="#themes" data-i18n>Themes</a>
+      <a href="#type" data-i18n>Type</a>
+      <a href="#anim" data-i18n>Animations</a>
+    </div>
+    <div class="toc-links" data-group="g1">
+      <a href="#buttons" data-i18n>Buttons</a>
+      <a href="#tabs" data-i18n>Tabs</a>
+      <a href="#forms" data-i18n>Forms</a>
+      <a href="#badges" data-i18n>Badges</a>
+      <a href="#dropdown" data-i18n>Dropdown</a>
+      <a href="#kbd" data-i18n>Keys</a>
+      <a href="#dropzone" data-i18n>Dropzone</a>
+      <a href="#fchips" data-i18n>Filter Chips</a>
+    </div>
+    <div class="toc-links" data-group="g2">
+      <a href="#alerts" data-i18n>Alerts</a>
+      <a href="#toast" data-i18n>Toast</a>
+      <a href="#loading" data-i18n>Loading</a>
+      <a href="#modal" data-i18n>Modal</a>
+    </div>
+    <div class="toc-links" data-group="g3">
+      <a href="#cards" data-i18n>Cards</a>
+      <a href="#table" data-i18n>Table</a>
+      <a href="#code" data-i18n>Code</a>
+      <a href="#terminal" data-i18n>Command</a>
+      <a href="#entry" data-i18n>Entry Card</a>
+      <a href="#privacy" data-i18n>Privacy Line</a>
+    </div>
+    <div class="toc-links" data-group="g4">
+      <a href="#dataviz" data-i18n>Data Viz</a>
+      <a href="#currency" data-i18n>Currency</a>
+      <a href="#map" data-i18n>Map</a>
+      <a href="#store" data-i18n>Store</a>
+    </div>
+    <div class="toc-links" data-group="g5">
+      <a href="#pagetypes" data-i18n>Page Types</a>
+      <a href="#landing" data-i18n>Landing Hero</a>
+      <a href="#shorthero" data-i18n>Short Hero</a>
+      <a href="#workspace" data-i18n>Workspace</a>
+      <a href="#slice" data-i18n>Slice Menu</a>
+      <a href="#portal" data-i18n>Action Portal</a>
+      <a href="#lab" data-i18n>Lab</a>
+      <a href="#play" data-i18n>Play</a>
+      <a href="#footer" data-i18n>About</a>
+    </div>
   </nav>
 
   <main>
@@ -2331,7 +2352,10 @@ ${THEME_HEAD}
       const root  = document.documentElement;
       const toc   = document.querySelector(".toc");
       const tabs  = [...toc.querySelectorAll("a")];
-      const specs = [...document.querySelectorAll("main .spec")];
+      // the bar's order is the reading order: groups left to right, then their sections
+      const specs = tabs.map(a => document.getElementById(a.getAttribute("href").slice(1)));
+      const groups = [...toc.querySelectorAll(".toc-group")];
+      const rows = [...toc.querySelectorAll(".toc-links")];
       let cur = -1;
       // The navbar and this bar stay on screen, so a section lands under both:
       // scroll-padding-top follows the bar's real height (one row or several).
@@ -2361,12 +2385,19 @@ ${THEME_HEAD}
           tabs.forEach(a => {
             const on = a.getAttribute("href") === "#" + specs[idx].id;
             a.classList.toggle("active", on);
-            if (on) {
-              a.setAttribute("aria-current", "true");
-              // keep the open section's tab in view when the bar scrolls sideways
-              toc.scrollTo({ left: a.offsetLeft - (toc.clientWidth - a.offsetWidth) / 2, behavior: "instant" });
-            } else a.removeAttribute("aria-current");
+            if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
           });
+          // open the group that holds the section, and keep both in view when a row scrolls sideways
+          const row = tabs[idx].parentElement;
+          const center = (box, el) => box.scrollTo({ left: el.offsetLeft - (box.clientWidth - el.offsetWidth) / 2, behavior: "instant" });
+          rows.forEach(r => r.classList.toggle("on", r === row));
+          groups.forEach(g => {
+            const on = g.dataset.group === row.dataset.group;
+            g.classList.toggle("active", on);
+            g.setAttribute("aria-expanded", String(on));
+            if (on) center(g.parentElement, g);
+          });
+          center(row, tabs[idx]);
           cur = idx;
         }
         if (o.hash !== false && location.hash !== "#" + specs[idx].id) history.replaceState(null, "", "#" + specs[idx].id);
@@ -2378,6 +2409,11 @@ ${THEME_HEAD}
         }
       }
       tabs.forEach(a => a.addEventListener("click", (e) => { e.preventDefault(); show(a.getAttribute("href").slice(1), { focus: true }); }));
+      // a group opens on its first section
+      groups.forEach(g => g.addEventListener("click", () => {
+        const a = toc.querySelector('.toc-links[data-group="' + g.dataset.group + '"] a');
+        if (a) show(a.getAttribute("href").slice(1));
+      }));
       specs.forEach(s => s.addEventListener("beforematch", () => show(s.id, { scroll: false })));
       window.addEventListener("hashchange", () => show(location.hash.slice(1)));
       // A plain visit opens on the hero with the first section under it and adds
