@@ -209,6 +209,7 @@
       <div class="demo">
         <div class="swatches" id="swatches"></div>
         <div class="note" data-i18n-html><strong>Two greys, two names.</strong> <code>--text-sec</code> is #a3a3a3, for secondary prose; <code>--text-muted</code> is #8a8a8a, for labels. Many sites used <code>--text-muted</code> for #a3a3a3 and <code>--text-dim</code> for #8a8a8a: a site that moves to <code>carino-ui.css</code> renames them, and never redefines a token declared there.</div>
+        <div class="note" data-i18n-html><strong>Status colours.</strong> <code>--ok</code>, <code>--warn</code>, <code>--err</code> and <code>--info</code> differ in lightness as well as hue, so they stay apart with protanopia, deuteranopia and tritanopia: every pair is at least 25 ΔE apart in each, and each reads at 4.5:1 or better on the page, a card and a well. <code>--warn</code> is the gold accent itself. <a href="#badges">Badges</a> shows the simulation.</div>
         <div class="note" data-i18n-html><strong>One file.</strong> Every token and production component on this page is in <code>carino-ui.css</code> (behaviour in <code>carino-ui.js</code>). <code>Carino-Systems/propagate.sh</code> copies both into each site, the way it copies the navbar; a site links them before its own stylesheet.</div>
       </div>
     </section>
@@ -233,13 +234,14 @@
         <div class="demo-label tf-sub" data-i18n>Colourful tokens · dark</div>
         <div class="swatches" id="ctSwatchesDark"></div>
         <div class="note" data-i18n-html>The names from <a href="#tokens">Color Tokens</a> with new values, in <code>carino-theme.css</code> under <code>:root[data-carino-theme="color"]</code>. Dark applies under <code>prefers-color-scheme: dark</code>, and <code>&lt;html data-theme="light"&gt;</code> keeps a site light. Still one accent: a single interactive blue, <code>#0b57d0</code> on light and <code>#a8c7fa</code> on dark. The <code>--ct-*</code> tokens exist only in Colourful: the text on a filled accent, the tonal pill and the neutral cover an icon sits on.</div>
-        <div class="note" data-i18n-html><strong>Contrast.</strong> All text meets WCAG AA in all three renderings. The lowest pair is muted text on a well: 5.6:1 on light, 5.5:1 on dark. On light, the navbar&rsquo;s <b>Carino</b> keeps its gold but deepens to <code>#c26a06 → #92400e</code> so it still reads on white.</div>
+        <div class="note" data-i18n-html><strong>Contrast.</strong> All text meets WCAG AA in all three renderings. The lowest pair is <code>--info</code> text on its own tint over a well: 4.6:1 on light and on dark. The four status colours meet the same colour-blind bar as Gold &amp; Black. On light, the navbar&rsquo;s <b>Carino</b> keeps its gold but deepens to <code>#c26a06 → #92400e</code> so it still reads on white.</div>
       </div>
 
       <div class="demo">
         <div class="demo-label" data-i18n>Category colours and icon hues</div>
         <div class="tf-pair" id="themeCats"></div>
         <div class="note" data-i18n-html>Colourful gives every category its own colour. <code>.ct-cat-*</code> sets four values: <code>--c</code> the fill, <code>--on</code> the text on it, <code>--t</code> a tonal fill and <code>--tt</code> the text on that. <code>.ct-hue-0</code>&hellip;<code>6</code> paint an icon from <code>--ta</code> to <code>--tb</code>; on dark the lighter one carries it. An icon sits on the neutral <code>--ct-cover</code>, never on a filled tile. The strokes <code>--ct-blue</code>&hellip;<code>--ct-indigo</code> draw this page&rsquo;s animations, slice numerals and page-type cards. Gold &amp; Black has no category colours: there, gold is the only colour.</div>
+        <div class="note" data-i18n>A category colour always comes with its name or its icon. The eight are too close for colour-blind readers to serve as a chart key or a legend on their own.</div>
       </div>
 
       <div class="demo">
@@ -387,13 +389,18 @@
       <div class="spec-head">
         <div class="spec-num">08</div>
         <h2 data-i18n>Alerts &amp; Status Messages</h2>
-        <p data-i18n-html>Translucent tinted boxes in the four semantic colors. Inline <code>code</code> and <b>bold</b> use a warm highlight.</p>
+        <p data-i18n-html>Translucent tinted boxes in the four semantic colors; the text is the status colour itself. Each starts with its glyph, or takes <code>.shape</code> and gets the same shape a pill draws.</p>
       </div>
       <div class="demo">
         <div class="alert ok" data-i18n>✔ No problems found. Configuration is valid.</div>
         <div class="alert warn" data-i18n-html>⚠ <b>DHCP and a static address</b> on the same interface — <code>networkd</code> applies both.</div>
-        <div class="alert err" data-i18n>YAML Error: mapping values are not allowed here (line 8).</div>
-        <div class="alert info" data-i18n>ℹ This page reads the file in your browser; nothing is uploaded.</div>
+        <div class="alert err" data-i18n>✖ YAML Error: mapping values are not allowed here (line 8).</div>
+        <div class="alert info" data-i18n>ℹ Rates come from the ECB and update once every working day.</div>
+        <div class="demo-label cvd-label" data-i18n-html>With a drawn shape (<code>.shape</code>), no glyph</div>
+        <div class="alert ok shape" data-i18n>No problems found. Configuration is valid.</div>
+        <div class="alert warn shape" data-i18n-html><b>DHCP and a static address</b> on the same interface — <code>networkd</code> applies both.</div>
+        <div class="alert err shape" data-i18n>YAML Error: mapping values are not allowed here (line 8).</div>
+        <div class="alert info shape" data-i18n>Rates come from the ECB and update once every working day.</div>
       </div>
     </section>
 
@@ -418,6 +425,47 @@
         <div class="demo-row">
           <span class="cert-badge" role="img" aria-label="AI Bloat Certified" title="AI Bloat Certified"><span class="cert-l"><svg class="cert-seal" viewBox="0 0 16 16" aria-hidden="true"><path class="cert-rosette" d="M8 0L9.71 1.62L12 1.07L12.67 3.33L14.93 4L14.38 6.29L16 8L14.38 9.71L14.93 12L12.67 12.67L12 14.93L9.71 14.38L8 16L6.29 14.38L4 14.93L3.33 12.67L1.07 12L1.62 9.71L0 8L1.62 6.29L1.07 4L3.33 3.33L4 1.07L6.29 1.62Z"/><path class="cert-check" d="M4.9 8.3L7 10.4L11.2 5.9"/></svg>AI Bloat</span><span class="cert-r">Certified</span></span>
         </div>
+        <div class="demo-label cvd-label" data-i18n>Status dots</div>
+        <div class="demo-row">
+          <span class="dot ok" data-i18n>Online</span>
+          <span class="dot warn" data-i18n>Degraded</span>
+          <span class="dot err" data-i18n>Down</span>
+          <span class="dot info" data-i18n>Syncing</span>
+          <span class="pill ok plain" data-i18n>No shape</span>
+        </div>
+        <div class="note" data-i18n-html><strong>Shape as well as colour.</strong> A status pill and a status dot draw a shape before the label: a disc for <code>ok</code>, a triangle for <code>warn</code>, a cross for <code>err</code>, a ring for <code>info</code>. <code>.dot</code> alone stays the gold dot. <code>.pill.plain</code> leaves the shape out, and a pill that starts with its own <code>svg</code>, <code>img</code> or <code>.ico</code> gets none. A dot with no words beside it takes a status class and an <code>aria-label</code>.</div>
+        <div class="demo-label cvd-label" data-i18n>How it looks with a colour deficiency</div>
+        <div class="cvd-sim" id="cvdSim">
+          <div class="cvd-row" data-cvd="normal">
+            <span class="cvd-name" data-i18n>Normal vision</span>
+            <span class="pill ok" style="color:#6cf489;border-color:rgba(108,244,137,0.3);background:rgba(108,244,137,0.08)" data-i18n>Connected</span>
+            <span class="pill warn" style="color:#eab308;border-color:rgba(234,179,8,0.4);background:rgba(234,179,8,0.08)" data-i18n>Pending</span>
+            <span class="pill err" style="color:#ef4444;border-color:rgba(239,68,68,0.4);background:rgba(239,68,68,0.08)" data-i18n>Refused</span>
+            <span class="pill info" style="color:#1399cd;border-color:rgba(19,153,205,0.5);background:rgba(19,153,205,0.08)" data-i18n>Queued</span>
+          </div>
+          <div class="cvd-row" data-cvd="protan">
+            <span class="cvd-name" data-i18n>Protanopia · no red cones</span>
+            <span class="pill ok" style="color:#eaea88;border-color:rgba(234,234,136,0.3);background:rgba(234,234,136,0.08)" data-i18n>Connected</span>
+            <span class="pill warn" style="color:#baba0d;border-color:rgba(186,186,13,0.4);background:rgba(186,186,13,0.08)" data-i18n>Pending</span>
+            <span class="pill err" style="color:#6b6b46;border-color:rgba(107,107,70,0.4);background:rgba(107,107,70,0.08)" data-i18n>Refused</span>
+            <span class="pill info" style="color:#9191cd;border-color:rgba(145,145,205,0.5);background:rgba(145,145,205,0.08)" data-i18n>Queued</span>
+          </div>
+          <div class="cvd-row" data-cvd="deutan">
+            <span class="cvd-name" data-i18n>Deuteranopia · no green cones</span>
+            <span class="pill ok" style="color:#d8d88d;border-color:rgba(216,216,141,0.3);background:rgba(216,216,141,0.08)" data-i18n>Connected</span>
+            <span class="pill warn" style="color:#c5c500;border-color:rgba(197,197,0,0.4);background:rgba(197,197,0,0.08)" data-i18n>Pending</span>
+            <span class="pill err" style="color:#939338;border-color:rgba(147,147,56,0.4);background:rgba(147,147,56,0.08)" data-i18n>Refused</span>
+            <span class="pill info" style="color:#8383ce;border-color:rgba(131,131,206,0.5);background:rgba(131,131,206,0.08)" data-i18n>Queued</span>
+          </div>
+          <div class="cvd-row" data-cvd="tritan">
+            <span class="cvd-name" data-i18n>Tritanopia · no blue cones</span>
+            <span class="pill ok" style="color:#88e9e9;border-color:rgba(136,233,233,0.3);background:rgba(136,233,233,0.08)" data-i18n>Connected</span>
+            <span class="pill warn" style="color:#f2a7a7;border-color:rgba(242,167,167,0.4);background:rgba(242,167,167,0.08)" data-i18n>Pending</span>
+            <span class="pill err" style="color:#ef4444;border-color:rgba(239,68,68,0.4);background:rgba(239,68,68,0.08)" data-i18n>Refused</span>
+            <span class="pill info" style="color:#00a2a2;border-color:rgba(0,162,162,0.5);background:rgba(0,162,162,0.08)" data-i18n>Queued</span>
+          </div>
+        </div>
+        <div class="note" data-i18n-html><strong>A simulation.</strong> The four status colours of the default theme as each deficiency shows them, computed from the tokens with the Viénot 1999 matrices; real vision varies from person to person. Every pair stays at least 25 ΔE (CIE76) apart in all four rows, and the shapes tell the states apart where two colours come close.</div>
       </div>
     </section>
 
@@ -646,7 +694,7 @@
         <div class="demo-label" style="margin-top:18px;" data-i18n>States</div>
         <div class="demo-row" style="align-items:stretch;">
           <div class="dropzone dragover" style="flex:1; min-width:180px;">.dragover</div>
-          <div class="dropzone success" style="flex:1; min-width:180px;">.success</div>
+          <div class="dropzone success" style="flex:1; min-width:180px;">✔ report.pdf</div>
         </div>
         <div class="note" data-i18n>Reference: Files, Quote, DICOM-editor.</div>
       </div>
@@ -812,7 +860,7 @@
               <text class="tz-lbl" x="499" y="142">Madrid</text>
             </g>
           </svg>
-          <div class="tzmap-legend" data-i18n>☀ day · 🌙 night · • city · ★ pinned</div>
+          <div class="tzmap-legend" data-i18n>☀ day · 🌙 night · • city · ◉ pinned</div>
         </div>
         <div class="note" data-i18n>The coastline here is the fleet’s real 1:110m world outline, and the night veil and sun position are computed live with the same NOAA-style solar math (declination + equation of time) as the production map. Reference: Time (time.carino.systems), which adds click-to-pin cities, de-overlapped labels with leader lines, and an optional dashed-gold hour-zone layer.</div>
       </div>
@@ -844,6 +892,25 @@
               <path class="spark-line" fill="none" d="M2 30 L57 22 L112 26 L167 12 L218 8"/>
               <circle class="spark-dot" cx="218" cy="8" r="2.2"/>
             </svg>
+            <span class="delta up">▲ 4.12%</span>
+          </div>
+          <div class="stat-tile" style="min-width:180px;">
+            <div class="st-label">INTC</div>
+            <svg class="spark down" viewBox="0 0 220 40" preserveAspectRatio="none" aria-hidden="true">
+              <path class="spark-area" d="M2 10 L57 16 L112 13 L167 26 L218 32 L218 38 L2 38 Z"/>
+              <path class="spark-line" fill="none" d="M2 10 L57 16 L112 13 L167 26 L218 32"/>
+              <circle class="spark-dot" cx="218" cy="32" r="2.2"/>
+            </svg>
+            <span class="delta down">▼ 2.87%</span>
+          </div>
+          <div class="stat-tile" style="min-width:180px;">
+            <div class="st-label">KO</div>
+            <svg class="spark flat" viewBox="0 0 220 40" preserveAspectRatio="none" aria-hidden="true">
+              <path class="spark-area" d="M2 20 L57 22 L112 18 L167 21 L218 20 L218 38 L2 38 Z"/>
+              <path class="spark-line" fill="none" d="M2 20 L57 22 L112 18 L167 21 L218 20"/>
+              <circle class="spark-dot" cx="218" cy="20" r="2.2"/>
+            </svg>
+            <span class="delta flat">— 0.00%</span>
           </div>
         </div>
         <div class="demo-row" style="gap:10px;flex-wrap:wrap;margin-top:12px;">
@@ -863,6 +930,8 @@
           <span class="live-chip sample">DEMO</span>
           <span class="fresh">15:49:13</span>
           <span class="fresh stale">12:02:40</span>
+          <span class="fresh err">11:40:05</span>
+          <span class="fresh paused">09:15:00</span>
         </div>
         <div class="stat-tile is-stale" style="max-width:240px;margin:12px 0;">
           <div class="st-label" data-i18n>Total value</div>
@@ -880,6 +949,7 @@
           <button class="icon-mini" type="button">✕</button>
         </div>
         <div class="note" data-i18n-html>Components: <code>.stat-tile</code> (KPI), <code>.delta.up/.down/.flat</code> (signed change chip), <code>.spark</code> (SVG micro-chart, direction classes tint it), <code>.rangebar</code> (low→high with marker), <code>.rule-row</code> (<code>.switch</code> + condition + remove), <code>.live-chip</code> (data-freshness), plus the <code>.num</code> tabular-nums utility and the <code>body.privacy-on .amount { filter: blur() }</code> screenshot-safe utility.</div>
+        <div class="note" data-i18n-html><strong>Direction by shape.</strong> A sparkline ends in a triangle that points up or down, or in a disc when flat, and it always sits beside a <code>.delta</code> or a value. A <code>.fresh</code> stamp is a disc when fresh, a triangle when stale, a cross when failed and a grey ring when paused. Two lines in one chart differ by line style as well as colour: the second is dashed, and each is labelled.</div>
         <div class="note" data-i18n-html><strong>Freshness.</strong> A Live page shows its source badge and the time of its last update in the navbar, each panel shows its own “as of”, and every state looks different: loading, live, delayed, stale, error, demo, paused, empty. An error never reads as “no results”. Sites that measure their own data use <code>THIS BROWSER</code> or <code>DEVICE CLOCK</code> as the source. Classes: <code>.live-chip</code> (<code>.live</code> <code>.delayed</code> <code>.stale</code> <code>.err</code> <code>.paused</code> <code>.sample</code>), <code>.fresh</code> (<code>.stale</code> <code>.err</code> <code>.paused</code>), <code>.is-stale</code> with <code>.stale-note</code>, and the <code>.data-foot</code> source line.</div>
       </div>
     </section>
@@ -957,6 +1027,7 @@
           </a>
         </div>
         <div class="note" data-i18n-html>Components: <code>.fx-card</code> (<code>.fx-top</code> → <code>.fx-flag</code>/<code>.fx-pair</code>/<code>.fx-name</code>, <code>.fx-rate</code>, <code>.fx-spark</code> wrapping a <code>.spark</code>, <code>.fx-foot</code> with a <code>.delta</code>), <code>.mover</code> tile (<code>.mv-l</code>/<code>.mv-v</code>/<code>.mv-code</code>/<code>.mv-pct</code>), and <code>.news-item</code> (<code>.news-title</code> + <code>.news-src</code>; <code>.pos</code>/<code>.neg</code> tint the left border by tone, with an optional <code>.news-tone</code> chip). Trade values use <code>.stat-tile</code> + the two-line <code>&lt;canvas&gt;</code> chart. All keyless: ECB/Frankfurter, GDELT, World Bank.</div>
+        <div class="note" data-i18n-html><strong>Tone in signs.</strong> A <code>.pos</code> or <code>.neg</code> item carries its signed <code>.news-tone</code> (+2.4, −3.1), and a <code>.mv-pct</code> always has its sign: the colour is never the only cue.</div>
       </div>
     </section>
 
@@ -1463,7 +1534,7 @@
       ["--bg-card", "#0b0b0b"], ["--border", "#262626"], ["--text", "#ffffff"],
       ["--text-sec", "#a3a3a3"], ["--text-muted", "#8a8a8a"],
       ["--accent-faint", "rgba(234,179,8,0.05)"], ["--accent-glow", "rgba(234,179,8,0.15)"],
-      ["--accent-dim", "rgba(234,179,8,0.30)"], ["--ok", "#22c55e"], ["--warn", "#eab308"], ["--err", "#ef4444"], ["--info", "#38bdf8"],
+      ["--accent-dim", "rgba(234,179,8,0.30)"], ["--ok", "#6cf489"], ["--warn", "#eab308"], ["--err", "#ef4444"], ["--info", "#1399cd"],
     ];
     // One swatch: a chip, the token's name and value; a click copies the value.
     function makeSwatch(name, val) {
@@ -1498,8 +1569,8 @@
       ["--accent-faint", "rgba(11,87,208,0.06)", "rgba(168,199,250,0.08)"],
       ["--accent-glow", "rgba(11,87,208,0.14)", "rgba(168,199,250,0.16)"],
       ["--accent-dim", "rgba(11,87,208,0.32)", "rgba(168,199,250,0.36)"],
-      ["--ok", "#137333", "#81c995"], ["--warn", "#9a5b00", "#fdd663"],
-      ["--err", "#c5221f", "#f28b82"], ["--info", "#007b83", "#78d9ec"],
+      ["--ok", "#176d54", "#23ffbd"], ["--warn", "#9d4206", "#ffd450"],
+      ["--err", "#7f0a20", "#fe7d61"], ["--info", "#0f2385", "#69a0fc"],
       ["--ct-on-accent", "#ffffff", "#062e6f"], ["--ct-tonal", "#d3e3fd", "#004a77"],
       ["--ct-on-tonal", "#041e49", "#c2e7ff"], ["--ct-cover", "#e8eef9", "#131b28"],
     ];
@@ -2135,7 +2206,7 @@
   --border: #262626;
   --text: #ffffff; --text-sec: #a3a3a3; --text-muted: #8a8a8a;
   --border-hv: #eab308;         /* border on hover/focus        */
-  --ok: #22c55e; --warn: #eab308; --err: #ef4444; --info: #38bdf8;
+  --ok: #6cf489; --warn: #eab308; --err: #ef4444; --info: #1399cd;   /* status only; told apart by colour-blind eyes too */
   --stage-grad: radial-gradient(1200px 520px at 50% -12%, rgba(234,179,8,0.08) 0%, transparent 60%), linear-gradient(180deg,#0b0b0b 0%,#050505 100%);
   --gold-text: linear-gradient(130deg,#fef08a 0%,#eab308 50%,#b45309 100%);
   --sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;

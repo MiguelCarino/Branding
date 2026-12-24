@@ -174,6 +174,15 @@
       letter-spacing: 0.12em; color: var(--text-muted); margin-bottom: 12px;
     }
     .demo + .demo-label { margin-top: 6px; }
+    .demo-label.cvd-label { margin-top: 22px; }
+    /* the status pills as each colour deficiency shows them. A picture of
+       Gold & Black, so it sits on that theme's page colour in every theme;
+       the pills carry their simulated colours inline. */
+    /* a picture of colours: forced colours must not repaint it */
+    .cvd-sim { display: grid; gap: 10px; padding: 14px; border: 1px solid #262626; border-radius: 12px; background: #050505; forced-color-adjust: none; }
+    .cvd-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .cvd-name { flex: 0 0 230px; font-family: var(--mono); font-size: var(--fs-label); letter-spacing: 0.06em; text-transform: uppercase; color: #a3a3a3; }
+    @media (max-width: 640px) { .cvd-name { flex-basis: 100%; } }
 
     /* ============ the mark ============
        Every site is the hub's gold C with a pictogram of its job in the bowl;
@@ -386,7 +395,8 @@
     .tz-night { fill: rgba(4,8,20,0.78); pointer-events: none; }
     .tz-sun { fill: #fde68a; stroke: #a16207; stroke-width: 1.2; }
     .tz-city { fill: #dce6f2; stroke: #101826; stroke-width: 0.7; opacity: 0.6; }
-    .tz-glow { fill: var(--accent); opacity: 0.22; }
+    /* a pinned city is a dot in a ring, so it differs from a city by shape, not by gold alone */
+    .tz-glow { fill: var(--accent); fill-opacity: 0.22; stroke: var(--accent); stroke-width: 1.2; stroke-opacity: 0.9; }
     .tz-dot { fill: var(--accent); stroke: #050505; stroke-width: 1.2; }
     .tz-lbl { font-family: var(--mono); font-size: 12px; font-weight: 600; fill: #fff; paint-order: stroke; stroke: #050505; stroke-width: 3.5px; pointer-events: none; }
     .tz-lead { stroke: var(--accent-dim); stroke-width: 0.6; opacity: 0.6; }
@@ -889,4 +899,12 @@
       .swatches { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
       .swatch .chip { height: 44px; }
       .demo { padding: 16px; }
+    }
+
+    /* forced colours: the gradient titles are plain text */
+    @media (forced-colors: active) {
+      .guide-hero h1, .tsw-brand { background: none; -webkit-text-fill-color: CanvasText; }
+      .toc a.active { forced-color-adjust: none; background: Highlight; border-color: Highlight; color: HighlightText; }
+      .toc-group.active { forced-color-adjust: none; color: Highlight; border-bottom-color: Highlight; }
+      .toc-group:not(.active) { border-bottom-color: Canvas; }
     }

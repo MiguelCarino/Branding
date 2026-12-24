@@ -53,7 +53,7 @@ Gold & Black is the default theme. The tokens it declares:
 | `--accent` / `--border-hv` | `#eab308` | the accent; border on hover and focus |
 | `--accent-faint` / `-glow` / `-dim` | gold at 5% / 15% / 30% | hover fills / glows / quiet gold borders |
 | `--text` / `--text-sec` / `--text-muted` | `#ffffff` / `#a3a3a3` / `#8a8a8a` | primary / secondary / labels |
-| `--ok` / `--warn` / `--err` / `--info` | `#22c55e` / `#eab308` / `#ef4444` / `#38bdf8` | status only |
+| `--ok` / `--warn` / `--err` / `--info` | `#6cf489` / `#eab308` / `#ef4444` / `#1399cd` | status only |
 | `--gold-text` | gradient `#fef08a → #eab308 → #b45309` | the wordmark |
 | `--stage-grad` | gold radial over a dark linear | hero backgrounds |
 
@@ -65,6 +65,66 @@ Gold & Black is the default theme. The tokens it declares:
   variant that follows `prefers-color-scheme`. It remaps the same tokens and adds `--ct-*` tokens of its own.
   Without the attribute the page is Gold & Black, so a page with no JS still looks right. The marks' gold ring
   stays gold in both themes. Full spec: `SoftwareCatalog/docs/THEMES.md`.
+
+### Status colours and colour-blind readers
+
+The four status colours differ in lightness as well as hue, so they stay apart for people who cannot tell
+red from green or blue from yellow. `--warn` in Gold & Black is the gold accent itself, on purpose.
+
+| Theme | `--ok` | `--warn` | `--err` | `--info` |
+|---|---|---|---|---|
+| Gold & Black | `#6cf489` | `#eab308` | `#ef4444` | `#1399cd` |
+| Colourful, light | `#176d54` | `#9d4206` | `#7f0a20` | `#0f2385` |
+| Colourful, dark | `#23ffbd` | `#ffd450` | `#fe7d61` | `#69a0fc` |
+
+The bar every theme meets, and `tests/design.test.mjs` checks from the tokens:
+
+- **Apart.** Every pair among the four is at least 25 ΔE apart in normal vision and with protanopia,
+  deuteranopia and tritanopia. The accent is at least 20 ΔE from `--ok`, `--err` and `--info` in all four.
+  Colourful light is the one exception, for tritanopia only: 18 ΔE between pairs and 6 ΔE from the accent
+  (see "Colourful light and tritanopia" below).
+- **Readable.** Each status colour is 4.5:1 or better as text on the page, a card and a well, plain and on
+  its own 10% tint (a pill, a delta, an alert, a toast).
+- **Still a colour.** Each status colour keeps a chroma of 25 or more and stays 25 ΔE or more from `--text`,
+  and `--ok` never goes under a lightness (L*) of 20, so none of them passes for plain text.
+- **How it is measured.** Each colour is turned into what a dichromat sees with the Viénot, Brettel and Mollon
+  (1999) matrices, applied in linear RGB; the distance is CIE76 ΔE in Lab. The test holds the same matrices.
+
+The closest pair in each view (ΔE):
+
+| Theme | Normal | Protan | Deutan | Tritan | Accent, closest |
+|---|---|---|---|---|---|
+| Gold & Black | 71.9 warn/err | 31.5 ok/warn | 27.2 ok/err | 27.0 ok/info | the accent is `--warn` |
+| Colourful, light | 32.0 warn/err | 25.2 ok/err | 25.3 warn/err | 18.1 warn/err | 22.8 from info, tritan; 6.3 from ok, tritan |
+| Colourful, dark | 57.7 warn/err | 34.4 ok/err | 31.6 warn/err | 25.5 ok/info | 20.5 from info, tritan |
+
+- Colourful's margins are under half a ΔE: change one status colour there and re-measure all of them.
+- **Alert and toast text is the status colour itself, in both themes** (`var(--ok)` … in `carino-ui.css`,
+  `--ct-*-fg`, which is the same token, in Colourful), so alerts stay as far apart as the tokens. Fills and
+  borders are `color-mix()` on the token. Bold text inside an alert keeps the alert's colour.
+- Lowest text contrast: `--err` at 5.2:1 on a well in Gold & Black (4.8:1 on its own tint); `--ok` at 5.2:1
+  on a well in Colourful light (4.5:1 on its own tint) and `--info` at 5.4:1 in dark (4.5:1 on its own tint).
+- **Red is the weak one for protanopia.** Without red cones `--err` in Gold & Black drops to about 3.6:1 on a
+  card, and in Colourful light it sits 10 ΔE from `--text`. This is outside the bar above, and it is why
+  an error always carries its cross or `✖` and its words.
+
+#### Colourful light and tritanopia
+
+On a light ground a status colour has to be dark to read at 4.5:1, so the four and the blue accent share a
+narrow band of lightness. Under tritanopia green, blue and the accent all turn the same teal and can only
+differ in lightness. A set that keeps 25 ΔE there exists (`#003d14`, `#895300`, `#af255e`, `#7549a9`), but
+its green reads as black and its info is a violet. The owner chose colours that read as green, amber, red
+and blue instead:
+
+- In normal vision, protanopia and deuteranopia the full bar holds (closest pair 25.2 ΔE).
+- Under tritanopia the closest pairs are `--warn`/`--err` at 18.1 ΔE and `--ok`/`--info` at 18.4 ΔE, and
+  `--ok` is 6.3 ΔE from the accent. Tritanopia is far rarer than the red-green deficiencies, and there the
+  shape carries the state: a pill and a status dot draw theirs, an alert has its glyph or `.shape`.
+- The test holds these lower floors for this theme and this view only. Colourful dark has the room and
+  meets the full bar.
+
+- Colourful's eight category colours (`.ct-cat-*`) do not meet this bar and are not status. A category colour
+  always comes with its name or icon, and never serves as a chart key or a legend swatch on its own.
 
 ## Type
 
@@ -94,7 +154,8 @@ nothing in between:
   thin bars, 50% for circles. Nothing in between (`tests/design.test.mjs` checks `carino-ui.css`).
 - **Borders:** a 1px `--border` hairline that turns gold on hover or focus.
 - **Focus:** one ring for every control, 2px of `--accent` set 2px off it (`:focus-visible`). An input shows its
-  gold border and a 3px `--accent-glow` ring instead, and a slice draws its ring inside itself. A component
+  gold border and a 3px `--accent-glow` ring instead, a slice draws its ring inside itself, a toggle draws it on
+  its track, and the theme switch draws it just inside its own edge. A component
   never removes the ring without drawing its own.
 - **Native controls** (checkboxes, radios, ranges) take the accent through `accent-color` on `:root`.
 - **Elevation:** dark surfaces get deeper black shadows, and interactive gold gets `--accent-glow`. A card lifts
@@ -126,6 +187,49 @@ Rules that keep them consistent:
 - **Status uses its own colour, never only gold:** `.alert`, `.toast` and `.pill` each take `ok`, `warn`, `err`
   and `info`. Live data never fails silently: `.live-chip` has one look per freshness state (`live`, `delayed`,
   `stale`, `paused`, `err`, `sample`).
+- **Status never rests on colour alone.** An alert or toast starts with its glyph (`✔` ok, `⚠` warn, `✖` err,
+  `ℹ` info) or takes `.shape` (below); the CSS does not enforce this, so a page that writes an alert with
+  neither leaves it to colour. A pill and a live chip say the state in words, and a delta, a `.mv-pct` and
+  a `.news-tone` carry an arrow or a sign (`▲`, `▼`, `+`, `−`, `—`). Someone who cannot tell the green from
+  the red still reads the state.
+- **Status has a shape.** `carino-ui.css` draws one before the label, in the status colour, with no font and
+  no image: a disc for ok, a triangle for warn, a cross for err, a ring for info.
+  - **Pills:** `.pill.ok`, `.warn`, `.err` and `.info` get the shape by themselves, and never wrap, so the
+    shape stays with its label. To opt out, add `.plain` (`class="pill ok plain"`). A pill whose first child
+    is its own mark (`svg`, `img`, `.ico`, `.dot`, `.sdot` or anything `aria-hidden="true"`) gets none; one
+    that starts with a typed glyph needs `.plain`, or it shows two marks. An empty pill gets none, so it is
+    not a status.
+  - **Alerts and toasts:** opt in with `.shape` (`class="alert ok shape"`) and leave the typed glyph out.
+    It is opt-in because the fleet's alerts already start with a glyph.
+  - **Dots:** `.dot` alone stays the gold dot. `.dot.ok`, `.warn`, `.err` and `.info` are the status dots,
+    with no glow. A dot with no words beside it takes a status class and an `aria-label` or `title`.
+    `.dot.live` has a ring around the disc as well as its pulse, and the pulse stops under
+    `prefers-reduced-motion`; an idle `.dot` is the bare disc.
+  - The warn triangle is 1px wider than the other shapes of its component, so it weighs the same.
+  - **Freshness:** `.fresh` is a disc, `.fresh.stale` a triangle, `.fresh.err` a cross, `.fresh.paused` a
+    grey ring.
+  - **Sparklines:** `.spark.up` ends in a triangle pointing up, `.spark.down` in one pointing down,
+    `.spark.flat` in a disc. The line is never filled; the tinted area is `.spark-area`. A sparkline drawn
+    with `preserveAspectRatio="none"` stretches its end mark with it, so the mark is true to shape only at
+    the viewBox's own proportions: a sparkline never stands without a `.delta` or a value beside it, and
+    that is what states the direction.
+  - In forced colours the shapes take the system's text colour.
+- **Where a shape does not fit, words do.**
+  - A `.news-item.pos` or `.neg` carries its signed `.news-tone`.
+  - A `.dropzone.success` names the file that landed, starting with `✔`.
+  - A `.copy-btn.done` changes its label to "Copied".
+  - A `.cs-menu-item.danger` sits last, after a `.cs-menu-div`, and names the act.
+  - A table row's state is a pill in a cell, never a row tint alone.
+  - An invalid field gets a message under it that starts with `✖`, plus `aria-invalid`, never a red border
+    alone.
+- **Charts.** Two series differ by line style as well as colour (the second is dashed), and each line is
+  labelled at its end or in a legend that repeats its style. Gain and loss colouring also carries a sign on
+  the axis or in the tooltip.
+- **System settings are honoured.** With *more contrast* (`prefers-contrast: more`) `--border` reaches 3:1 or
+  better and `--text-sec` and `--text-muted` get louder, in Gold & Black and in Colourful. In *forced colours*
+  (Windows high contrast) a state shown only by a fill, such as a primary button, an active toggle, a checked
+  switch or a progress bar, takes the system's `Highlight`, and gradient text becomes plain text. Motion
+  already stops under `prefers-reduced-motion`.
 - **Reports** open in the report preview (`.rpv`) before anything is saved or printed, and offer PDF or HTML.
 - **Modals** sit above the navbar. The report preview sits below it.
 - **The `hidden` attribute always wins** over a component's `display`.
