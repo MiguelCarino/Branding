@@ -2191,25 +2191,6 @@
    1920
   ]
  },
- "1080x1920/carino-pink-03-echo.png": {
-  "luminance": 0.92392,
-  "meta": {
-   "field": "#fbe9ef",
-   "mark": {
-    "m": 226.79999999999998,
-    "solid": true,
-    "x": 412.92396,
-    "y": 693.0
-   }
-  },
-  "name": "carino-pink-03-echo",
-  "pixels": "f27aa93652338dfc7debfa785b9594e2185e5356ee7de1d8b0b565b9d5e3e83b",
-  "sha256": "c6c971117969534c821e65cfb193a2687e5709a00113465255109e91c547ddc9",
-  "size": [
-   1080,
-   1920
-  ]
- },
  "1080x1920/carino-white-01-sharp-gold.png": {
   "luminance": 0.94193,
   "meta": {
@@ -11868,25 +11849,6 @@
   "name": "carino-blue-61-approach",
   "pixels": "372e942eeb7174cbdb61bea7a490730b263cb9d542e62a47287d7d0387a3fa43",
   "sha256": "0c9badf736c97924dd8380b5f863debaba7d53fe94ab5486cb449f74f97cf722",
-  "size": [
-   1920,
-   1080
-  ]
- },
- "1920x1080/carino-pink-04-contour.png": {
-  "luminance": 0.92003,
-  "meta": {
-   "field": "#fbe9ef",
-   "mark": {
-    "m": 183.60000000000002,
-    "solid": true,
-    "x": 857.12892,
-    "y": 448.2
-   }
-  },
-  "name": "carino-pink-04-contour",
-  "pixels": "de7db2cc6e68b8e1b9f385ca836afd7135ef6d218f4f8240312a786228e8313d",
-  "sha256": "e7161edc85a0f7ce733a80b9b702165817a9c102dfe0be8abf2fa733344a1b6c",
   "size": [
    1920,
    1080

@@ -1,39 +1,27 @@
 /* ============================================================
-   carino-theme.css — the Colourful and Pink Moe themes and the theme
-   switch. Link it AFTER carino-ui.css (and after a site's own sheet);
-   load carino-theme.js for the switch. Nothing here applies until
-   <html> carries data-carino-theme="color" or "moe", so a missing
-   attribute (no JS, a failed head script) is Gold & Black, the fleet
-   default, untouched.
+   carino-theme.css — the Colourful theme and the theme switch.
+   Link it AFTER carino-ui.css (and after a site's own sheet); load
+   carino-theme.js for the switch. Nothing here applies until <html>
+   carries data-carino-theme="color", so a missing attribute (no JS, a
+   failed head script) is Gold & Black, the fleet default, untouched.
 
      <html data-carino-theme="gold">    Gold & Black — carino-ui.css as is
      <html data-carino-theme="color">   Colourful — light; a dark variant
                                          follows prefers-color-scheme, and
                                          <html data-theme="light"> opts out
-     <html data-carino-theme="moe">     Pink Moe — blush paper, plum ink,
-                                         one deep rose; dark variant and
-                                         opt-out as Colourful. The switch
-                                         offers it only where the site's
-                                         carino-theme.js tag has data-mark-moe
 
    Three layers:
      1. carino-ui.css's own tokens remapped (--bg, --accent, --text …), so
         every component that reads a token follows on its own.
-     2. --ct-* tokens that exist only in these themes: the colour on a
-        filled accent, tonal fills, shadows, glass bars, the eight category
-        colours (.ct-cat-*: --c fill, --on text on it, --t tonal, --tt tonal
-        text) and the icon hues (.ct-hue-0..6: --ta light, --tb base).
-        Pink Moe keeps its values in --moe-* and aliases every --ct-* name
-        to them, so a rule that reads --ct-* serves both themes.
+     2. --ct-* tokens that exist only in Colourful: the colour on a filled
+        accent, tonal fills, shadows, glass bars, the eight category colours
+        (.ct-cat-*: --c fill, --on text on it, --t tonal, --tt tonal text)
+        and the icon hues (.ct-hue-0..6: --ta light, --tb base).
      3. Overrides for the values carino-ui.css hard-codes for black
         (#050505 on gold, #000 wells, dark scrims, pale alert text), plus
-        the Branding page's own chrome from carino-branding.css. Rules that
-        only read tokens are shared by both themes through :is(); rules
-        with literal colours are written once per theme.
-   The marks' ring is gold in Gold & Black and Colourful (only pictograms
-   change: marks/<stem>-color.svg) and rose #d6457f in Pink Moe marks
-   (marks/<stem>-moe.svg), which only the theme switch and moe artwork
-   show. Spec: SoftwareCatalog/docs/THEMES.md.
+        the Branding page's own chrome from carino-branding.css.
+   The marks' gold ring stays gold in both themes; only pictograms change
+   (marks/<stem>-color.svg). Spec: SoftwareCatalog/docs/THEMES.md.
    ============================================================ */
 
 /* ---------- 1 + 2. tokens: Colourful light ---------- */
@@ -50,10 +38,18 @@
   --text:          #1f1f1f;   /* 16.1:1 */
   --text-sec:      #444746;   /*  9.4:1 */
   --text-muted:    #5f6368;   /*  6.1:1 on white, 5.0:1 on --bg-elev */
-  --ok:            #137333;
-  --warn:          #9a5b00;
-  --err:           #c5221f;
-  --info:          #007b83;
+  /* status: pulled apart in lightness so each pair stays >= 25 dE (CIE76) in
+     normal vision and under protan and deutan, and >= 20 from --accent; all
+     >= 4.5:1 on the well. The margins are thin (about 0.3 dE): change one and
+     re-measure all of them. Tritan is the exception here: a green and a blue
+     that read as green and blue next to the blue accent cannot also stay 25
+     apart without blue cones, so the closest pair is 18 there, --ok is 6 from
+     the accent, and the shapes carry it (DESIGN.md, "Colourful light and
+     tritanopia"). */
+  --ok:            #176d54;
+  --warn:          #9d4206;
+  --err:           #7f0a20;
+  --info:          #0f2385;
   --stage-grad:    radial-gradient(760px 340px at 18% -14%, rgba(66,133,244,0.16) 0%, transparent 70%),
                    radial-gradient(640px 300px at 84% -10%, rgba(234,67,53,0.09) 0%, transparent 70%),
                    radial-gradient(700px 260px at 50% 118%, rgba(52,168,83,0.08) 0%, transparent 70%),
@@ -89,11 +85,12 @@
   --ct-h5a: #33c3d4; --ct-h5b: #00838f;
   --ct-h6a: #f06aa8; --ct-h6b: #c2185b;
 
-  /* status surfaces (alerts, toasts): text / fill / hairline */
-  --ct-ok-fg:   #0d652d; --ct-ok-bg:   #e6f4ea; --ct-ok-line:   #a8dab5;
-  --ct-warn-fg: #8a4b00; --ct-warn-bg: #fef7e0; --ct-warn-line: #f6d47a;
-  --ct-err-fg:  #a50e0e; --ct-err-bg:  #fce8e6; --ct-err-line:  #f4b4ae;
-  --ct-info-fg: #00585e; --ct-info-bg: #e0f4f5; --ct-info-line: #93d5db;
+  /* status surfaces (alerts, toasts): text / fill / hairline.
+     The text is the status colour itself, so alerts stay as far apart as the tokens */
+  --ct-ok-fg:   var(--ok);   --ct-ok-bg:   #e6f4ea; --ct-ok-line:   #a8dab5;
+  --ct-warn-fg: var(--warn); --ct-warn-bg: #fef7e0; --ct-warn-line: #f6d47a;
+  --ct-err-fg:  var(--err);  --ct-err-bg:  #fce8e6; --ct-err-line:  #f4b4ae;
+  --ct-info-fg: var(--info); --ct-info-bg: #e8ebf8; --ct-info-line: #b3bce6;
   --ct-inline-code: rgba(31,31,31,0.07);
 
   /* command block: a light well, green output */
@@ -122,10 +119,12 @@
     --text:          #e3e3e3;
     --text-sec:      #c4c7c5;
     --text-muted:    #9aa0a6;   /* 5.4:1 on --bg-elev */
-    --ok:            #81c995;
-    --warn:          #fdd663;
-    --err:           #f28b82;
-    --info:          #78d9ec;
+    /* status, same bar as light: a spring green, amber, coral red, and a blue
+       that is darker than the accent blue */
+    --ok:            #23ffbd;
+    --warn:          #ffd450;
+    --err:           #fe7d61;
+    --info:          #69a0fc;
     --stage-grad:    radial-gradient(760px 340px at 18% -14%, rgba(138,180,248,0.14) 0%, transparent 70%),
                      radial-gradient(640px 300px at 84% -10%, rgba(242,139,130,0.08) 0%, transparent 70%),
                      radial-gradient(700px 260px at 50% 118%, rgba(129,201,149,0.06) 0%, transparent 70%),
@@ -150,10 +149,11 @@
     --ct-green:  #81c995;  --ct-purple: #c58af9;  --ct-teal:  #78d9ec;
     --ct-pink:   #ff8bcb;  --ct-indigo: #aab2f5;
 
-    --ct-ok-fg:   #a8dab5; --ct-ok-bg:   rgba(129,201,149,0.12); --ct-ok-line:   rgba(129,201,149,0.42);
-    --ct-warn-fg: #fde293; --ct-warn-bg: rgba(253,214,99,0.10);  --ct-warn-line: rgba(253,214,99,0.40);
-    --ct-err-fg:  #f6aea9; --ct-err-bg:  rgba(242,139,130,0.12); --ct-err-line:  rgba(242,139,130,0.45);
-    --ct-info-fg: #a1e4f2; --ct-info-bg: rgba(120,217,236,0.10); --ct-info-line: rgba(120,217,236,0.42);
+    /* info's fill stays at 0.10: at 0.12 its text drops under 4.5:1 on the well */
+    --ct-ok-fg:   var(--ok);   --ct-ok-bg:   rgba(35,255,189,0.10);  --ct-ok-line:   rgba(35,255,189,0.42);
+    --ct-warn-fg: var(--warn); --ct-warn-bg: rgba(255,212,80,0.10);  --ct-warn-line: rgba(255,212,80,0.40);
+    --ct-err-fg:  var(--err);  --ct-err-bg:  rgba(254,125,97,0.12);  --ct-err-line:  rgba(254,125,97,0.45);
+    --ct-info-fg: var(--info); --ct-info-bg: rgba(105,160,252,0.10); --ct-info-line: rgba(105,160,252,0.45);
     --ct-inline-code: rgba(227,227,227,0.10);
 
     --ct-term-bg: #0e0e0f; --ct-term-ink: #81c995;
@@ -162,193 +162,6 @@
     --ct-map-bg: #0b1017; --ct-map-ocean: #2b3a4e; --ct-map-land: #57604a; --ct-map-coast: #6b7355;
     --ct-map-night: rgba(4,8,20,0.78); --ct-map-city: #dce6f2; --ct-map-city-line: #101826;
     --ct-map-label: #ffffff; --ct-map-halo: #0e1420;
-
-    color-scheme: dark;
-  }
-}
-
-/* ---------- 1 + 2. tokens: Pink Moe light ---------- */
-:root[data-carino-theme="moe"] {
-  --bg:            #fdf6f8;   /* a blush page under white cards       */
-  --bg-elev:       #f8eaef;   /* wells                                */
-  --bg-card:       #ffffff;
-  --accent:        #b02a62;   /* the one interactive rose (5.9:1)     */
-  --accent-faint:  rgba(176,42,98,0.06);
-  --accent-glow:   rgba(176,42,98,0.14);
-  --accent-dim:    rgba(176,42,98,0.30);
-  --border:        #f0d5de;   /* a hairline for cards and dividers, never a control's edge */
-  --border-hv:     #b02a62;
-  --text:          #2b1d23;   /* 15.1:1 */
-  --text-sec:      #584650;   /*  8.2:1 */
-  --text-muted:    #735a66;   /*  5.8:1, 5.3:1 on --bg-elev */
-  --ok:            #186a2c;
-  --warn:          #945e00;   /* 4.7:1 on --bg-elev, the lowest text pair */
-  --err:           #962706;   /* brick: darker than --warn, off the rose  */
-  --info:          #1c5c9e;
-  --stage-grad:    radial-gradient(760px 340px at 16% -14%, rgba(214,69,127,0.13) 0%, transparent 70%),
-                   radial-gradient(620px 300px at 86% -10%, rgba(138,92,194,0.07) 0%, transparent 70%),
-                   linear-gradient(180deg,#fbeaf0 0%,#fdf6f8 100%);
-  /* the wordmark turns rose here, as the marks' ring does (>= 4.5:1) */
-  --gold-text:     linear-gradient(130deg,#b83f72 0%,#b02a62 55%,#8c1d4b 100%);
-  --radius:        12px;
-
-  --moe-on-accent:     #ffffff;
-  --moe-accent-strong: #8c1d4b;            /* a filled accent under the pointer */
-  --moe-press:         #8c1d4b;            /* the edge a filled button rests on  */
-  --moe-tonal:         #fbdbe6;
-  --moe-on-tonal:      #5c0f31;            /* the only text colour on a tonal fill */
-  --moe-hover:         rgba(88,70,80,0.07);
-  --moe-cover:         #fbeef2;            /* neutral surface an icon sits on */
-  --moe-glass:         rgba(253,246,248,0.88);
-  --moe-scrim:         rgba(43,29,35,0.30);
-  --moe-scroll:        #e3c3cf;
-  --moe-line-strong:   #ad6f87;            /* a control's edge: 3.3:1 or better */
-  --moe-shadow-1:      0 1px 2px rgba(92,15,49,.10), 0 1px 3px 1px rgba(92,15,49,.05);
-  --moe-shadow-2:      0 1px 3px rgba(92,15,49,.14), 0 4px 12px 3px rgba(92,15,49,.08);
-  --moe-shadow-3:      0 10px 30px rgba(92,15,49,.16), 0 2px 6px rgba(92,15,49,.10);
-  /* the page title: rose to wisteria */
-  --moe-hero-text:     linear-gradient(90deg,#c0457a 0%,#a8478f 55%,#8250b8 100%);
-  --moe-ring:          #d6457f;            /* the moe marks' ring */
-  --moe-gold:          #eab308;            /* the sparkle, decoration only */
-  --moe-petal:         #f6c6d6;
-  /* the polka ground, for surfaces that hold art, not prose */
-  --moe-dots:          radial-gradient(circle at 11px 11px, rgba(176,42,98,0.07) 1.5px, transparent 2px) 0 0 / 22px 22px;
-
-  /* the eight category strokes; red is strawberry and never a status */
-  --moe-blue:   #2f6fb5;  --moe-red:    #c84a4a;  --moe-amber: #96600a;
-  --moe-green:  #2e7d4f;  --moe-purple: #8250b8;  --moe-teal:  #17787c;
-  --moe-pink:   #b02a62;  --moe-indigo: #5a5fc0;
-  /* icon hues, light → base */
-  --moe-h0a: #4a86cc; --moe-h0b: #2f6fb5;
-  --moe-h1a: #d95c62; --moe-h1b: #c84a4a;
-  --moe-h2a: #b07818; --moe-h2b: #96600a;
-  --moe-h3a: #3b925e; --moe-h3b: #2e7d4f;
-  --moe-h4a: #a070d6; --moe-h4b: #8250b8;
-  --moe-h5a: #268f93; --moe-h5b: #17787c;
-  --moe-h6a: #d6457f; --moe-h6b: #b02a62;
-  /* slice numerals, deepened: they are painted at .8 opacity */
-  --moe-slice-1: #8c1d4b; --moe-slice-2: #5e3492; --moe-slice-3: #3b3f9a; --moe-slice-4: #0b5357;
-
-  /* status surfaces (alerts, toasts): text / fill / hairline */
-  --moe-ok-fg:   #145a26; --moe-ok-bg:   #e6f4ea; --moe-ok-line:   #a9d6b8;
-  --moe-warn-fg: #7a4a00; --moe-warn-bg: #fdf3d8; --moe-warn-line: #edd08a;
-  --moe-err-fg:  #7d2105; --moe-err-bg:  #fdebe3; --moe-err-line:  #f2b9a3;
-  --moe-info-fg: #154a80; --moe-info-bg: #e5eff9; --moe-info-line: #a9c8ea;
-  --moe-inline-code: rgba(43,29,35,0.06);
-
-  /* command block: a light well, green output */
-  --moe-term-bg: #fbf1f4; --moe-term-ink: #186a2c;
-
-  /* the day/night map on blush paper */
-  --moe-map-bg: #fbeef2; --moe-map-ocean: #f3dbe4; --moe-map-land: #f9c9d8; --moe-map-coast: #e39ab5;
-  --moe-map-night: rgba(92,15,49,0.22); --moe-map-city: #ffffff; --moe-map-city-line: #735a66;
-  --moe-map-label: #2b1d23; --moe-map-halo: #ffffff;
-
-  /* ornaments, 24 x 24: used as masks, so they take a token's colour */
-  --moe-art-heart:   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21C5 15.5 2 12.2 2 8.4A5.4 5.4 0 0 1 12 5.6A5.4 5.4 0 0 1 22 8.4C22 12.2 19 15.5 12 21Z'/%3E%3C/svg%3E");
-  --moe-art-sparkle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2Q12.9 11.1 22 12Q12.9 12.9 12 22Q11.1 12.9 2 12Q11.1 11.1 12 2Z'/%3E%3C/svg%3E");
-  --moe-art-petal:   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 12C8.6 9.4 8.8 5 11.1 2.9L12 3.8L12.9 2.9C15.2 5 15.4 9.4 12 12Z'/%3E%3C/svg%3E");
-  --moe-art-blossom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg transform='rotate(0 12 12)'%3E%3Cpath d='M12 12C8.6 9.4 8.8 5 11.1 2.9L12 3.8L12.9 2.9C15.2 5 15.4 9.4 12 12Z'/%3E%3C/g%3E%3Cg transform='rotate(72 12 12)'%3E%3Cpath d='M12 12C8.6 9.4 8.8 5 11.1 2.9L12 3.8L12.9 2.9C15.2 5 15.4 9.4 12 12Z'/%3E%3C/g%3E%3Cg transform='rotate(144 12 12)'%3E%3Cpath d='M12 12C8.6 9.4 8.8 5 11.1 2.9L12 3.8L12.9 2.9C15.2 5 15.4 9.4 12 12Z'/%3E%3C/g%3E%3Cg transform='rotate(216 12 12)'%3E%3Cpath d='M12 12C8.6 9.4 8.8 5 11.1 2.9L12 3.8L12.9 2.9C15.2 5 15.4 9.4 12 12Z'/%3E%3C/g%3E%3Cg transform='rotate(288 12 12)'%3E%3Cpath d='M12 12C8.6 9.4 8.8 5 11.1 2.9L12 3.8L12.9 2.9C15.2 5 15.4 9.4 12 12Z'/%3E%3C/g%3E%3Ccircle cx='12' cy='12' r='1.3'/%3E%3C/svg%3E");
-
-  /* Colourful's token names point at the values above, so a rule written
-     for them serves both themes. The dark block changes only the values */
-  --ct-on-accent: var(--moe-on-accent); --ct-accent-strong: var(--moe-accent-strong);
-  --ct-tonal: var(--moe-tonal); --ct-on-tonal: var(--moe-on-tonal);
-  --ct-hover: var(--moe-hover); --ct-cover: var(--moe-cover);
-  --ct-glass: var(--moe-glass); --ct-scrim: var(--moe-scrim); --ct-scroll: var(--moe-scroll);
-  --ct-shadow-1: var(--moe-shadow-1); --ct-shadow-2: var(--moe-shadow-2); --ct-shadow-3: var(--moe-shadow-3);
-  --ct-hero-text: var(--moe-hero-text);
-  --ct-blue: var(--moe-blue); --ct-red: var(--moe-red); --ct-amber: var(--moe-amber);
-  --ct-green: var(--moe-green); --ct-purple: var(--moe-purple); --ct-teal: var(--moe-teal);
-  --ct-pink: var(--moe-pink); --ct-indigo: var(--moe-indigo);
-  --ct-h0a: var(--moe-h0a); --ct-h0b: var(--moe-h0b);
-  --ct-h1a: var(--moe-h1a); --ct-h1b: var(--moe-h1b);
-  --ct-h2a: var(--moe-h2a); --ct-h2b: var(--moe-h2b);
-  --ct-h3a: var(--moe-h3a); --ct-h3b: var(--moe-h3b);
-  --ct-h4a: var(--moe-h4a); --ct-h4b: var(--moe-h4b);
-  --ct-h5a: var(--moe-h5a); --ct-h5b: var(--moe-h5b);
-  --ct-h6a: var(--moe-h6a); --ct-h6b: var(--moe-h6b);
-  --ct-ok-fg: var(--moe-ok-fg); --ct-ok-bg: var(--moe-ok-bg); --ct-ok-line: var(--moe-ok-line);
-  --ct-warn-fg: var(--moe-warn-fg); --ct-warn-bg: var(--moe-warn-bg); --ct-warn-line: var(--moe-warn-line);
-  --ct-err-fg: var(--moe-err-fg); --ct-err-bg: var(--moe-err-bg); --ct-err-line: var(--moe-err-line);
-  --ct-info-fg: var(--moe-info-fg); --ct-info-bg: var(--moe-info-bg); --ct-info-line: var(--moe-info-line);
-  --ct-inline-code: var(--moe-inline-code);
-  --ct-term-bg: var(--moe-term-bg); --ct-term-ink: var(--moe-term-ink);
-  --ct-map-bg: var(--moe-map-bg); --ct-map-ocean: var(--moe-map-ocean); --ct-map-land: var(--moe-map-land);
-  --ct-map-coast: var(--moe-map-coast); --ct-map-night: var(--moe-map-night); --ct-map-city: var(--moe-map-city);
-  --ct-map-city-line: var(--moe-map-city-line); --ct-map-label: var(--moe-map-label); --ct-map-halo: var(--moe-map-halo);
-
-  color-scheme: light;
-}
-
-/* ---------- tokens: Pink Moe dark ---------- */
-@media (prefers-color-scheme: dark) {
-  :root[data-carino-theme="moe"]:not([data-theme="light"]) {
-    --bg:            #1a1217;
-    --bg-elev:       #2d2029;   /* the well is lighter than the card, as in carino-ui.css */
-    --bg-card:       #231920;
-    --accent:        #f5a6c3;
-    --accent-faint:  rgba(245,166,195,0.07);
-    --accent-glow:   rgba(245,166,195,0.16);
-    --accent-dim:    rgba(245,166,195,0.34);
-    --border:        #54404b;
-    --border-hv:     #f5a6c3;
-    --text:          #f9eef2;
-    --text-sec:      #d0bcc5;
-    --text-muted:    #b09aa4;   /* 5.9:1 on --bg-elev, 5.0:1 on --moe-tonal */
-    --ok:            #7fd4a0;
-    --warn:          #f5cf6a;
-    --err:           #ff8563;
-    --info:          #93c0f7;
-    --stage-grad:    radial-gradient(760px 340px at 16% -14%, rgba(245,166,195,0.12) 0%, transparent 70%),
-                     radial-gradient(620px 300px at 86% -10%, rgba(208,176,242,0.07) 0%, transparent 70%),
-                     linear-gradient(180deg,#21161d 0%,#1a1217 100%);
-    --gold-text:     linear-gradient(130deg,#fbd3e1 0%,#f5a6c3 55%,#e07fa6 100%);
-    --radius:        12px;
-
-    --moe-on-accent:     #43102a;
-    --moe-accent-strong: #f9c2d6;
-    --moe-press:         #b85d85;
-    --moe-tonal:         #4f1f37;
-    --moe-on-tonal:      #ffd9e6;
-    --moe-hover:         rgba(249,238,242,0.08);
-    --moe-cover:         #1f151b;
-    --moe-glass:         rgba(26,18,23,0.86);
-    --moe-scrim:         rgba(0,0,0,0.60);
-    --moe-scroll:        #6b5460;
-    --moe-line-strong:   #96768a;
-    --moe-shadow-1:      0 1px 2px rgba(0,0,0,.50);
-    --moe-shadow-2:      0 2px 6px rgba(0,0,0,.55), 0 6px 16px rgba(0,0,0,.35);
-    --moe-shadow-3:      0 12px 34px rgba(0,0,0,.65), 0 2px 8px rgba(0,0,0,.45);
-    --moe-hero-text:     linear-gradient(90deg,#f9c2d6 0%,#e6b4ea 55%,#d0b0f2 100%);
-    --moe-ring:          #d6457f;
-    --moe-gold:          #eab308;
-    --moe-petal:         #5a2540;
-    --moe-dots:          radial-gradient(circle at 11px 11px, rgba(245,166,195,0.06) 1.5px, transparent 2px) 0 0 / 22px 22px;
-
-    --moe-blue:   #9cc4f5;  --moe-red:    #ffa3a8;  --moe-amber: #f2c878;
-    --moe-green:  #93d6ac;  --moe-purple: #d0b0f2;  --moe-teal:  #8dd6d4;
-    --moe-pink:   #f5a6c3;  --moe-indigo: #b4b8f5;
-    --moe-h0a: #c4dcf9; --moe-h0b: #9cc4f5;
-    --moe-h1a: #ffc9cc; --moe-h1b: #ffa3a8;
-    --moe-h2a: #f8dca6; --moe-h2b: #f2c878;
-    --moe-h3a: #b9e6c9; --moe-h3b: #93d6ac;
-    --moe-h4a: #e2cdf8; --moe-h4b: #d0b0f2;
-    --moe-h5a: #b5e6e4; --moe-h5b: #8dd6d4;
-    --moe-h6a: #f9c2d6; --moe-h6b: #f5a6c3;
-    --moe-slice-1: #f5a6c3; --moe-slice-2: #d0b0f2; --moe-slice-3: #b4b8f5; --moe-slice-4: #8dd6d4;
-
-    --moe-ok-fg:   #a6e3bd; --moe-ok-bg:   #17301f; --moe-ok-line:   #2f5a3f;
-    --moe-warn-fg: #f7d58c; --moe-warn-bg: #352a10; --moe-warn-line: #5e4a1c;
-    --moe-err-fg:  #ffb597; --moe-err-bg:  #3a1d12; --moe-err-line:  #6a3523;
-    --moe-info-fg: #b3d3fa; --moe-info-bg: #162a40; --moe-info-line: #2b4a6e;
-    --moe-inline-code: rgba(249,238,242,0.09);
-
-    --moe-term-bg: #130d11; --moe-term-ink: #7fd4a0;
-
-    --moe-map-bg: #130d11; --moe-map-ocean: #1f151b; --moe-map-land: #4a2f3c; --moe-map-coast: #7a4b60;
-    --moe-map-night: rgba(0,0,0,0.45); --moe-map-city: #f9c2d6; --moe-map-city-line: #1a1217;
-    --moe-map-label: #f9eef2; --moe-map-halo: #1a1217;
 
     color-scheme: dark;
   }
@@ -379,227 +192,155 @@
   /* on dark the lighter hue carries the icon */
   :root[data-carino-theme="color"]:not([data-theme="light"]) [class*="ct-hue-"] { --tb: var(--ta); }
 }
-/* Pink Moe: white on --c is 4.6:1 or better, --tt on --t 9:1 or better */
-:root[data-carino-theme="moe"] .ct-cat-blue   { --c: #2f6fb5; --on: #fff; --t: #d6e6f7; --tt: #12395f; }
-:root[data-carino-theme="moe"] .ct-cat-red    { --c: #c84a4a; --on: #fff; --t: #fbdddb; --tt: #6b1c1c; }
-:root[data-carino-theme="moe"] .ct-cat-amber  { --c: #96600a; --on: #fff; --t: #f8e6bf; --tt: #553400; }
-:root[data-carino-theme="moe"] .ct-cat-green  { --c: #2e7d4f; --on: #fff; --t: #d5eedd; --tt: #123f26; }
-:root[data-carino-theme="moe"] .ct-cat-purple { --c: #8250b8; --on: #fff; --t: #e9dcf7; --tt: #3f2466; }
-:root[data-carino-theme="moe"] .ct-cat-teal   { --c: #17787c; --on: #fff; --t: #d2eeed; --tt: #0b4245; }
-:root[data-carino-theme="moe"] .ct-cat-pink   { --c: #b02a62; --on: #fff; --t: #fbdbe6; --tt: #5c0f31; }
-:root[data-carino-theme="moe"] .ct-cat-grey   { --c: #584650; --on: #fff; --t: #ece3e7; --tt: #3d3238; }
-@media (prefers-color-scheme: dark) {
-  :root[data-carino-theme="moe"]:not([data-theme="light"]) .ct-cat-blue   { --c: #9cc4f5; --on: #0f2a4a; --t: rgba(156,196,245,.15); --tt: #9cc4f5; }
-  :root[data-carino-theme="moe"]:not([data-theme="light"]) .ct-cat-red    { --c: #ffa3a8; --on: #4a0f14; --t: rgba(255,163,168,.15); --tt: #ffa3a8; }
-  :root[data-carino-theme="moe"]:not([data-theme="light"]) .ct-cat-amber  { --c: #f2c878; --on: #3d2a00; --t: rgba(242,200,120,.14); --tt: #f2c878; }
-  :root[data-carino-theme="moe"]:not([data-theme="light"]) .ct-cat-green  { --c: #93d6ac; --on: #0b2e1a; --t: rgba(147,214,172,.15); --tt: #93d6ac; }
-  :root[data-carino-theme="moe"]:not([data-theme="light"]) .ct-cat-purple { --c: #d0b0f2; --on: #2e1452; --t: rgba(208,176,242,.15); --tt: #d0b0f2; }
-  :root[data-carino-theme="moe"]:not([data-theme="light"]) .ct-cat-teal   { --c: #8dd6d4; --on: #06302f; --t: rgba(141,214,212,.14); --tt: #8dd6d4; }
-  :root[data-carino-theme="moe"]:not([data-theme="light"]) .ct-cat-pink   { --c: #f5a6c3; --on: #43102a; --t: rgba(245,166,195,.14); --tt: #f5a6c3; }
-  :root[data-carino-theme="moe"]:not([data-theme="light"]) .ct-cat-grey   { --c: #d9c9d0; --on: #2b1d23; --t: rgba(249,238,242,.09); --tt: #d9c9d0; }
-  :root[data-carino-theme="moe"]:not([data-theme="light"]) [class*="ct-hue-"] { --tb: var(--ta); }
-}
 
 /* ============================================================
    3. carino-ui.css components: the values it hard-codes for black
    ============================================================ */
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) { scrollbar-color: var(--ct-scroll) transparent; }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) ::-webkit-scrollbar-thumb { background: var(--ct-scroll); }
+:root[data-carino-theme="color"] { scrollbar-color: var(--ct-scroll) transparent; }
+:root[data-carino-theme="color"] ::-webkit-scrollbar-thumb { background: var(--ct-scroll); }
 
 /* filled accent: text and marks on it */
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .btn-primary,
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .cs-btn.primary,
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .toggle-btn.active,
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .chip-tz { color: var(--ct-on-accent); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .btn-primary:hover,
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .cs-btn.primary:hover { background: var(--ct-accent-strong); border-color: var(--ct-accent-strong); color: var(--ct-on-accent); box-shadow: var(--ct-shadow-1); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .icon-btn-demo:hover { color: var(--ct-on-accent); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .rule-row .switch.on::after { background: var(--ct-on-accent); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .select option { background: var(--bg-card); color: var(--text); }
+:root[data-carino-theme="color"] .btn-primary,
+:root[data-carino-theme="color"] .cs-btn.primary,
+:root[data-carino-theme="color"] .toggle-btn.active,
+:root[data-carino-theme="color"] .chip-tz { color: var(--ct-on-accent); }
+:root[data-carino-theme="color"] .btn-primary:hover,
+:root[data-carino-theme="color"] .cs-btn.primary:hover { background: var(--ct-accent-strong); border-color: var(--ct-accent-strong); color: var(--ct-on-accent); box-shadow: var(--ct-shadow-1); }
+:root[data-carino-theme="color"] .icon-btn-demo:hover { color: var(--ct-on-accent); }
+:root[data-carino-theme="color"] .rule-row .switch.on::after { background: var(--ct-on-accent); }
+:root[data-carino-theme="color"] .select option { background: var(--bg-card); color: var(--text); }
 
 /* status: alerts, toasts, pills, source badges */
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .alert.ok,   :root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .toast.ok   { color: var(--ct-ok-fg);   background: var(--ct-ok-bg);   border-color: var(--ct-ok-line); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .alert.warn, :root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .toast.warn { color: var(--ct-warn-fg); background: var(--ct-warn-bg); border-color: var(--ct-warn-line); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .alert.err,  :root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .toast.err  { color: var(--ct-err-fg);  background: var(--ct-err-bg);  border-color: var(--ct-err-line); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .alert.info, :root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .toast.info { color: var(--ct-info-fg); background: var(--ct-info-bg); border-color: var(--ct-info-line); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .alert code { background: var(--ct-inline-code); color: inherit; }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .alert b { color: inherit; }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .toast { box-shadow: var(--ct-shadow-2); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .pill.ok   { border-color: color-mix(in srgb, var(--ok) 40%, transparent);   background: color-mix(in srgb, var(--ok) 8%, transparent); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .pill.warn { border-color: color-mix(in srgb, var(--warn) 40%, transparent); background: color-mix(in srgb, var(--warn) 8%, transparent); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .pill.err  { border-color: color-mix(in srgb, var(--err) 40%, transparent);  background: color-mix(in srgb, var(--err) 8%, transparent); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .live-chip.live { border-color: color-mix(in srgb, var(--ok) 45%, transparent); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .live-chip.delayed,
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .live-chip.stale { border-color: color-mix(in srgb, var(--warn) 45%, transparent); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .delta.up   { background: color-mix(in srgb, var(--ok) 10%, transparent); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .delta.down { background: color-mix(in srgb, var(--err) 10%, transparent); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .copy-btn.done { background: color-mix(in srgb, var(--ok) 8%, transparent); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .cs-menu-item.danger { color: var(--err); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .cs-menu-item.danger:hover { background: color-mix(in srgb, var(--err) 8%, transparent); }
+:root[data-carino-theme="color"] .alert.ok,   :root[data-carino-theme="color"] .toast.ok   { color: var(--ct-ok-fg);   background: var(--ct-ok-bg);   border-color: var(--ct-ok-line); }
+:root[data-carino-theme="color"] .alert.warn, :root[data-carino-theme="color"] .toast.warn { color: var(--ct-warn-fg); background: var(--ct-warn-bg); border-color: var(--ct-warn-line); }
+:root[data-carino-theme="color"] .alert.err,  :root[data-carino-theme="color"] .toast.err  { color: var(--ct-err-fg);  background: var(--ct-err-bg);  border-color: var(--ct-err-line); }
+:root[data-carino-theme="color"] .alert.info, :root[data-carino-theme="color"] .toast.info { color: var(--ct-info-fg); background: var(--ct-info-bg); border-color: var(--ct-info-line); }
+:root[data-carino-theme="color"] .alert code { background: var(--ct-inline-code); color: inherit; }
+:root[data-carino-theme="color"] .alert b { color: inherit; }
+:root[data-carino-theme="color"] .toast { box-shadow: var(--ct-shadow-2); }
+:root[data-carino-theme="color"] .pill.ok   { border-color: color-mix(in srgb, var(--ok) 40%, transparent);   background: color-mix(in srgb, var(--ok) 8%, transparent); }
+:root[data-carino-theme="color"] .pill.warn { border-color: color-mix(in srgb, var(--warn) 40%, transparent); background: color-mix(in srgb, var(--warn) 8%, transparent); }
+:root[data-carino-theme="color"] .pill.err  { border-color: color-mix(in srgb, var(--err) 40%, transparent);  background: color-mix(in srgb, var(--err) 8%, transparent); }
+:root[data-carino-theme="color"] .pill.info { border-color: color-mix(in srgb, var(--info) 40%, transparent); background: color-mix(in srgb, var(--info) 8%, transparent); }
+:root[data-carino-theme="color"] .live-chip.live { border-color: color-mix(in srgb, var(--ok) 45%, transparent); }
+:root[data-carino-theme="color"] .live-chip.sample { border-color: color-mix(in srgb, var(--info) 45%, transparent); }
+:root[data-carino-theme="color"] .live-chip.delayed,
+:root[data-carino-theme="color"] .live-chip.stale { border-color: color-mix(in srgb, var(--warn) 45%, transparent); }
+:root[data-carino-theme="color"] .delta.up   { background: color-mix(in srgb, var(--ok) 10%, transparent); }
+:root[data-carino-theme="color"] .delta.down { background: color-mix(in srgb, var(--err) 10%, transparent); }
+:root[data-carino-theme="color"] .copy-btn.done { background: color-mix(in srgb, var(--ok) 8%, transparent); }
+:root[data-carino-theme="color"] .cs-menu-item.danger { color: var(--err); }
+:root[data-carino-theme="color"] .cs-menu-item.danger:hover { background: color-mix(in srgb, var(--err) 8%, transparent); }
 
 /* the AI Bloat seal: accent half carries the on-accent ink */
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .cert-badge .cert-l { color: var(--ct-on-accent); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .cert-badge .cert-rosette { fill: var(--ct-on-accent); }
+:root[data-carino-theme="color"] .cert-badge .cert-l { color: var(--ct-on-accent); }
+:root[data-carino-theme="color"] .cert-badge .cert-rosette { fill: var(--ct-on-accent); }
 
 /* cards and panels: a soft lift instead of a gold glow on black */
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .card:not(.entry):hover { background: var(--bg-card); box-shadow: var(--ct-shadow-3); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .panel-num { color: color-mix(in srgb, var(--accent) 16%, transparent); }
+:root[data-carino-theme="color"] .card:not(.entry):hover { background: var(--bg-card); box-shadow: var(--ct-shadow-3); }
+:root[data-carino-theme="color"] .panel-num { color: color-mix(in srgb, var(--accent) 16%, transparent); }
 
 /* floating surfaces */
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .diag-dropdown,
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .cs-menu-panel { box-shadow: var(--ct-shadow-3); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .modal { box-shadow: var(--ct-shadow-3); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .modal-scrim,
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .rpv-scrim,
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) dialog.modal::backdrop { background: var(--ct-scrim); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .ws.drawer-open .ws-rail { box-shadow: var(--ct-shadow-3); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .ws.drawer-open .ws-scrim { background: var(--ct-scrim); }
+:root[data-carino-theme="color"] .diag-dropdown,
+:root[data-carino-theme="color"] .cs-menu-panel { box-shadow: var(--ct-shadow-3); }
+:root[data-carino-theme="color"] .modal { box-shadow: var(--ct-shadow-3); }
+:root[data-carino-theme="color"] .modal-scrim,
+:root[data-carino-theme="color"] .rpv-scrim,
+:root[data-carino-theme="color"] dialog.modal::backdrop { background: var(--ct-scrim); }
+:root[data-carino-theme="color"] .ws.drawer-open .ws-rail { box-shadow: var(--ct-shadow-3); }
+:root[data-carino-theme="color"] .ws.drawer-open .ws-scrim { background: var(--ct-scrim); }
 
 /* code and terminals: wells, not black boxes */
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) pre.code { color: var(--text); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .terminal { background: var(--ct-term-bg); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .terminal code { color: var(--ct-term-ink); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .term-copy { background: var(--bg-card); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .sp-stage { background: var(--bg-elev); }
+:root[data-carino-theme="color"] pre.code { color: var(--text); }
+:root[data-carino-theme="color"] .terminal { background: var(--ct-term-bg); }
+:root[data-carino-theme="color"] .terminal code { color: var(--ct-term-ink); }
+:root[data-carino-theme="color"] .term-copy { background: var(--bg-card); }
+:root[data-carino-theme="color"] .sp-stage { background: var(--bg-elev); }
 
 /* sticky glass bars */
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .fchips { background: var(--ct-glass); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .play-dock { background: var(--ct-glass); box-shadow: var(--ct-shadow-2); }
+:root[data-carino-theme="color"] .fchips { background: var(--ct-glass); }
+:root[data-carino-theme="color"] .play-dock { background: var(--ct-glass); box-shadow: var(--ct-shadow-2); }
 
 /* landing hero */
 :root[data-carino-theme="color"] .landing-hero {
   background: radial-gradient(620px 300px at 30% -14%, rgba(66,133,244,.12), transparent 70%),
               radial-gradient(560px 280px at 72% -12%, rgba(251,188,4,.10), transparent 70%);
 }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .lh-lede,
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .lh-situations { color: var(--text-sec); }
+:root[data-carino-theme="color"] .lh-lede,
+:root[data-carino-theme="color"] .lh-situations { color: var(--text-sec); }
 
 /* slice menu: card surfaces; each slice's numeral takes a category colour */
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .slice-menu,
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .slice-menu .slice { background: var(--bg-card); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .slice-menu .slice:hover,
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .slice-menu .slice:focus-visible,
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .slice-menu .slice.active { background: var(--bg-elev); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .slice .s-num { color: var(--slice-c, var(--accent)); opacity: .55; }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .slice-menu.collapsed .s-num,
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) body.state-module .slice-menu .s-num { color: var(--slice-c, var(--accent)); opacity: .8; }
+:root[data-carino-theme="color"] .slice-menu,
+:root[data-carino-theme="color"] .slice-menu .slice { background: var(--bg-card); }
+:root[data-carino-theme="color"] .slice-menu .slice:hover,
+:root[data-carino-theme="color"] .slice-menu .slice:focus-visible,
+:root[data-carino-theme="color"] .slice-menu .slice.active { background: var(--bg-elev); }
+:root[data-carino-theme="color"] .slice .s-num { color: var(--slice-c, var(--accent)); opacity: .55; }
+:root[data-carino-theme="color"] .slice-menu.collapsed .s-num,
+:root[data-carino-theme="color"] body.state-module .slice-menu .s-num { color: var(--slice-c, var(--accent)); opacity: .8; }
 :root[data-carino-theme="color"] .slice-menu .slice:nth-child(4n+1) { --slice-c: var(--ct-blue); }
 :root[data-carino-theme="color"] .slice-menu .slice:nth-child(4n+2) { --slice-c: var(--ct-red); }
 /* amber mixed toward --text: pure amber is 2.5:1 on white at the collapsed bar's .8 opacity */
 :root[data-carino-theme="color"] .slice-menu .slice:nth-child(4n+3) { --slice-c: color-mix(in srgb, var(--ct-amber) 70%, var(--text)); }
 :root[data-carino-theme="color"] .slice-menu .slice:nth-child(4n+4) { --slice-c: var(--ct-green); }
 
-/* ---------- Pink Moe: what it does not share with Colourful ---------- */
-/* shape: pills, and inputs, wells, cards and modals keep carino-ui's radii */
-:root[data-carino-theme="moe"] :is(.btn, .cs-btn, .chip-tag, .chip-tz, .live-chip, .copy-btn) { border-radius: 999px; }
-/* a filled button rests on a darker edge and sinks onto it when pressed */
-:root[data-carino-theme="moe"] :is(.btn-primary, .cs-btn.primary),
-:root[data-carino-theme="moe"] :is(.btn-primary, .cs-btn.primary):hover { box-shadow: 0 2px 0 var(--moe-press); }
-@media (prefers-reduced-motion: no-preference) {
-  :root[data-carino-theme="moe"] :is(.btn-primary, .cs-btn.primary):active { transform: translateY(2px); box-shadow: 0 0 0 var(--moe-press); }
-}
-/* elevation, not glow: cards sit on a hairline and a soft shadow */
-:root[data-carino-theme="moe"] .card { box-shadow: var(--moe-shadow-1); }
-:root[data-carino-theme="moe"] .card:not(.entry):hover { border-color: var(--accent-dim); box-shadow: var(--moe-shadow-2); }
-:root[data-carino-theme="moe"] .toast { box-shadow: var(--moe-shadow-3); }
-/* the report preview floats like a modal; flat on a phone, as in carino-ui.css */
-:root[data-carino-theme="moe"] .rpv { box-shadow: var(--moe-shadow-3); }
-@media (max-width: 640px) { :root[data-carino-theme="moe"] .rpv { box-shadow: none; } }
-/* a control's edge reaches 3:1; --border is only a hairline here */
-:root[data-carino-theme="moe"] :is(.input, .select, .textarea) { border-color: var(--moe-line-strong); }
-:root[data-carino-theme="moe"] :is(.input, .select, .textarea):focus { border-color: var(--border-hv); }
-/* the resting edge is already a mid rose, so a focused field also takes the ring */
-:root[data-carino-theme="moe"] :is(.input, .select, .textarea):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-:root[data-carino-theme="moe"] .switch input:not(:checked) + .track { border-color: var(--moe-line-strong); }
-/* the input is 0 by 0, so its ring goes on the track */
-:root[data-carino-theme="moe"] .switch input:focus-visible + .track { outline: 2px solid var(--accent); outline-offset: 2px; }
-:root[data-carino-theme="moe"] .rule-row .switch:not(.on) { box-shadow: inset 0 0 0 1px var(--moe-line-strong); }
-:root[data-carino-theme="moe"] .live-chip.err { border-color: var(--moe-err-line); }
-/* "no change" and a stale figure stay at 4.5:1 or better */
-:root[data-carino-theme="moe"] .delta.flat { color: var(--text-sec); }
-:root[data-carino-theme="moe"] .is-stale :is(.num, .st-value) { opacity: .65; }
-/* the freshness stamp: stale and error carry a glyph, never a bare dot */
-:root[data-carino-theme="moe"] .fresh:is(.stale, .err)::before { width: auto; height: auto; background: none; font-weight: 700; line-height: 1; }
-:root[data-carino-theme="moe"] .fresh.stale::before { content: "!"; color: var(--warn); }
-:root[data-carino-theme="moe"] .fresh.err::before { content: "\00d7"; color: var(--err); }
-/* selected text: the tonal pair */
-:root[data-carino-theme="moe"] ::selection { background: var(--moe-tonal); color: var(--moe-on-tonal); -webkit-text-fill-color: var(--moe-on-tonal); }
-
-/* landing hero: one rose bloom */
-:root[data-carino-theme="moe"] .landing-hero { background: radial-gradient(1100px 360px at 50% -12%, rgba(214,69,127,0.10), transparent 70%); }
-@media (prefers-color-scheme: dark) {
-  :root[data-carino-theme="moe"]:not([data-theme="light"]) .landing-hero { background: radial-gradient(1100px 360px at 50% -12%, rgba(245,166,195,0.10), transparent 70%); }
-}
-/* slice numerals: rose, wisteria, indigo, teal */
-:root[data-carino-theme="moe"] .slice-menu .slice:nth-child(4n+1) { --slice-c: var(--moe-slice-1); }
-:root[data-carino-theme="moe"] .slice-menu .slice:nth-child(4n+2) { --slice-c: var(--moe-slice-2); }
-:root[data-carino-theme="moe"] .slice-menu .slice:nth-child(4n+3) { --slice-c: var(--moe-slice-3); }
-:root[data-carino-theme="moe"] .slice-menu .slice:nth-child(4n+4) { --slice-c: var(--moe-slice-4); }
-
 /* ============================================================
    4. the shared navbar (carino-navbar.js / carino-lang.js inject their
       CSS later, so these carry the theme attribute to outrank it)
    ============================================================ */
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) #carinoNav {
+:root[data-carino-theme="color"] #carinoNav {
   --cn-accent: var(--accent); --cn-bg: var(--bg); --cn-border: var(--border);
   --cn-text: var(--text); --cn-muted: var(--text-muted); --cn-faint: var(--accent-faint);
   background: var(--bg); border-bottom-color: var(--border);
 }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) #carinoNav .brand-name,
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) #carinoNav .cn-fl b { background-image: var(--gold-text); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) #carinoNav .cn-product:hover,
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) #carinoNav .cn-product:focus-visible { text-shadow: none; color: var(--accent); -webkit-text-fill-color: var(--accent); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) #carinoNav .cn-tab:hover { background: var(--bg-elev); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) #carinoNav .cn-lang[aria-checked="true"] { color: var(--accent); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) #carinoNav .app-tag:hover { background: var(--accent-faint); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) #carinoNav .clock-tz { color: var(--ct-on-accent); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) #carinoNav .icon-btn:hover { color: var(--ct-on-accent); box-shadow: var(--ct-shadow-1); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) #carinoNav .cn-more-menu { background: var(--bg-card); border-color: var(--border); box-shadow: var(--ct-shadow-3); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) #carinoNav .cn-help { background: var(--ct-scrim); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) #carinoNav .cn-help-card { background: var(--bg-card); border-color: var(--border); box-shadow: var(--ct-shadow-3); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) #carinoNav .cn-way { background: var(--bg-elev); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) #carinoNav .cn-ab-page { background: color-mix(in srgb, var(--accent) 12%, transparent); border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) #carinoNav .cn-way:hover,
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) #carinoNav .cn-way:focus-visible,
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) #carinoNav .cn-pill:hover,
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) #carinoNav .cn-pill:focus-visible { background: var(--accent-faint); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) #cnLangBtn { border-color: var(--border); color: var(--text-muted); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) #cnLangBtn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-faint); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) #cnLangBox { background: var(--bg-card); border-color: var(--border); box-shadow: var(--ct-shadow-3); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) #cnLangBox button { color: var(--text); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) #cnLangBox button:hover { background: var(--accent-faint); color: var(--accent); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) #cnLangBox button .code { color: var(--text-muted); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) #cnLangBox button.active,
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) #cnLangBox button.active .code { color: var(--accent); }
-
-/* Pink Moe: a glass bar, and the open tab is a tonal pill */
-:root[data-carino-theme="moe"] #carinoNav { background: var(--moe-glass); }
-:root[data-carino-theme="moe"] #carinoNav .cn-tab:hover { background: var(--moe-hover); }
-:root[data-carino-theme="moe"] #carinoNav .cn-tab[aria-selected="true"] { background: var(--moe-tonal); color: var(--moe-on-tonal); }
-/* the product name under the keyboard: an underline, because .cn-left clips an outline */
-:root[data-carino-theme="moe"] #carinoNav .cn-product:focus-visible { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+:root[data-carino-theme="color"] #carinoNav .brand-name,
+:root[data-carino-theme="color"] #carinoNav .cn-fl b { background-image: var(--gold-text); }
+:root[data-carino-theme="color"] #carinoNav .cn-product:hover,
+:root[data-carino-theme="color"] #carinoNav .cn-product:focus-visible { text-shadow: none; color: var(--accent); -webkit-text-fill-color: var(--accent); }
+:root[data-carino-theme="color"] #carinoNav .cn-tab:hover { background: var(--bg-elev); }
+:root[data-carino-theme="color"] #carinoNav .cn-lang[aria-checked="true"] { color: var(--accent); }
+:root[data-carino-theme="color"] #carinoNav .app-tag:hover { background: var(--accent-faint); }
+:root[data-carino-theme="color"] #carinoNav .clock-tz { color: var(--ct-on-accent); }
+:root[data-carino-theme="color"] #carinoNav .icon-btn:hover { color: var(--ct-on-accent); box-shadow: var(--ct-shadow-1); }
+:root[data-carino-theme="color"] #carinoNav .cn-more-menu { background: var(--bg-card); border-color: var(--border); box-shadow: var(--ct-shadow-3); }
+:root[data-carino-theme="color"] #carinoNav .cn-help { background: var(--ct-scrim); }
+:root[data-carino-theme="color"] #carinoNav .cn-help-card { background: var(--bg-card); border-color: var(--border); box-shadow: var(--ct-shadow-3); }
+:root[data-carino-theme="color"] #carinoNav .cn-way { background: var(--bg-elev); }
+:root[data-carino-theme="color"] #carinoNav .cn-ab-page { background: color-mix(in srgb, var(--accent) 12%, transparent); border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+:root[data-carino-theme="color"] #carinoNav .cn-way:hover,
+:root[data-carino-theme="color"] #carinoNav .cn-way:focus-visible,
+:root[data-carino-theme="color"] #carinoNav .cn-pill:hover,
+:root[data-carino-theme="color"] #carinoNav .cn-pill:focus-visible { background: var(--accent-faint); }
+:root[data-carino-theme="color"] #cnLangBtn { border-color: var(--border); color: var(--text-muted); }
+:root[data-carino-theme="color"] #cnLangBtn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-faint); }
+:root[data-carino-theme="color"] #cnLangBox { background: var(--bg-card); border-color: var(--border); box-shadow: var(--ct-shadow-3); }
+:root[data-carino-theme="color"] #cnLangBox button { color: var(--text); }
+:root[data-carino-theme="color"] #cnLangBox button:hover { background: var(--accent-faint); color: var(--accent); }
+:root[data-carino-theme="color"] #cnLangBox button .code { color: var(--text-muted); }
+:root[data-carino-theme="color"] #cnLangBox button.active,
+:root[data-carino-theme="color"] #cnLangBox button.active .code { color: var(--accent); }
 
 /* ============================================================
    5. the Branding reference page (carino-branding.css, carino-anim.css)
    ============================================================ */
 /* the sweep spans the words, not the whole row, so all four colours show */
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .guide-hero h1 { background-image: var(--ct-hero-text); width: fit-content; margin-inline: auto; }
+:root[data-carino-theme="color"] .guide-hero h1 { background-image: var(--ct-hero-text); width: fit-content; margin-inline: auto; }
 /* two lines on a phone: the box shrinks to the longer word, so its first letter starts green */
-@media (max-width: 640px) { :root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .guide-hero h1 { width: min-content; } }
+@media (max-width: 640px) { :root[data-carino-theme="color"] .guide-hero h1 { width: min-content; } }
 :root[data-carino-theme="color"] .mark-big { filter: none; }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .toc { background: var(--ct-glass); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .toc a.active { background: var(--ct-tonal); border-color: transparent; color: var(--ct-on-tonal); }
+:root[data-carino-theme="color"] .toc { background: var(--ct-glass); }
+:root[data-carino-theme="color"] .toc a.active { background: var(--ct-tonal); border-color: transparent; color: var(--ct-on-tonal); }
 
 /* day/night map */
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .tzmap-wrap { background: var(--ct-map-bg); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .tz-ocean { fill: var(--ct-map-ocean); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .tz-land { fill: var(--ct-map-land); stroke: var(--ct-map-coast); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .tz-night { fill: var(--ct-map-night); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .tz-city { fill: var(--ct-map-city); stroke: var(--ct-map-city-line); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .tz-dot { stroke: var(--ct-map-halo); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .tz-lbl { fill: var(--ct-map-label); stroke: var(--ct-map-halo); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .tz-hours .hll { stroke: var(--ct-map-halo); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .tzmap-legend { background: var(--ct-glass); color: var(--text-sec); }
+:root[data-carino-theme="color"] .tzmap-wrap { background: var(--ct-map-bg); }
+:root[data-carino-theme="color"] .tz-ocean { fill: var(--ct-map-ocean); }
+:root[data-carino-theme="color"] .tz-land { fill: var(--ct-map-land); stroke: var(--ct-map-coast); }
+:root[data-carino-theme="color"] .tz-night { fill: var(--ct-map-night); }
+:root[data-carino-theme="color"] .tz-city { fill: var(--ct-map-city); stroke: var(--ct-map-city-line); }
+:root[data-carino-theme="color"] .tz-dot { stroke: var(--ct-map-halo); }
+:root[data-carino-theme="color"] .tz-lbl { fill: var(--ct-map-label); stroke: var(--ct-map-halo); }
+:root[data-carino-theme="color"] .tz-hours .hll { stroke: var(--ct-map-halo); }
+:root[data-carino-theme="color"] .tzmap-legend { background: var(--ct-glass); color: var(--text-sec); }
 
 /* section animations: each category draws in its own colour */
 :root[data-carino-theme="color"] .anim-cell {
@@ -620,15 +361,15 @@
 :root[data-carino-theme="color"] .canim-learn    { color: var(--ct-amber); }
 
 /* page types: each card wears one category colour along its top edge */
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .pt-card { box-shadow: inset 0 3px 0 var(--pt-c, var(--accent)); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .pt-card:nth-child(8n+1) { --pt-c: var(--ct-blue); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .pt-card:nth-child(8n+2) { --pt-c: var(--ct-red); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .pt-card:nth-child(8n+3) { --pt-c: var(--ct-amber); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .pt-card:nth-child(8n+4) { --pt-c: var(--ct-green); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .pt-card:nth-child(8n+5) { --pt-c: var(--ct-purple); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .pt-card:nth-child(8n+6) { --pt-c: var(--ct-teal); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .pt-card:nth-child(8n+7) { --pt-c: var(--ct-pink); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .pt-card:nth-child(8n+8) { --pt-c: var(--ct-indigo); }
+:root[data-carino-theme="color"] .pt-card { box-shadow: inset 0 3px 0 var(--pt-c, var(--accent)); }
+:root[data-carino-theme="color"] .pt-card:nth-child(8n+1) { --pt-c: var(--ct-blue); }
+:root[data-carino-theme="color"] .pt-card:nth-child(8n+2) { --pt-c: var(--ct-red); }
+:root[data-carino-theme="color"] .pt-card:nth-child(8n+3) { --pt-c: var(--ct-amber); }
+:root[data-carino-theme="color"] .pt-card:nth-child(8n+4) { --pt-c: var(--ct-green); }
+:root[data-carino-theme="color"] .pt-card:nth-child(8n+5) { --pt-c: var(--ct-purple); }
+:root[data-carino-theme="color"] .pt-card:nth-child(8n+6) { --pt-c: var(--ct-teal); }
+:root[data-carino-theme="color"] .pt-card:nth-child(8n+7) { --pt-c: var(--ct-pink); }
+:root[data-carino-theme="color"] .pt-card:nth-child(8n+8) { --pt-c: var(--ct-indigo); }
 
 /* section numbers 01-36: one section shows at a time, so one accent per view.
    body:not(.pdf-mode) so a Colourful PDF export keeps carino-branding.css's print colour */
@@ -643,86 +384,13 @@
     radial-gradient(300px 200px at 75% 65%, color-mix(in srgb, var(--ct-amber) 18%, transparent), transparent 70%),
     linear-gradient(180deg, var(--ct-cover) 0%, var(--bg) 100%);
 }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .ws-frame .ws.drawer-demo .ws-rail { box-shadow: var(--ct-shadow-3); }
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .ws-frame .ws.drawer-demo::after { background: var(--ct-scrim); }
-
-
-/* ---------- Pink Moe on the reference page ---------- */
-/* hero ornaments: one blossom and one gold sparkle in the free corner.
-   Masks, so not in a PDF export (html2canvas would paint the box) */
-:root[data-carino-theme="moe"] .guide-hero { position: relative; overflow: hidden; }
-:root[data-carino-theme="moe"] body:not(.pdf-mode) .guide-hero::before,
-:root[data-carino-theme="moe"] body:not(.pdf-mode) .guide-hero::after { content: ""; position: absolute; pointer-events: none; }
-:root[data-carino-theme="moe"] body:not(.pdf-mode) .guide-hero::before {
-  top: 24px; right: 24px; width: 72px; height: 72px; background: var(--accent); opacity: .16;
-  -webkit-mask: var(--moe-art-blossom) center / contain no-repeat; mask: var(--moe-art-blossom) center / contain no-repeat;
-}
-:root[data-carino-theme="moe"] body:not(.pdf-mode) .guide-hero::after {
-  top: 104px; right: 104px; width: 18px; height: 18px; background: var(--moe-gold);
-  -webkit-mask: var(--moe-art-sparkle) center / contain no-repeat; mask: var(--moe-art-sparkle) center / contain no-repeat;
-}
-/* the kicker: a small sparkle over it, the petal rule under it */
-:root[data-carino-theme="moe"] body:not(.pdf-mode) .guide-hero .kicker::before {
-  content: ""; display: block; width: 8px; height: 8px; margin: 0 auto 10px; background: var(--moe-gold);
-  -webkit-mask: var(--moe-art-sparkle) center / contain no-repeat; mask: var(--moe-art-sparkle) center / contain no-repeat;
-}
-:root[data-carino-theme="moe"] .guide-hero .kicker::after { content: ""; display: block; width: 72px; margin: 14px auto 0; border-top: 2px dotted var(--moe-petal); }
-@media (max-width: 640px) {
-  :root[data-carino-theme="moe"] .guide-hero::before,
-  :root[data-carino-theme="moe"] .guide-hero::after,
-  :root[data-carino-theme="moe"] body:not(.pdf-mode) .guide-hero .kicker::before { display: none; }
-}
-/* the only ornament that moves; it rests whole under reduced motion */
-@keyframes moe-twinkle { from { opacity: .55; transform: scale(.85); } to { opacity: 1; transform: scale(1); } }
-@media (prefers-reduced-motion: no-preference) {
-  :root[data-carino-theme="moe"] .guide-hero::after { animation: moe-twinkle 2.4s ease-in-out infinite alternate; }
-}
-:root[data-carino-theme="moe"] .mark-big { filter: drop-shadow(0 6px 18px rgba(92,15,49,0.12)); }
-@media (prefers-color-scheme: dark) {
-  :root[data-carino-theme="moe"]:not([data-theme="light"]) .mark-big { filter: drop-shadow(0 6px 18px rgba(0,0,0,0.5)); }
-}
-
-/* section animations on the polka ground. Medical takes the rose (the
-   heartbeat is the theme's own), media the strawberry */
-:root[data-carino-theme="moe"] .anim-cell { background: var(--moe-dots), var(--bg-card); border-color: var(--border); box-shadow: var(--moe-shadow-1); }
-:root[data-carino-theme="moe"] .canim { color: var(--accent); }
-:root[data-carino-theme="moe"] .canim .lit { filter: drop-shadow(0 0 3px color-mix(in srgb, currentColor 35%, transparent)); }
-:root[data-carino-theme="moe"] .canim-network .node,
-:root[data-carino-theme="moe"] .canim-learn .stop { fill: var(--bg-card); }
-:root[data-carino-theme="moe"] .canim-medical  { color: var(--moe-pink); }
-:root[data-carino-theme="moe"] .canim-files    { color: var(--moe-indigo); }
-:root[data-carino-theme="moe"] .canim-network  { color: var(--moe-blue); }
-:root[data-carino-theme="moe"] .canim-security { color: var(--moe-teal); }
-:root[data-carino-theme="moe"] .canim-systems  { color: var(--moe-purple); }
-:root[data-carino-theme="moe"] .canim-business { color: var(--moe-green); }
-:root[data-carino-theme="moe"] .canim-media    { color: var(--moe-red); }
-:root[data-carino-theme="moe"] .canim-learn    { color: var(--moe-amber); }
-/* carino-anim.css's keyframes glow in literal gold; these twins glow in
-   the stroke's own colour. Timing stays with the base rules */
-@keyframes canim-ack-moe { 0%, 22%, 100% { opacity: 0.3; } 8% { opacity: 1; filter: drop-shadow(0 0 5px color-mix(in srgb, currentColor 50%, transparent)); } }
-@keyframes canim-die-moe { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; filter: drop-shadow(0 0 6px color-mix(in srgb, currentColor 35%, transparent)); } }
-@keyframes canim-stop-moe { 0% { opacity: 0.3; } 6%, 88% { opacity: 1; filter: drop-shadow(0 0 5px color-mix(in srgb, currentColor 45%, transparent)); } 96%, 100% { opacity: 0.3; filter: none; } }
-@media (prefers-reduced-motion: no-preference) {
-  :root[data-carino-theme="moe"] .canim-network .node { animation-name: canim-ack-moe; }
-  :root[data-carino-theme="moe"] .canim-systems .die { animation-name: canim-die-moe; }
-  :root[data-carino-theme="moe"] .canim-learn .stop { animation-name: canim-stop-moe; }
-}
-
-/* section numbers: rose, wisteria, teal */
-:root[data-carino-theme="moe"] body:not(.pdf-mode) main > .spec:nth-of-type(3n+1) .spec-num { color: var(--moe-pink); }
-:root[data-carino-theme="moe"] body:not(.pdf-mode) main > .spec:nth-of-type(3n+2) .spec-num { color: var(--moe-purple); }
-:root[data-carino-theme="moe"] body:not(.pdf-mode) main > .spec:nth-of-type(3n+3) .spec-num { color: var(--moe-teal); }
-
-/* play stage: blush paper under the dots */
-:root[data-carino-theme="moe"] .play-art { background: var(--moe-dots), linear-gradient(180deg,#fbeaf0 0%,#f8eaef 100%); }
-@media (prefers-color-scheme: dark) {
-  :root[data-carino-theme="moe"]:not([data-theme="light"]) .play-art { background: var(--moe-dots), linear-gradient(180deg,#21161d 0%,#1a1217 100%); }
-}
+:root[data-carino-theme="color"] .ws-frame .ws.drawer-demo .ws-rail { box-shadow: var(--ct-shadow-3); }
+:root[data-carino-theme="color"] .ws-frame .ws.drawer-demo::after { background: var(--ct-scrim); }
 
 /* ============================================================
    6. the theme switch — the site's mark, left of the navbar's
       "Carino". It shows the current theme's mark and, under a real
-      pointer, the next one: the theme a click switches to.
+      pointer, the other one: the theme a click switches to.
    ============================================================ */
 .ct-switch {
   flex: none; width: 32px; height: 32px; margin: 0 8px 0 -4px; padding: 0;
@@ -731,18 +399,14 @@
   -webkit-tap-highlight-color: transparent;
 }
 .ct-switch img { width: 28px; height: 28px; display: block; }
-.ct-switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* the navbar clips what is left of its first item, and the mark hangs 4px out
+   there: under keyboard focus it steps back in, so the whole ring shows */
+.ct-switch:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; margin: 0 4px 0 0; }
 /* phones: the mark keeps its size, the area a finger presses reaches 44px */
 @media (max-width: 640px) { .ct-switch { position: relative; } .ct-switch::before { content: ""; position: absolute; inset: -6px; } }
 .ct-switch .ct-switch-color,
 :root[data-carino-theme="color"] .ct-switch .ct-switch-gold { display: none; }
 :root[data-carino-theme="color"] .ct-switch .ct-switch-color { display: block; }
-/* a third mark where the site offers Pink Moe (.ct-switch-3) */
-.ct-switch .ct-switch-moe,
-:root[data-carino-theme="moe"] .ct-switch .ct-switch-gold { display: none; }
-:root[data-carino-theme="moe"] .ct-switch .ct-switch-moe { display: block; }
-/* Pink Moe: the ring sits inside the button; the navbar clips one drawn outside it */
-:root[data-carino-theme="moe"] .ct-switch:focus-visible { outline-offset: -2px; }
 /* hover only where there is a real pointer: after a tap a sticky hover
    would show the theme just left */
 @media (hover: hover) and (pointer: fine) {
@@ -750,17 +414,6 @@
   .ct-switch:hover .ct-switch-color { display: block; }
   :root[data-carino-theme="color"] .ct-switch:hover .ct-switch-color { display: none; }
   :root[data-carino-theme="color"] .ct-switch:hover .ct-switch-gold { display: block; }
-  /* three themes: the pointer previews the next one, gold > colour > moe > gold */
-  :root[data-carino-theme="color"] .ct-switch.ct-switch-3:hover .ct-switch-gold { display: none; }
-  :root[data-carino-theme="color"] .ct-switch.ct-switch-3:hover .ct-switch-moe { display: block; }
-  :root[data-carino-theme="moe"] .ct-switch:hover .ct-switch-moe,
-  :root[data-carino-theme="moe"] .ct-switch:hover .ct-switch-color { display: none; }
-  :root[data-carino-theme="moe"] .ct-switch:hover .ct-switch-gold { display: block; }
-}
-/* the three-theme switch says its new theme here, for screen readers only */
-.ct-sr {
-  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
-  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
 }
 
 /* the switch itself: a circle of the new theme grows out of the mark
@@ -804,13 +457,19 @@
    stroke/fill: var(--accent) draws teal; Compass's slider has its own scale colours */
 :root[data-carino-theme="color"] .lh-motif:not(.cp-motif) { --accent: var(--ct-teal); }
 /* a heading kicker, not a control: it should not match the Play button below it */
-:root:is([data-carino-theme="color"],[data-carino-theme="moe"]) .lab-kicker { color: var(--ct-purple); }
+:root[data-carino-theme="color"] .lab-kicker { color: var(--ct-purple); }
 
-/* Pink Moe: the hero's second line stays the solid --accent of the base
-   rule. Landing lists take a heart for the › glyph (a mask, so a PDF
-   export keeps the glyph); Compass's .how list is left out as above */
-:root[data-carino-theme="moe"] body:not(.pdf-mode) .lh-situations:not(.how) li::before {
-  content: ""; width: .62em; height: .62em; top: .5em; background: var(--accent);
-  -webkit-mask: var(--moe-art-heart) center / contain no-repeat; mask: var(--moe-art-heart) center / contain no-repeat;
+/* ============================================================
+   System settings. "More contrast": Colourful's edges reach 3:1
+   and its quiet text gets louder, as Gold & Black does in
+   carino-ui.css. Forced colours: gradient text is plain text.
+   ============================================================ */
+@media (prefers-contrast: more) {
+  :root[data-carino-theme="color"] { --border: #6b7385; --text-sec: #1f1f1f; --text-muted: #444746; }
 }
-:root[data-carino-theme="moe"] .lh-motif:not(.cp-motif) { --accent: var(--moe-purple); }
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root[data-carino-theme="color"]:not([data-theme="light"]) { --border: #8792aa; --text-sec: #e3e3e3; --text-muted: #c4c7c5; }
+}
+@media (forced-colors: active) {
+  :root[data-carino-theme="color"] :is(.landing-hero, .short-hero) h1 .gold { background-image: none; color: CanvasText; -webkit-text-fill-color: CanvasText; }
+}

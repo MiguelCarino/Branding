@@ -114,10 +114,6 @@
     body.pdf-mode .spec-head p { color: #444444; }
     body.pdf-mode .spec-head p code { color: #b45309; }
     body.pdf-mode .demo { box-shadow: 0 2px 10px rgba(0,0,0,0.18); }
-    /* Pink Moe: the paper stays white and the brown ink turns rose (7.1:1) */
-    :root[data-carino-theme="moe"] body.pdf-mode .guide-hero .kicker,
-    :root[data-carino-theme="moe"] body.pdf-mode .spec-num,
-    :root[data-carino-theme="moe"] body.pdf-mode .spec-head p code { color: #a3245a; }
 
     /* ---- #rpOverlay (Export PDF) is the fleet report preview, laid out by
        .rpv in carino-ui.css; nothing local but the inline anatomy demo in
@@ -134,8 +130,6 @@
     .rpv-demo-sheet i { display: block; height: 6px; border-radius: 999px; background: #d6d8dc; }
     .rpv-demo-sheet i.h { height: 10px; width: 60%; background: #eab308; margin-bottom: 4px; }
     .rpv-demo-sheet i.s { width: 70%; }
-    /* Pink Moe: the rose of the rules in a file exported from that theme */
-    :root[data-carino-theme="moe"] .rpv-demo-sheet i.h { background: #d6457f; }
     @media (max-width: 640px) {
       .rpv-rack { height: 520px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
       .rpv-demo-sheet { width: 160px; }
@@ -180,6 +174,15 @@
       letter-spacing: 0.12em; color: var(--text-muted); margin-bottom: 12px;
     }
     .demo + .demo-label { margin-top: 6px; }
+    .demo-label.cvd-label { margin-top: 22px; }
+    /* the status pills as each colour deficiency shows them. A picture of
+       Gold & Black, so it sits on that theme's page colour in every theme;
+       the pills carry their simulated colours inline. */
+    /* a picture of colours: forced colours must not repaint it */
+    .cvd-sim { display: grid; gap: 10px; padding: 14px; border: 1px solid #262626; border-radius: 12px; background: #050505; forced-color-adjust: none; }
+    .cvd-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .cvd-name { flex: 0 0 230px; font-family: var(--mono); font-size: var(--fs-label); letter-spacing: 0.06em; text-transform: uppercase; color: #a3a3a3; }
+    @media (max-width: 640px) { .cvd-name { flex-basis: 100%; } }
 
     /* ============ the mark ============
        Every site is the hub's gold C with a pictogram of its job in the bowl;
@@ -242,18 +245,15 @@
     #swatches .chip { background-color: #050505; }
     #ctSwatchesLight .chip { background-color: #eef3fc; }
     #ctSwatchesDark .chip { background-color: #0e1420; }
-    #moeSwatchesLight .chip { background-color: #fdf6f8; }
-    #moeSwatchesDark .chip { background-color: #1a1217; }
     .swatch .meta { padding: 8px 10px; }
     .swatch .name { font-size: var(--fs-btn); font-weight: 600; }
     .swatch .val { font-family: var(--mono); font-size: var(--fs-label); color: var(--text-muted); }
 
     /* ============ themes ============
        A .tf frame declares its own tokens inline (the page script writes
-       them from its tables), so a frame renders Gold & Black, Colourful or
-       Pink Moe whatever theme the page itself is in. */
+       them from its tables), so a frame renders Gold & Black or Colourful
+       whatever theme the page itself is in. */
     .demo-label.tf-sub { margin-top: 22px; }
-    .tf-pair.tf-more { margin-top: 12px; }
     .tf-trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr)); gap: 12px; }
     .tf-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 12px; }
     .tf {
@@ -325,18 +325,13 @@
     }
     .tsw img { width: 28px; height: 28px; display: block; }
     .tsw:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-    /* one mark per frame: gold, colour (light and dark), Pink Moe (light and dark) */
-    .tsw .tsw-c, .tsw .tsw-m, .tf:not([data-tf="gold"]) .tsw .tsw-g { display: none; }
-    .tf:is([data-tf="light"], [data-tf="dark"]) .tsw .tsw-c { display: block; }
-    .tf:is([data-tf="moe"], [data-tf="moe-dark"]) .tsw .tsw-m { display: block; }
-    /* under a pointer, the next one: gold > colour > Pink Moe > gold */
+    .tsw .tsw-c, .tf:not([data-tf="gold"]) .tsw .tsw-g { display: none; }
+    .tf:not([data-tf="gold"]) .tsw .tsw-c { display: block; }
     @media (hover: hover) and (pointer: fine) {
       .tf[data-tf="gold"] .tsw:hover .tsw-g { display: none; }
       .tf[data-tf="gold"] .tsw:hover .tsw-c { display: block; }
-      .tf:is([data-tf="light"], [data-tf="dark"]) .tsw:hover .tsw-c { display: none; }
-      .tf:is([data-tf="light"], [data-tf="dark"]) .tsw:hover .tsw-m { display: block; }
-      .tf:is([data-tf="moe"], [data-tf="moe-dark"]) .tsw:hover .tsw-m { display: none; }
-      .tf:is([data-tf="moe"], [data-tf="moe-dark"]) .tsw:hover .tsw-g { display: block; }
+      .tf:not([data-tf="gold"]) .tsw:hover .tsw-c { display: none; }
+      .tf:not([data-tf="gold"]) .tsw:hover .tsw-g { display: block; }
     }
     .tsw-brand {
       font-family: var(--display); font-weight: 900; font-size: 1.5rem; line-height: 1;
@@ -350,25 +345,20 @@
     }
     .tsw-spec { margin-top: 16px; }
     .tsw-try { margin-top: 14px; }
-    /* theme marks: gold on black, colour on white, Pink Moe on blush, each on its own ground */
-    .mark-pairs { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+    /* colour marks: gold on black beside colour on white, each on its own ground */
+    .mark-pairs { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); }
     .mark-pair {
-      display: grid; grid-template-columns: 1fr 1fr 1fr; overflow: hidden;
+      display: grid; grid-template-columns: 1fr 1fr; overflow: hidden;
       border: 1px solid var(--border); border-radius: 8px; background: var(--bg-elev);
     }
     .mark-pair .mp { display: flex; align-items: center; justify-content: center; padding: 10px 4px; }
     .mark-pair .mp-g { background: #050505; }
     .mark-pair .mp-c { background: #ffffff; }
-    .mark-pair .mp-m { background: #fdf6f8; }
     .mark-pair img { width: 40px; height: 40px; display: block; }
     .mark-pair .mp-name {
       grid-column: 1 / -1; padding: 6px 4px; border-top: 1px solid var(--border); text-align: center;
       font-family: var(--mono); font-size: var(--fs-micro); color: var(--text-muted); overflow-wrap: anywhere;
     }
-    /* every Pink Moe mark on the theme's page colour, whatever theme this page is in */
-    .mark-moe .mark-tile { background: #fdf6f8; }
-    .mark-moe .mark-tile:not(:hover) { border-color: #f0d5de; }
-    .mark-moe .mark-tile span { color: #735a66; }
     .tf-table { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
     .tf-table table.data { min-width: 560px; }
     .tf-table td code { white-space: nowrap; }
@@ -405,7 +395,8 @@
     .tz-night { fill: rgba(4,8,20,0.78); pointer-events: none; }
     .tz-sun { fill: #fde68a; stroke: #a16207; stroke-width: 1.2; }
     .tz-city { fill: #dce6f2; stroke: #101826; stroke-width: 0.7; opacity: 0.6; }
-    .tz-glow { fill: var(--accent); opacity: 0.22; }
+    /* a pinned city is a dot in a ring, so it differs from a city by shape, not by gold alone */
+    .tz-glow { fill: var(--accent); fill-opacity: 0.22; stroke: var(--accent); stroke-width: 1.2; stroke-opacity: 0.9; }
     .tz-dot { fill: var(--accent); stroke: #050505; stroke-width: 1.2; }
     .tz-lbl { font-family: var(--mono); font-size: 12px; font-weight: 600; fill: #fff; paint-order: stroke; stroke: #050505; stroke-width: 3.5px; pointer-events: none; }
     .tz-lead { stroke: var(--accent-dim); stroke-width: 0.6; opacity: 0.6; }
@@ -444,11 +435,10 @@
     /* ============ store ============
        Software's storefront as fleet components: the featured banner, the
        shelf, the store card and the category tile. The markup is the same in
-       every theme; only the --sto-* values change (with carino-ui's own
-       tokens), so a .tf frame shows any theme whatever the page is in. A
+       both themes; only the --sto-* values change (with carino-ui's own
+       tokens), so a .tf frame shows either theme whatever the page is in. A
        site takes the :root blocks and the .sto-* rules; the .tf selectors are
-       this page's frames. The Colourful values read carino-theme.css's --ct-*;
-       the Pink Moe values are written out, so its frames need no --moe-*. */
+       this page's frames. The Colourful values read carino-theme.css's --ct-*. */
     :root, .tf[data-tf="gold"] {
       --sto-line: #1d1b17; --sto-line-2: #36322a; --sto-line-hv: rgba(234,179,8,0.42);
       --sto-card: linear-gradient(180deg, #0d0d0d 0%, #090909 100%);
@@ -570,100 +560,6 @@
       --sto-pink: #ff8bcb; --sto-pink-on: #3e0021;  --sto-grey: #e3e3e3;   --sto-grey-on: #1f1f1f;
       --sto-h0: #5e97f6; --sto-h1: #f07368; --sto-h2: #fbc02d; --sto-h3: #4cc06b;
       --sto-h4: #b373f0; --sto-h5: #33c3d4; --sto-h6: #f06aa8;
-    }
-    /* Pink Moe: pastel category tiles under deep ink, a dotted cover, rose for
-       the one action. Every icon stop is 3.2:1 or better on the cover */
-    :root[data-carino-theme="moe"], .tf[data-tf="moe"], .tf[data-tf="moe-dark"] {
-      --sto-line: var(--border); --sto-line-2: #e3c3cf; --sto-line-hv: transparent;
-      --sto-card: var(--bg-card); --sto-card-hv: var(--bg-card);
-      --sto-lift: 0 1px 3px rgba(92,15,49,.14), 0 4px 12px 3px rgba(92,15,49,.08);
-      --sto-shadow: 0 1px 2px rgba(92,15,49,.10), 0 1px 3px 1px rgba(92,15,49,.05);
-      --sto-cover: radial-gradient(circle at 11px 11px, rgba(176,42,98,0.07) 1.5px, transparent 2px) 0 0 / 22px 22px, #fbeef2;
-      --sto-banner: linear-gradient(180deg,#fdf0f4 0%,#fdf6f8 100%); --sto-banner-line: #f0d5de;
-      --sto-glow: rgba(214,69,127,0.10); --sto-glow-hue: 18%;   /* lit by the app's own hue, over a little rose */
-      --sto-badge-bg: #fff5f8; --sto-badge-line: #f0d5de; --sto-badge-fg: #8c1d4b;
-      --sto-cta: #b02a62; --sto-on-cta: #ffffff; --sto-cta-hv: var(--sto-lift);
-      --sto-nav-bg: var(--bg-card); --sto-nav-line: var(--border); --sto-nav-line-hv: #ad6f87; --sto-nav-fg-hv: var(--text);
-      --sto-h-weight: 800;
-      --sto-count-bg: #fbdbe6; --sto-count-fg: #5c0f31; --sto-count-ring: transparent; --sto-count-font: var(--mono);
-      --sto-hover: rgba(176,42,98,0.05);
-      --sto-domain: #8c5a6c;
-      /* install chips: one neutral; the platform glyph carries the rose */
-      --sto-chip-ring: #f0d5de; --sto-chip-ring-hv: #ad6f87; --sto-chip-lift: 0 0 #0000; --sto-chip-glyph: var(--accent);
-      --sto-p-win-bg: #fbeef2; --sto-p-win-fg: #584650;
-      --sto-p-mac-bg: #fbeef2; --sto-p-mac-fg: #584650;
-      --sto-p-lin-bg: #fbeef2; --sto-p-lin-fg: #584650;
-      --sto-tip-bg: #3a2630; --sto-tip-fg: #fdf6f8; --sto-tip-line: transparent; --sto-tip-shadow: var(--sto-lift);
-      /* category tile: a pastel fill, the text in a deep ink of the same hue */
-      --sto-cat-fill: 100%; --sto-cat-end: 78%; --sto-cat-tint: 0%;
-      --sto-cat-ground: #ffffff; --sto-cat-ground-2: #ffffff; --sto-cat-ring: transparent;
-      --sto-cat-hv: var(--sto-lift);
-      --sto-cat-icon: 0.5; --sto-cat-n: 0.9;
-      --sto-blue:   #d6e6f7; --sto-blue-on:   #12395f;
-      --sto-red:    #fbdddb; --sto-red-on:    #6b1c1c;
-      --sto-amber:  #f8e6bf; --sto-amber-on:  #553400;
-      --sto-green:  #d5eedd; --sto-green-on:  #123f26;
-      --sto-purple: #e9dcf7; --sto-purple-on: #3f2466;
-      --sto-teal:   #d2eeed; --sto-teal-on:   #0b4245;
-      --sto-pink:   #fbdbe6; --sto-pink-on:   #5c0f31;
-      --sto-grey:   #ece3e7; --sto-grey-on:   #3d3238;
-      /* icon hues, and a two-stop paint of each */
-      --sto-h0: #2f6fb5; --sto-h1: #c84a4a; --sto-h2: #96600a; --sto-h3: #2e7d4f;
-      --sto-h4: #8250b8; --sto-h5: #17787c; --sto-h6: #b02a62;
-      --sto-art-0: linear-gradient(130deg,#4a86cc 0%,#2f6fb5 100%); --sto-art-1: linear-gradient(130deg,#d95c62 0%,#c84a4a 100%);
-      --sto-art-2: linear-gradient(130deg,#b07818 0%,#96600a 100%); --sto-art-3: linear-gradient(130deg,#3b925e 0%,#2e7d4f 100%);
-      --sto-art-4: linear-gradient(130deg,#a070d6 0%,#8250b8 100%); --sto-art-5: linear-gradient(130deg,#268f93 0%,#17787c 100%);
-      --sto-art-6: linear-gradient(130deg,#d6457f 0%,#b02a62 100%);
-    }
-    @media (prefers-color-scheme: dark) {
-      :root[data-carino-theme="moe"]:not([data-theme="light"]) {
-        --sto-line-2: #6b5460;
-        --sto-lift: 0 2px 6px rgba(0,0,0,.55), 0 6px 16px rgba(0,0,0,.35); --sto-shadow: 0 1px 2px rgba(0,0,0,.50);
-        --sto-cover: radial-gradient(circle at 11px 11px, rgba(245,166,195,0.06) 1.5px, transparent 2px) 0 0 / 22px 22px, #1f151b;
-        --sto-banner: linear-gradient(180deg,#21161d 0%,#1a1217 100%); --sto-banner-line: #54404b; --sto-glow: rgba(245,166,195,0.10);
-        --sto-badge-bg: #231920; --sto-badge-line: #54404b; --sto-badge-fg: #f9c2d6;
-        --sto-cta: #f5a6c3; --sto-on-cta: #43102a; --sto-nav-line-hv: #96768a;
-        --sto-count-bg: #4f1f37; --sto-count-fg: #ffd9e6; --sto-hover: rgba(249,238,242,0.08); --sto-domain: #c9a3b1;
-        --sto-chip-ring: #54404b; --sto-chip-ring-hv: #96768a;
-        --sto-p-win-bg: #2b1f27; --sto-p-win-fg: #d0bcc5;
-        --sto-p-mac-bg: #2b1f27; --sto-p-mac-fg: #d0bcc5;
-        --sto-p-lin-bg: #2b1f27; --sto-p-lin-fg: #d0bcc5;
-        --sto-tip-bg: #f9eef2; --sto-tip-fg: #2b1d23; --sto-cat-ground: #231920; --sto-cat-ground-2: #231920;
-        --sto-blue: #9cc4f5; --sto-blue-on: #0f2a4a;  --sto-red: #ffa3a8;    --sto-red-on: #4a0f14;
-        --sto-amber: #f2c878; --sto-amber-on: #3d2a00; --sto-green: #93d6ac; --sto-green-on: #0b2e1a;
-        --sto-purple: #d0b0f2; --sto-purple-on: #2e1452; --sto-teal: #8dd6d4; --sto-teal-on: #06302f;
-        --sto-pink: #f5a6c3; --sto-pink-on: #43102a;  --sto-grey: #d9c9d0;   --sto-grey-on: #2b1d23;
-        --sto-h0: #9cc4f5; --sto-h1: #ffa3a8; --sto-h2: #f2c878; --sto-h3: #93d6ac;
-        --sto-h4: #d0b0f2; --sto-h5: #8dd6d4; --sto-h6: #f5a6c3;
-        --sto-art-0: linear-gradient(130deg,#c4dcf9 0%,#9cc4f5 100%); --sto-art-1: linear-gradient(130deg,#ffc9cc 0%,#ffa3a8 100%);
-        --sto-art-2: linear-gradient(130deg,#f8dca6 0%,#f2c878 100%); --sto-art-3: linear-gradient(130deg,#b9e6c9 0%,#93d6ac 100%);
-        --sto-art-4: linear-gradient(130deg,#e2cdf8 0%,#d0b0f2 100%); --sto-art-5: linear-gradient(130deg,#b5e6e4 0%,#8dd6d4 100%);
-        --sto-art-6: linear-gradient(130deg,#f9c2d6 0%,#f5a6c3 100%);
-      }
-    }
-    .tf[data-tf="moe-dark"] {
-      --sto-line-2: #6b5460;
-      --sto-lift: 0 2px 6px rgba(0,0,0,.55), 0 6px 16px rgba(0,0,0,.35); --sto-shadow: 0 1px 2px rgba(0,0,0,.50);
-      --sto-cover: radial-gradient(circle at 11px 11px, rgba(245,166,195,0.06) 1.5px, transparent 2px) 0 0 / 22px 22px, #1f151b;
-      --sto-banner: linear-gradient(180deg,#21161d 0%,#1a1217 100%); --sto-banner-line: #54404b; --sto-glow: rgba(245,166,195,0.10);
-      --sto-badge-bg: #231920; --sto-badge-line: #54404b; --sto-badge-fg: #f9c2d6;
-      --sto-cta: #f5a6c3; --sto-on-cta: #43102a; --sto-nav-line-hv: #96768a;
-      --sto-count-bg: #4f1f37; --sto-count-fg: #ffd9e6; --sto-hover: rgba(249,238,242,0.08); --sto-domain: #c9a3b1;
-      --sto-chip-ring: #54404b; --sto-chip-ring-hv: #96768a;
-      --sto-p-win-bg: #2b1f27; --sto-p-win-fg: #d0bcc5;
-      --sto-p-mac-bg: #2b1f27; --sto-p-mac-fg: #d0bcc5;
-      --sto-p-lin-bg: #2b1f27; --sto-p-lin-fg: #d0bcc5;
-      --sto-tip-bg: #f9eef2; --sto-tip-fg: #2b1d23; --sto-cat-ground: #231920; --sto-cat-ground-2: #231920;
-      --sto-blue: #9cc4f5; --sto-blue-on: #0f2a4a;  --sto-red: #ffa3a8;    --sto-red-on: #4a0f14;
-      --sto-amber: #f2c878; --sto-amber-on: #3d2a00; --sto-green: #93d6ac; --sto-green-on: #0b2e1a;
-      --sto-purple: #d0b0f2; --sto-purple-on: #2e1452; --sto-teal: #8dd6d4; --sto-teal-on: #06302f;
-      --sto-pink: #f5a6c3; --sto-pink-on: #43102a;  --sto-grey: #d9c9d0;   --sto-grey-on: #2b1d23;
-      --sto-h0: #9cc4f5; --sto-h1: #ffa3a8; --sto-h2: #f2c878; --sto-h3: #93d6ac;
-      --sto-h4: #d0b0f2; --sto-h5: #8dd6d4; --sto-h6: #f5a6c3;
-      --sto-art-0: linear-gradient(130deg,#c4dcf9 0%,#9cc4f5 100%); --sto-art-1: linear-gradient(130deg,#ffc9cc 0%,#ffa3a8 100%);
-      --sto-art-2: linear-gradient(130deg,#f8dca6 0%,#f2c878 100%); --sto-art-3: linear-gradient(130deg,#b9e6c9 0%,#93d6ac 100%);
-      --sto-art-4: linear-gradient(130deg,#e2cdf8 0%,#d0b0f2 100%); --sto-art-5: linear-gradient(130deg,#b5e6e4 0%,#8dd6d4 100%);
-      --sto-art-6: linear-gradient(130deg,#f9c2d6 0%,#f5a6c3 100%);
     }
     .sto-c-blue   { --c: var(--sto-blue);   --on: var(--sto-blue-on); }
     .sto-c-red    { --c: var(--sto-red);    --on: var(--sto-red-on); }
@@ -844,8 +740,8 @@
     .sto-save[data-tip]::before { right: 0; }
     .sto-row [data-tip]:focus-visible::before, .sto-save[data-tip]:focus-visible::before { opacity: 1; transform: none; }
 
-    /* category tile: one rule draws every theme; --sto-cat-fill mixes the
-       category colour in at 100% (Colourful, Pink Moe) or 0% (Gold & Black) */
+    /* category tile: one rule draws both themes; --sto-cat-fill mixes the
+       category colour in at 100% (Colourful) or 0% (Gold & Black) */
     .sto-cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
     .sto-cat {
       position: relative; overflow: hidden; height: 96px; padding: 14px 16px; border: 0; border-radius: 14px; cursor: pointer;
@@ -872,12 +768,6 @@
       transform: rotate(-10deg); transition: transform 0.3s;
     }
     .sto-cat:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
-    /* Pink Moe: the tile's fill is a pastel, so the ring takes the accent.
-       The two .tf rules keep each frame's own ring on a Pink Moe page
-       (written as .tf[ so the copied snippet leaves them out) */
-    :root[data-carino-theme="moe"] .sto-cat:focus-visible { outline-color: var(--accent); }
-    .tf[data-tf] .sto-cat:focus-visible { outline-color: var(--c); }
-    .tf[data-tf="moe"] .sto-cat:focus-visible, .tf[data-tf="moe-dark"] .sto-cat:focus-visible { outline-color: var(--accent); }
 
     /* hover only where there is a real pointer: on touch it sticks after a tap */
     @media (hover: hover) and (pointer: fine) {
@@ -919,7 +809,7 @@
       .sto-cat-ic { width: 30px; height: 30px; right: 10px; top: 10px; }
       .sto-cat-name { width: auto; max-width: 100%; font-size: var(--fs-sm); letter-spacing: 0; }   /* the icon sits above the name here */
     }
-    /* this page only: each component in a gold frame, a Colourful one and a Pink Moe one */
+    /* this page only: each component in a gold frame above a Colourful one */
     .sto-label { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
     .sto-label .demo-label { margin: 0; }
     .sto-frames { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
@@ -965,9 +855,6 @@
        full-height shell). These frames hold one at reference size. A
        transform makes a frame the containing block for position:fixed, so
        the real drawer opens inside the frame instead of over this page. */
-    /* a hero carries its mark twice; under Pink Moe the rose one shows */
-    .mark.mk-moe, :root[data-carino-theme="moe"] .mark.mk-gold { display: none; }
-    :root[data-carino-theme="moe"] .mark.mk-moe { display: block; }
     .hero-frame { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--bg); }
     .pane-frame { border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); }
     .rail-frame { max-width: 340px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-card); padding: 16px; }
@@ -1008,10 +895,16 @@
       .mark-grid { grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 8px; }
       .mark-tile { padding: 10px 4px; }
       .mark-tile img { width: 40px; height: 40px; }
-      .mark-pairs { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); }
-      .mark-pair .mp { padding: 8px 2px; }
-      .mark-pair img { width: 34px; height: 34px; }
+      .mark-pairs { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
       .swatches { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
       .swatch .chip { height: 44px; }
       .demo { padding: 16px; }
+    }
+
+    /* forced colours: the gradient titles are plain text */
+    @media (forced-colors: active) {
+      .guide-hero h1, .tsw-brand { background: none; -webkit-text-fill-color: CanvasText; }
+      .toc a.active { forced-color-adjust: none; background: Highlight; border-color: Highlight; color: HighlightText; }
+      .toc-group.active { forced-color-adjust: none; color: Highlight; border-bottom-color: Highlight; }
+      .toc-group:not(.active) { border-bottom-color: Canvas; }
     }

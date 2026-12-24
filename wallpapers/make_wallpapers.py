@@ -6,7 +6,7 @@
                                             medical, telecom, security, geography,
                                             space, geology, chemistry, maths, logic,
                                             colour, gaming, industry)
-    make_wallpapers.py --collection white   one collection: dark, white, blue or pink (default: all;
+    make_wallpapers.py --collection white   one collection: dark, white or blue (default: all;
                                             --install: dark, the desktop's own)
     make_wallpapers.py --size 1720x720      one canvas instead (repeatable)
     make_wallpapers.py --screens            the connected screens instead, as they are seen
@@ -239,16 +239,6 @@ class Canvas:
         self.F = (0.5 * W, (0.42 if self.shape == "portrait" else 0.5) * H)
         self.meta = {"field": field}
 
-    @property
-    def light(self):
-        """A paper collection: a pale field that cannot be lit (white, pink)."""
-        return self.pal in ("white", "pink")
-
-    @property
-    def mark(self):
-        """The colour the mark is painted in (PROMPT 3.5)."""
-        return MARK[self.pal]
-
     def px(self, units):
         """A stroke width in px from design units, never thinner than 0.9 px."""
         return max(0.9, units * self.u)
@@ -271,11 +261,11 @@ class Canvas:
         collection's ink (PROMPT 3.5)."""
         if self.pal == "dark":
             return css(alpha, GOLD)
-        return min(1.0, 1.9 * alpha) if self.light else min(0.90, 1.5 * alpha)
+        return min(1.0, 1.9 * alpha) if self.pal == "white" else min(0.90, 1.5 * alpha)
 
     def glow(self, cov, amount):
         """Light on the field: gold on black, a little white on the blue
-        paper, and none on white or pink paper, which cannot be lit."""
+        paper, and none on white paper, which cannot be lit."""
         if self.pal == "dark":
             self.add(cov, GOLD, amount)
         elif self.pal == "blue":
@@ -374,7 +364,7 @@ def gold_field(cv, F=None, sigma=0.62):
     Returns the squared distance to F."""
     F = F or cv.F
     r2 = (cv.x - F[0]) ** 2 + (cv.y - F[1]) ** 2
-    if cv.light:
+    if cv.pal == "white":
         v = l2s(cv.img)                              # blend as the site's CSS does
         v += (1.0 - v) * np.exp(-r2 / (2 * (0.50 * cv.s) ** 2))[..., None]
         cv.img[:] = s2l(v)
@@ -455,8 +445,8 @@ def lockup(cv, x, cy, m, second=TEXT):
     base = cy + 0.35 * size
     gold = cv.mask(lambda cr: (a.path(cr, tx, base), cr.fill()))
     white = cv.mask(lambda cr: (b.path(cr, tx + a.adv, base), cr.fill()))
-    cv.solid(cov, cv.mark)
-    cv.solid(gold, cv.mark)
+    cv.solid(cov, GOLD)
+    cv.solid(gold, GOLD)
     cv.solid(white, second)
     x1 = tx + a.adv + b.ink_x + b.ink_w
     return (x, cy - RO / 100 * m, x1, cy + RO / 100 * m)
@@ -471,7 +461,7 @@ def d_sharp_gold(cv):
     strength = (1 - smoothstep(0.45 * cv.s, 1.25 * cv.s, r)) * smoothstep(0.62 * m, 0.90 * m, r) * cv.calm
     cv.dots(F, 40 * cv.u, 1.25 * cv.u, strength)
     cov, _ = mark_cov(cv, F[0], F[1], m)
-    cv.solid(cov, cv.mark)
+    cv.solid(cov, GOLD)
 
 
 def d_lockup(cv):
@@ -502,7 +492,7 @@ def d_echo(cv):
     beam *= smoothstep(0.10 * m, 0.46 * m, r)
     cv.glow(beam * cv.calm, 0.0130)
     cov, _ = mark_cov(cv, F[0], F[1], m, "ring")
-    cv.solid(cov, cv.mark)
+    cv.solid(cov, GOLD)
 
 
 def d_contour(cv):
@@ -527,7 +517,7 @@ def d_contour(cv):
     cv.glow(hill * hill * cv.calm, 0.0060)     # a little gold on the high ground
     cv.over(cov, cv.ink)
     mc, _ = mark_cov(cv, F[0], F[1], m, "ring")
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 def d_fleet(cv):
@@ -563,7 +553,7 @@ def d_fleet(cv):
     L.put(fade=(1 - holes) * cv.calm)
     cv.over(glyphs.array() * cv.calm, cv.P["sec"])
     cov, _ = mark_cov(cv, F[0], F[1], m, "ring")
-    cv.solid(cov, cv.mark)
+    cv.solid(cov, GOLD)
     cv.meta["glyphs"] = len(stems)
 
 
@@ -728,7 +718,7 @@ def d_construction(cv):
     cell(thirds[2], 2, "1 UNIT", f"{k:.2f} PX")
     L.put(fade=cv.calm)
     cov, _ = mark_cov(cv, F[0], F[1], m)
-    cv.solid(cov, cv.mark)
+    cv.solid(cov, GOLD)
 
 
 def d_macro(cv):
@@ -745,11 +735,11 @@ def d_macro(cv):
     cxp, cyp = ox + ix * pitch, oy + iy * pitch
     inside = cov[np.clip(cyp.astype(np.int32), 0, H - 1), np.clip(cxp.astype(np.int32), 0, W - 1)] > 0.5
     d = np.sqrt((cv.x - cxp) ** 2 + (cv.y - cyp) ** 2)
-    cv.over(cov * cv.calm, cv.mark, {"dark": css(MACRO_TONE, GOLD), "white": 0.12, "blue": 0.0, "pink": 0.12}[cv.pal])
+    cv.over(cov * cv.calm, GOLD, {"dark": css(MACRO_TONE, GOLD), "white": 0.12, "blue": 0.0}[cv.pal])
     small = np.clip(0.5 + 1.25 * u - d, 0, 1) * cv.calm
     cv.over(small * ~inside * (1 - smoothstep(0.50 * cv.s, 1.60 * cv.s, r)), cv.P["dot"], cv.dot_gain)
     big = 2.5 * u if cv.pal == "dark" else 3.4 * u      # on paper the print is heavier, and solid
-    cv.over(np.clip(0.5 + big - d, 0, 1) * cv.calm * inside, cv.mark, css(0.80, GOLD) if cv.pal == "dark" else 1.0)
+    cv.over(np.clip(0.5 + big - d, 0, 1) * cv.calm * inside, GOLD, css(0.80, GOLD) if cv.pal == "dark" else 1.0)
 
 
 BLUE, PURPLE, PINK = mix("#8ab4f8", "#1a73e8", 0.4), mix("#c58af9", "#8430ce", 0.4), mix("#ff8bcb", "#c2185b", 0.4)
@@ -775,7 +765,7 @@ def d_aurora(cv):
     light = light * (1 - 0.65 * np.exp(-(cv.dist(*F) / (0.30 * s)) ** 2 / 2)) * cv.calm
     cv.img += hue * (light * 0.20)[..., None]
     cov, _ = mark_cov(cv, F[0], F[1], 0.26 * s)
-    cv.solid(cov, cv.mark)
+    cv.solid(cov, GOLD)
 
 
 def d_daylight(cv):
@@ -791,7 +781,7 @@ def d_daylight(cv):
     dot_grid(cv, F, 40 * cv.u, 1.25 * cv.u, "#d2dcec", strength)
     echo(cv, F, m, "#7b8aa3", strength=0.85, sheen=False, fade=cv.calm)
     cov, _ = mark_cov(cv, F[0], F[1], m, "ring")
-    cv.solid(cov, cv.mark)
+    cv.solid(cov, GOLD)
 
 
 # ---- 7.8 the blueprint ------------------------------------------------------
@@ -1029,7 +1019,7 @@ def d_flow(cv):
     cov *= 1 - 0.70 * smoothstep(0.35 * s, 1.30 * s, r)
     cv.over(cov * cv.calm, cv.ink)
     mc, _ = mark_cov(cv, F[0], F[1], m, "ring")
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 def d_ridge(cv):
@@ -1055,7 +1045,7 @@ def d_ridge(cv):
     side = 1 - 0.65 * smoothstep(0.50, 1.40, np.abs(xs))
     cv.over(cov * side * cv.calm, cv.ink)
     mc, _ = mark_cov(cv, C[0], C[1], m, "ring")
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 def d_wake(cv):
@@ -1075,7 +1065,7 @@ def d_wake(cv):
         d = np.abs(q - lam * np.rint(q / lam))
         cv.over(np.clip(0.5 + w / 2 - d, 0, 1) * shape, cv.ink, cv.a(0.46))
     mc, _ = mark_cov(cv, F[0], F[1], m, "ring")
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 def d_horizon(cv):
@@ -1102,7 +1092,7 @@ def d_horizon(cv):
     line = np.clip(0.5 + cv.px(1.2) / 2 - np.abs(t), 0, 1) * np.exp(-(dx / (0.70 * s)) ** 2 / 2)
     cv.over(line * cv.calm, cv.ink, cv.a(0.55))
     mc, _ = mark_cov(cv, C[0], C[1], m, "ring")
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 def d_prism(cv):
@@ -1117,7 +1107,7 @@ def d_prism(cv):
         beam = np.exp(-((phi - math.radians(angle)) / math.radians(8.5)) ** 2 / 2)
         cv.add(beam * fall, hue, 0.24)
     mc, _ = mark_cov(cv, F[0], F[1], m, "ring")
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 def d_graph(cv):
@@ -1135,7 +1125,7 @@ def d_graph(cv):
         gy = np.abs(np.mod(cv.y - oy + p / 2, p) - p / 2)
         cv.over(np.clip(0.5 + w / 2 - np.minimum(gx, gy), 0, 1) * strength, colour, alpha)
     cov, _ = mark_cov(cv, F[0], F[1], m)
-    cv.solid(cov, cv.mark)
+    cv.solid(cov, GOLD)
 
 
 # ---- the third set (PROMPT 7.17 to 7.25) ------------------------------------
@@ -1166,7 +1156,7 @@ def d_dial(cv):
             tick = np.clip(0.5 + w / 2 - arc, 0, 1) * np.clip(0.5 + r - R, 0, 1) * np.clip(0.5 + R + length - r, 0, 1)
             cv.over(tick * open_ * gain, cv.ink, cv.a(alpha))
     mc, _ = mark_cov(cv, F[0], F[1], m, "ring")
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 def d_lattice(cv):
@@ -1179,7 +1169,7 @@ def d_lattice(cv):
         g = (dx * math.cos(math.radians(deg)) + dy * math.sin(math.radians(deg))) / pitch
         cv.over(np.clip(0.5 + w / 2 - np.abs(g - np.rint(g)) * pitch, 0, 1) * strength, cv.ink, cv.a(0.22))
     cov, _ = mark_cov(cv, F[0], F[1], m)
-    cv.solid(cov, cv.mark)
+    cv.solid(cov, GOLD)
 
 
 def d_meridian(cv):
@@ -1209,7 +1199,7 @@ def d_meridian(cv):
     cv.over(lines * disc * side, cv.ink, cv.a(0.30))
     cv.over(np.clip(0.5 + cv.px(1.4) / 2 - np.abs(rp - Rg), 0, 1) * side, cv.ink, cv.a(0.60))
     mc, _ = mark_cov(cv, C[0], C[1], m, "ring")
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 def _bump(p, at, wide):
@@ -1238,7 +1228,7 @@ def d_pulse(cv):
     keep = np.clip(0.5 + left - cv.x, 0, 1) + np.clip(0.5 + cv.x - right, 0, 1)
     cv.over(curve(cv, F[1] - 0.16 * s * beat, 1.8) * keep * side, cv.ink, cv.a(0.85))
     mc, _ = mark_cov(cv, F[0], F[1], m, "ring")
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 def d_helix(cv):
@@ -1261,7 +1251,7 @@ def d_helix(cv):
         depth = (1 + sign * cs) / 2
         cv.over(curve(cv, y0 + sign * A * sn, 1.8) * (lo + (hi - lo) * depth) * side, cv.ink)
     mc, _ = mark_cov(cv, C[0], C[1], m, "ring")
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 def d_series(cv):
@@ -1279,7 +1269,7 @@ def d_series(cv):
         np.maximum(cov, np.clip(0.5 + w / 2 - np.abs(d), 0, 1) * cv.a(0.75 - 0.60 * i / n), out=cov)
     cv.over(cov * cv.calm, cv.ink)
     mc, _ = mark_cov(cv, front[0], front[1], m)
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 def d_carrier(cv):
@@ -1311,7 +1301,7 @@ def d_carrier(cv):
         cov = np.maximum(cov, step * tall)
     cv.over(cov * side, cv.ink, cv.a(0.55))
     mc, _ = mark_cov(cv, C[0], C[1], m, "ring")
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 def d_cells(cv):
@@ -1339,7 +1329,7 @@ def d_cells(cv):
     cv.over(np.clip(0.5 + w / 2 - np.abs(tower - 0.45 * R), 0, 1) * fade * others, cv.ink, cv.a(0.14))
     cv.over(np.clip(0.5 + 2.4 * cv.u - tower, 0, 1) * fade * others, cv.ink, cv.a(0.80))
     mc, _ = mark_cov(cv, F[0], F[1], m, "ring")
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 def d_constellation(cv):
@@ -1363,7 +1353,7 @@ def d_constellation(cv):
     axes = axes * (np.maximum(np.abs(dx), np.abs(dy)) < 8.6 * p) * smoothstep(0.62 * m, 0.90 * m, r)
     cv.over(axes * cv.calm, cv.ink, cv.a(0.22))
     mc, _ = mark_cov(cv, F[0], F[1], m, "ring")
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 # ---- medical ----
@@ -1536,7 +1526,7 @@ def d_sonogram(cv):
     L.put(fade=cv.calm)
 
     mc, _ = mark_cov(cv, C[0], C[1], m, "ring")
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 def _pieces(t, seed, lo, hi):
@@ -1663,7 +1653,7 @@ def d_tomograph(cv):
     pb.over(tri[pb.sl] * pb.calm, cv.ink, cv.a(0.70))
 
     mc, _ = mark_cov(cv, G[0], G[1], m, "ring")
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 def _fan(cr, S, cen, gam, D, n, lw, r0=0.0, inner=False):
@@ -2013,7 +2003,7 @@ def d_neuron(cv):
     Ly.put(fade=calm)
     cv.over(outline * calm, cv.ink, cv.a(0.50))
     mc, _ = mark_cov(cv, C[0], C[1], m, "ring")
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 # ---- security ----
@@ -2187,7 +2177,7 @@ def d_cipher(cv):
     side = (1 - 0.70 * smoothstep(0.50 * s, 1.50 * s, np.abs(cv.x - 0.5 * W))) * cv.calm
     L.put(fade=side)
     mc, _ = mark_cov(cv, C[0], C[1], m, "ring")
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 # ---- 30: one bit in, half the bits out --------------------------------------
@@ -2278,7 +2268,7 @@ def d_avalanche(cv):
     pairs(pdg, da, db)
     L.put(fade=cv.calm)
     mc, _ = mark_cov(cv, C[0], C[1], m, "ring")
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
     cv.meta["changed"] = int(sum(a != b for a, b in zip(da, db)))
 
 
@@ -2395,7 +2385,7 @@ def d_perimeter(cv):
                 cr.line_to(px_ + nx * 9 * u, py_ + ny * 9 * u)
                 cr.stroke()
     pitch, hs = 11 * u, max(2.6 * u, 1.6)             # never under 1.6 px across half
-    head = 0.95 if cv.light else 0.85
+    head = 0.95 if cv.pal == "white" else 0.85
     for sx, sy, aim, most in packets:
         hit = fly(sx, sy, aim)
         if hit is None:
@@ -2417,7 +2407,7 @@ def d_perimeter(cv):
         cr.restore()
     L.put(fade=cv.calm)
     mc, _ = mark_cov(cv, F[0], F[1], m)
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 # ---- geography ----
@@ -2541,7 +2531,7 @@ def d_graticule(cv):
     # the outline of the world
     cv.over(np.clip(0.5 + cv.px(1.4) / 2 - np.abs(edge_px), 0, 1) * fade, cv.ink, cv.a(0.60))
     mc, _ = mark_cov(cv, C[0], C[1], m, "ring")
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 # ---- 7.33 watershed: two river basins and the divide between them ------------
@@ -2832,7 +2822,7 @@ def d_watershed(cv):
             cr.stroke()
     cv.over(cv.mask(divide) * fade, cv.ink, cv.a(0.50))
     mc, _ = mark_cov(cv, F[0], F[1], m, "ring")
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 # ---- 7.34 soundings: a hydrographic survey sheet ----------------------------
@@ -2948,7 +2938,7 @@ def d_soundings(cv):
     in5 = np.clip(0.5 + (5 - D) / sl, 0, 1) * sea
     in20 = np.clip(0.5 + (20 - D) / sl, 0, 1) * sea
     shore = land * (1 - smoothstep(0.05, 0.25, e))            # e is about the distance inland, in s
-    paper = {"dark": 1.0, "white": 0.6, "blue": 0.2, "pink": 0.6}[cv.pal]     # a tone shows more on paper than on black
+    paper = {"dark": 1.0, "white": 0.6, "blue": 0.2}[cv.pal]     # a tone shows more on paper than on black
     tint = (shore * cv.a(0.04) + in5 * cv.a(0.05) + (in20 - in5) * cv.a(0.022)) * paper
     cv.over(tint * side * clear, cv.ink)
     # the isobaths, each left out where it comes within 4 px of the next
@@ -2987,7 +2977,7 @@ def d_soundings(cv):
     cv.over(cv.mask(lambda cr: draw(cr, False)) * fadeS, cv.ink, cv.a(0.55))
     cv.over(cv.mask(lambda cr: draw(cr, True)) * fadeS, cv.ink, cv.a(0.45))
     mc, _ = mark_cov(cv, F[0], F[1], m, "ring")
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 # ---- space ----
@@ -3132,7 +3122,7 @@ def d_orbit(cv):
         cr.fill()
     L.put(fade=keep * cv.calm)
     mc, _ = mark_cov(cv, S[0], S[1], m, "ring")
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 # ---- 36 transit -------------------------------------------------------------
@@ -3174,7 +3164,7 @@ def d_transit(cv):
     shadow = _disc(cv.dist(S[0], yp), Rp)
     cv.glow(I * (1 - shadow) * cv.calm, 0.0115 if cv.pal != "blue" else 0.0045)
     cv.over(_ring_line(cv, rr, Rs, 1.4) * cv.calm, cv.ink, cv.a(0.36))
-    if cv.light:                                          # paper cannot be lit: the planet's body in ink
+    if cv.pal == "white":                                 # paper cannot be lit: the planet's body in ink
         cv.over(shadow * cv.calm, cv.ink, cv.a(0.18))
 
     # the planet at the four contacts and at mid-transit
@@ -3249,7 +3239,7 @@ def d_transit(cv):
     cv.over(dots * (np.abs(xc) < Lc - 4 * u) * side, cv.ink, cv.a(0.42))
 
     mc, _ = mark_cov(cv, S[0], S[1], m, "ring")
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 # ---- 37 spiral --------------------------------------------------------------
@@ -3344,7 +3334,7 @@ def d_spiral(cv):
         _poly_space(L, pts, cv.px(1.0), cv.ink, cv.a(0.22))
     L.put(fade=full(keep * (1 - smoothstep(0.45 * Rmax, 0.80 * Rmax, R))))
     mc, _ = mark_cov(cv, F[0], F[1], m, "ring")
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 # ---- geology ----
@@ -3494,7 +3484,7 @@ def d_strata(cv):
         cr.fill()
     L.put(fade=side_all)
     mc, _ = mark_cov(cv, C[0], C[1], m, "ring")
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 # ---- 7.39 seismogram: a drum record, and the earthquake on it ---------------
@@ -3560,7 +3550,7 @@ def d_seismogram(cv):
     side = (1 - 0.65 * smoothstep(0.50 * s, 1.50 * s, np.abs(cv.x - 0.5 * W))) * cv.calm
     L.put(fade=side)
     mc, _ = mark_cov(cv, F[0], F[1], m, "ring")
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 # ---- 7.40 crystal: quartz, as a crystallographer draws it -------------------
@@ -3672,7 +3662,7 @@ def d_crystal(cv):
             cr.stroke()
     L.put(fade=cv.calm)
     mc, _ = mark_cov(cv, C[0], C[1], m, "ring")
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 # ---- chemistry ----
@@ -3743,7 +3733,7 @@ def d_ring(cv):
     cv.over(cv.mask(rings) * cv.calm, cv.ink, cv.a(0.38))
     cv.over(cv.mask(bonds) * cv.calm, cv.ink, cv.a(0.58))
     mc, _ = mark_cov(cv, F[0], F[1], m, "ring")
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 # ---- 42: the hydrogen orbitals, s, p and d, as isosurfaces ------------------------
@@ -3899,7 +3889,7 @@ def d_orbital(cv):
     cv.over(hl * hatch * cv.calm, cv.ink, cv.a(0.30))
     cv.over(line * cv.calm, cv.ink, cv.a(0.74))
     mc, _ = mark_cov(cv, C[0], C[1], m, "ring")
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 # ---- 43: hydrogen's Balmer series at its true wavelengths -------------------------
@@ -3980,7 +3970,7 @@ def d_spectrum(cv):
         cv.over(tick * on * cv.calm, cv.ink, cv.a(alpha))
     cv.meta["balmer_lines"] = last - 3
     mc, _ = mark_cov(cv, C[0], C[1], m)
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 # ---- maths ----
@@ -4105,7 +4095,7 @@ def d_epicycles(cv):
     cv.over(_circle_mask(cv, [(*T(*tip), 3.2 * u), (*T(aw, tip[1]), 3.2 * u)]) * cv.calm, cv.ink, cv.a(0.90))
 
     mc, _ = mark_cov(cv, M[0], M[1], m, "ring")
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 _MANDEL_N = 200                                  # iterations: enough at 0.26 s per unit of c
@@ -4245,7 +4235,7 @@ def d_escape(cv):
         edge[y0:y1, x0:x1] = cover * np.clip(we + 2.0 - nd, 0, 1)
     cv.over(edge * fade, cv.ink, cv.a(0.60))
     mc, _ = mark_cov(cv, C[0], C[1], m, "ring")
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 # ---- 7.46 voronoi: Fortune's sweep, building a Voronoi diagram --------------
@@ -4423,7 +4413,7 @@ def d_voronoi(cv):
             cv.ink, cv.a(0.55))
 
     mc, _ = mark_cov(cv, M[0], M[1], m, "ring")
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 # ---- logic ----
@@ -4517,7 +4507,7 @@ def d_gates(cv):
     side = 1 - 0.65 * smoothstep(0.50 * s, 1.50 * s, np.abs(cv.x - 0.5 * W))
     cv.over(cov * side * cv.calm, cv.ink)
     mc, _ = mark_cov(cv, C[0], C[1], m, "ring")
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 # ---- 48 karnaugh: F = B'D' + AD + CD, the mark in a cell that is 0 ----------
@@ -4597,7 +4587,7 @@ def d_karnaugh(cv):
     cov = np.maximum(cov, cv.mask(ones) * cv.a(0.85))
     cv.over(cov * cv.calm, cv.ink)
     mc, _ = mark_cov(cv, C[0], C[1], m)
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 # ---- 49 automaton: Rule 30 from one cell -------------------------------------
@@ -4647,7 +4637,7 @@ def d_automaton(cv):
     fall = cv.a(0.36) * (1 - smoothstep(0.45 * R, R, rs))
     cv.over(box * live * fall * cv.calm, cv.ink)
     mc, _ = mark_cov(cv, C[0], C[1], m, "ring")
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 # ---- colour ----
@@ -4853,7 +4843,7 @@ def d_locus(cv):
                     1.2 if big else 1.1, 0.70 if big else 0.50)
     L.put(fade=cv.calm)
     mc, _ = mark_cov(cv, C[0], C[1], m, "ring")
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 # ---- 7.51 the CIE 1976 UCS diagram, as light -------------------------------
@@ -4981,7 +4971,7 @@ def d_gamut(cv):
         L.cr.stroke()
     L.put(fade=cv.calm)
     mc, _ = mark_cov(cv, C[0], C[1], m, "ring")
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 # ---- 7.52 the CIE 1931 standard observer ------------------------------------
@@ -5036,7 +5026,7 @@ def d_observer(cv):
     _plot_lines(cv, L, [X(a, b) for a, b in zip(nm, xb)], 1.8, 0.85)
     L.put(fade=cv.calm)
     mc, _ = mark_cov(cv, C[0], C[1], m, "ring")
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 # ---- gaming ----
@@ -5153,7 +5143,7 @@ def d_board(cv):
         cr.arc(x + r, y + bh - r, r, math.pi / 2, math.pi)
         cr.arc(x + r, y + r, r, math.pi, 1.5 * math.pi)
         cr.close_path()
-    paper = cv.light                             # on white paper the board's edges are drawn firmer
+    paper = cv.pal == "white"                    # on white paper the board's edges are drawn firmer
     ink.add(_strokes(cv, frame, 1.6 if paper else 1.2), 0.30 if paper else 0.20)
 
     def grid(cr):
@@ -5187,7 +5177,7 @@ def d_board(cv):
     ink.add(_strokes(cv, discs([(lx, ly)], 0.48 * rs), 1.2), 0.62)
     ink.put()
     mc, _ = mark_cov(cv, C[0], C[1], m)
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 # ---- 7.54 polyhedra: a set of gaming dice -----------------------------------
@@ -5326,7 +5316,7 @@ def d_polyhedra(cv):
     ink.add(_strokes(cv, segs(front), 1.5, cap=cairo.LINE_CAP_ROUND), 0.72)
     ink.put()
     mc, _ = mark_cov(cv, C[0], C[1], m)
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 # ---- 7.55 billiards: a kick shot on a pool table ----------------------------
@@ -5510,7 +5500,7 @@ def d_billiards(cv):
                               poly([tuple(wrap + nn * aw), tuple(wrap - nn * aw)])), 1.2), 0.46)
     ink.put()
     mc, _ = mark_cov(cv, T[0], T[1], m)
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 # ---- industry1 ----
@@ -5637,7 +5627,7 @@ def d_threephase(cv):
             stroke(0.70, 1.5, dash)
     L.put(fade=np.broadcast_to(cv.calm, (H, W)))
     mc, _ = mark_cov(cv, C[0], C[1], m, "ring")
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 # ---- 7.57 gears -------------------------------------------------------------
@@ -5777,7 +5767,7 @@ def d_gears(cv):
     fade = (1 - 0.55 * smoothstep(0.7 * s, 1.7 * s, r)) * cv.calm
     L.put(fade=fade)
     mc, _ = mark_cov(cv, C[0], C[1], m, "ring")
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 # ---- 7.58 candles -----------------------------------------------------------
@@ -5882,7 +5872,7 @@ def d_candles(cv):
         stroke(0.75, 1.2)
     L.put(fade=side * cv.calm)
     mc, _ = mark_cov(cv, M[0], M[1], m, "ring")
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 # ---- industry2 ----
@@ -6014,7 +6004,7 @@ def d_routes(cv):
                 Hb.cr.fill()
     Hb.put(fade=side * cv.calm)
     mc, _ = mark_cov(cv, C[0], C[1], m, "ring")
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 # ---- 7.60 pivots: a farm of centre-pivot fields on the section grid ---------
@@ -6130,7 +6120,7 @@ def d_pivots(cv):
         cr.stroke()
     L.put(fade=cv.calm)
     mc, _ = mark_cov(cv, F[0], F[1], m, "ring")
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 # ---- 7.61 approach: an ILS approach in plan and in profile ------------------
@@ -6320,12 +6310,11 @@ def d_approach(cv):
     r = cv.dist(*C)
     L.put(fade=smoothstep(0.62 * m, 0.80 * m, r) * cv.calm)
     mc, _ = mark_cov(cv, C[0], C[1], m, "ring")
-    cv.solid(mc, cv.mark)
+    cv.solid(mc, GOLD)
 
 
 # ---- collections (PROMPT 3.5) and the registry ------------------------------
-# What a design draws with, per collection. The mark is gold in three and
-# rose in the pink one, where gold would not show.
+# What a design draws with, per collection. The mark is gold in all three.
 PALETTES = {
     "dark": {"field": BG, "ink": GOLD, "dot": BORDER, "dot_gain": 1.0,
              "text": TEXT, "sec": SEC, "muted": MUTED, "budget": 0.030},
@@ -6333,13 +6322,10 @@ PALETTES = {
               "text": "#1f1f1f", "sec": "#444746", "muted": "#5f6368", "budget": None},
     "blue": {"field": PAPER, "ink": "#ffffff", "dot": "#ffffff", "dot_gain": 0.20,
              "text": "#ffffff", "sec": "#ffffff", "muted": "#ffffff", "budget": 0.110},
-    "pink": {"field": "#fbe9ef", "ink": "#d68aa8", "dot": "#e9b7c9", "dot_gain": 0.9,
-             "text": "#4a3640", "sec": "#6b525e", "muted": "#735a66", "budget": None},
 }
-MARK = {"dark": GOLD, "white": GOLD, "blue": GOLD, "pink": "#d6457f"}
 
 # name, function, field, brightness budget, and whether it is drawn again in
-# the white, the blue and the pink collection (a design that is its own colour is not)
+# the white and the blue collection (a design that is its own colour is not)
 _BASE = [
     ("01-sharp-gold", d_sharp_gold, BG, 0.030, True),
     ("02-lockup", d_lockup, BG, 0.030, True),
@@ -6417,9 +6403,9 @@ GROUPS = {"medical": ["20-pulse", "21-helix", "22-series", "26-sonogram", "27-to
           "industry": ["56-threephase", "57-gears", "58-candles", "59-routes", "60-pivots", "61-approach"]}
 
 # (file stem, function, field, budget, collection): the dark collection keeps
-# the plain names, the others carry theirs
+# the plain names, the other two carry theirs
 DESIGNS = [("carino-" + n, fn, field, budget, "dark") for n, fn, field, budget, _ in _BASE]
-for _pal in ("white", "blue", "pink"):
+for _pal in ("white", "blue"):
     DESIGNS += [(f"carino-{_pal}-{n}", fn, PALETTES[_pal]["field"], PALETTES[_pal]["budget"], _pal)
                 for n, fn, _, _, versions in _BASE if versions]
 
@@ -6493,12 +6479,12 @@ def screens():
 def check(out):
     """PROMPT.md section 9. Prints one line per failure and the totals."""
     man = load_manifest(out)
+    gold = np.array(rgb8(GOLD), np.uint8)
     passed = failed = 0
     for key in sorted(man):
         entry = man[key]
         name, (W, H) = entry["name"], entry["size"]
-        _, _, field, budget, pal = design(name)
-        gold = np.array(rgb8(MARK[pal]), np.uint8)      # the collection's mark colour
+        _, _, field, budget, _ = design(name)
         path = os.path.join(out, key)
         results = []
         im = Image.open(path)
@@ -6513,7 +6499,7 @@ def check(out):
             cov, _ = mark_cov(box, mk["x"] + mk["m"] / 2, mk["y"] + mk["m"] / 2, mk["m"])
             full = cov >= 1.0
             wrong = int((arr[full] != gold).any(axis=1).sum())
-            results.append(("2 mark is exactly the collection's mark colour", wrong == 0 and full.any(), f"{wrong} of {int(full.sum())} pixels differ"))
+            results.append(("2 mark is exactly #eab308", wrong == 0 and full.any(), f"{wrong} of {int(full.sum())} pixels differ"))
             x0, y0 = int(max(0, math.floor(mk["x"]))), int(max(0, math.floor(mk["y"])))
             x1, y1 = int(min(W, math.ceil(mk["x"] + mk["m"]))), int(min(H, math.ceil(mk["y"] + mk["m"])))
             g = (arr[y0:y1, x0:x1] == gold).all(axis=2)
@@ -6587,7 +6573,7 @@ def sheet(out, size=None, pal="dark"):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--only", default="", help="comma-separated names, parts of names, or a group: " + ", ".join(GROUPS))
-    ap.add_argument("--collection", default="", choices=["", "dark", "white", "blue", "pink", "all"],
+    ap.add_argument("--collection", default="", choices=["", "dark", "white", "blue", "all"],
                     help="one collection (default: all of them; --install: dark)")
     ap.add_argument("--size", action="append", default=[], help="WxH; repeatable")
     ap.add_argument("--screens", action="store_true", help="the connected screens' sizes instead of the canvas list")

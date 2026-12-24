@@ -7,9 +7,9 @@ The values live in code, and when this file and the code disagree, the code wins
 |---|---|
 | Tokens, base, every production component | [`carino-ui.css`](carino-ui.css) |
 | Behaviour for the drawer, `#module` router, Export menu, modals | [`carino-ui.js`](carino-ui.js) |
-| Colourful and Pink Moe themes and the theme switch | [`carino-theme.css`](carino-theme.css), [`carino-theme.js`](carino-theme.js) |
+| Colourful theme and the theme switch | [`carino-theme.css`](carino-theme.css), [`carino-theme.js`](carino-theme.js) |
 | Section animations | [`carino-anim.css`](carino-anim.css) |
-| The C and every product mark | [`marks/`](marks/README.md) |
+| The gold C and every product mark | [`marks/`](marks/README.md) |
 | Page types, with live examples of every component | [branding.carino.systems](https://branding.carino.systems/) (`index.html`) |
 | Use of the name and marks | [`TRADEMARK.md`](TRADEMARK.md) |
 
@@ -19,7 +19,6 @@ When the style changes, edit `carino-ui.css` first, then update the reference pa
 
 - **Gold on black, one accent.** Sharp Gold (`--accent`, `#eab308`) is the only accent colour, used for
   interaction, focus, the active state and the brand. Green, red and blue appear only to show status.
-  A theme changes which colour the accent is (blue in Colourful, rose in Pink Moe), never how many there are.
 - **A single page with a declared type.** Every site is a single page of one of eight types (below), and the
   type decides which blocks the page has.
 - **Tokens, never raw values.** Colours, font sizes, fonts, radius and the navbar height come from tokens.
@@ -37,7 +36,7 @@ site byte for byte. Fix the canonical copy here, never a site's copy.
 ```html
 <link rel="stylesheet" href="carino-ui.css">
 <link rel="stylesheet" href="site.css">
-<link rel="stylesheet" href="carino-theme.css">   <!-- optional: Colourful and Pink Moe -->
+<link rel="stylesheet" href="carino-theme.css">   <!-- optional: the Colourful theme -->
 <script src="carino-navbar.js" data-app="Name" defer></script>
 ```
 
@@ -54,7 +53,7 @@ Gold & Black is the default theme. The tokens it declares:
 | `--accent` / `--border-hv` | `#eab308` | the accent; border on hover and focus |
 | `--accent-faint` / `-glow` / `-dim` | gold at 5% / 15% / 30% | hover fills / glows / quiet gold borders |
 | `--text` / `--text-sec` / `--text-muted` | `#ffffff` / `#a3a3a3` / `#8a8a8a` | primary / secondary / labels |
-| `--ok` / `--warn` / `--err` / `--info` | `#22c55e` / `#eab308` / `#ef4444` / `#38bdf8` | status only |
+| `--ok` / `--warn` / `--err` / `--info` | `#6cf489` / `#eab308` / `#ef4444` / `#1399cd` | status only |
 | `--gold-text` | gradient `#fef08a → #eab308 → #b45309` | the wordmark |
 | `--stage-grad` | gold radial over a dark linear | hero backgrounds |
 
@@ -64,59 +63,68 @@ Gold & Black is the default theme. The tokens it declares:
   the theme's colour sweep; a page never sets one itself.
 - **Colourful** (`<html data-carino-theme="color">`) is a light theme with a blue accent (`#0b57d0`) and a dark
   variant that follows `prefers-color-scheme`. It remaps the same tokens and adds `--ct-*` tokens of its own.
-  Without the attribute the page is Gold & Black, so a page with no JS still looks right.
-  Full spec: `SoftwareCatalog/docs/THEMES.md`.
-- **Pink Moe** (`<html data-carino-theme="moe">`) is a soft light theme: a blush page under white cards, plum
-  ink and one deep rose accent, with a plum-black dark variant that follows `prefers-color-scheme` the same
-  way (`<html data-theme="light">` opts out). It remaps the same tokens, keeps its own values in `--moe-*`
-  and points every `--ct-*` name at them, so a rule written for Colourful's tokens serves both themes.
-- The marks' ring is gold in Gold & Black and Colourful; it is rose `#d6457f` in Pink Moe marks
-  (`<stem>-moe.svg`), which are shown only by the theme switch and moe artwork.
+  Without the attribute the page is Gold & Black, so a page with no JS still looks right. The marks' gold ring
+  stays gold in both themes. Full spec: `SoftwareCatalog/docs/THEMES.md`.
 
-Pink Moe's tokens, light / dark:
+### Status colours and colour-blind readers
 
-| Token | Light | Dark | Use |
-|---|---|---|---|
-| `--bg` | `#fdf6f8` | `#1a1217` | page |
-| `--bg-card` | `#ffffff` | `#231920` | cards, panels, rails, modals |
-| `--bg-elev` | `#f8eaef` | `#2d2029` | wells |
-| `--border` | `#f0d5de` | `#54404b` | hairlines for cards and dividers, never a control's edge |
-| `--moe-line-strong` | `#ad6f87` | `#96768a` | the edge of an input, select, textarea or off switch (3:1 or better) |
-| `--accent` / `--border-hv` | `#b02a62` | `#f5a6c3` | the accent; border on hover and focus |
-| `--text` / `--text-sec` / `--text-muted` | `#2b1d23` / `#584650` / `#735a66` | `#f9eef2` / `#d0bcc5` / `#b09aa4` | primary / secondary / labels |
-| `--ok` / `--warn` / `--err` / `--info` | `#186a2c` / `#945e00` / `#962706` / `#1c5c9e` | `#7fd4a0` / `#f5cf6a` / `#ff8563` / `#93c0f7` | status only |
-| `--moe-on-accent` | `#ffffff` | `#43102a` | text on a filled accent |
-| `--moe-accent-strong` | `#8c1d4b` | `#f9c2d6` | a filled accent under the pointer |
-| `--moe-tonal` / `--moe-on-tonal` | `#fbdbe6` / `#5c0f31` | `#4f1f37` / `#ffd9e6` | the active item's fill and the text on it |
-| `--gold-text` | rose sweep `#b83f72 → #b02a62 → #8c1d4b` | `#fbd3e1 → #f5a6c3 → #e07fa6` | the wordmark |
-| `--moe-ring` | `#d6457f` | `#d6457f` | the moe marks' ring |
-| `--moe-gold` | `#eab308` | `#eab308` | the sparkle, decoration only |
+The four status colours differ in lightness as well as hue, so they stay apart for people who cannot tell
+red from green or blue from yellow. `--warn` in Gold & Black is the gold accent itself, on purpose.
 
-- Every text pair is WCAG AA or better in both variants; the lowest is `--warn` on a well, 4.66:1
-  (`tests/moe.test.mjs` computes them from `carino-theme.css`).
-- Text on `--moe-tonal` is always `--moe-on-tonal`: never the accent, a status colour or, on light,
-  `--text-muted`.
-- Status always carries its glyph (check, !, x, i) or a word; no ornament replaces it and `err` is never a
-  bare coloured dot: the freshness stamp (`.fresh`) shows `!` when stale and `×` on an error, and keeps its
-  dot only when fresh or paused. The strawberry category colour (`--moe-red`) is never used for status.
-- Selected text takes the tonal pair.
-- Gold stays as a jewel: the four-point sparkle is always `#eab308`, never text and never on a control.
-- **Ornaments** (Pink Moe only): heart, sparkle, notched petal and blossom, a polka-dot ground and the
-  dotted "petal rule" (`2px dotted var(--moe-petal)`). All are decorative and hidden from assistive
-  technology. At most three in a viewport (the polka ground and the petal rule do not count), never behind
-  body text, never inside a control, and corner ornaments are hidden at 640px and below. The polka ground
-  goes only on surfaces that hold art, not prose. The theme draws none on a site's landing or short hero;
-  only the reference page's hero carries them.
-- **The switch.** `carino-theme.js` puts one mark-button left of the navbar's "Carino". With two themes it is a
-  `role="switch"`. A site offers Pink Moe by adding `data-mark-moe="<its moe mark>"` to the script tag (and
-  `'moe'` to its head snippet): the button then cycles Gold & Black, Colourful, Pink Moe and is named
-  "Theme: X. Switch to Y". Three is the most a cycle carries; a fourth theme turns it into a radiogroup
-  menu. Without `data-mark-moe` a stored `moe` is ignored and the site stays as it was.
-- **`theme-color`** follows the theme's page colour, the same in the head snippet and in `carino-theme.js`:
-  `#050505` for Gold & Black, `#eef3fc` / `#0e1420` for Colourful, `#fdf6f8` / `#1a1217` for Pink Moe.
-- The favicon, app icon, `logo.svg`, the default share card and `404.html` stay gold in every theme: they
-  are cached or scriptless and cannot know the theme. `og/branding-moe.svg` is a Pink Moe share card kept
-  as an alternate that no page links.
+| Theme | `--ok` | `--warn` | `--err` | `--info` |
+|---|---|---|---|---|
+| Gold & Black | `#6cf489` | `#eab308` | `#ef4444` | `#1399cd` |
+| Colourful, light | `#176d54` | `#9d4206` | `#7f0a20` | `#0f2385` |
+| Colourful, dark | `#23ffbd` | `#ffd450` | `#fe7d61` | `#69a0fc` |
+
+The bar every theme meets, and `tests/design.test.mjs` checks from the tokens:
+
+- **Apart.** Every pair among the four is at least 25 ΔE apart in normal vision and with protanopia,
+  deuteranopia and tritanopia. The accent is at least 20 ΔE from `--ok`, `--err` and `--info` in all four.
+  Colourful light is the one exception, for tritanopia only: 18 ΔE between pairs and 6 ΔE from the accent
+  (see "Colourful light and tritanopia" below).
+- **Readable.** Each status colour is 4.5:1 or better as text on the page, a card and a well, plain and on
+  its own 10% tint (a pill, a delta, an alert, a toast).
+- **Still a colour.** Each status colour keeps a chroma of 25 or more and stays 25 ΔE or more from `--text`,
+  and `--ok` never goes under a lightness (L*) of 20, so none of them passes for plain text.
+- **How it is measured.** Each colour is turned into what a dichromat sees with the Viénot, Brettel and Mollon
+  (1999) matrices, applied in linear RGB; the distance is CIE76 ΔE in Lab. The test holds the same matrices.
+
+The closest pair in each view (ΔE):
+
+| Theme | Normal | Protan | Deutan | Tritan | Accent, closest |
+|---|---|---|---|---|---|
+| Gold & Black | 71.9 warn/err | 31.5 ok/warn | 27.2 ok/err | 27.0 ok/info | the accent is `--warn` |
+| Colourful, light | 32.0 warn/err | 25.2 ok/err | 25.3 warn/err | 18.1 warn/err | 22.8 from info, tritan; 6.3 from ok, tritan |
+| Colourful, dark | 57.7 warn/err | 34.4 ok/err | 31.6 warn/err | 25.5 ok/info | 20.5 from info, tritan |
+
+- Colourful's margins are under half a ΔE: change one status colour there and re-measure all of them.
+- **Alert and toast text is the status colour itself, in both themes** (`var(--ok)` … in `carino-ui.css`,
+  `--ct-*-fg`, which is the same token, in Colourful), so alerts stay as far apart as the tokens. Fills and
+  borders are `color-mix()` on the token. Bold text inside an alert keeps the alert's colour.
+- Lowest text contrast: `--err` at 5.2:1 on a well in Gold & Black (4.8:1 on its own tint); `--ok` at 5.2:1
+  on a well in Colourful light (4.5:1 on its own tint) and `--info` at 5.4:1 in dark (4.5:1 on its own tint).
+- **Red is the weak one for protanopia.** Without red cones `--err` in Gold & Black drops to about 3.6:1 on a
+  card, and in Colourful light it sits 10 ΔE from `--text`. This is outside the bar above, and it is why
+  an error always carries its cross or `✖` and its words.
+
+#### Colourful light and tritanopia
+
+On a light ground a status colour has to be dark to read at 4.5:1, so the four and the blue accent share a
+narrow band of lightness. Under tritanopia green, blue and the accent all turn the same teal and can only
+differ in lightness. A set that keeps 25 ΔE there exists (`#003d14`, `#895300`, `#af255e`, `#7549a9`), but
+its green reads as black and its info is a violet. The owner chose colours that read as green, amber, red
+and blue instead:
+
+- In normal vision, protanopia and deuteranopia the full bar holds (closest pair 25.2 ΔE).
+- Under tritanopia the closest pairs are `--warn`/`--err` at 18.1 ΔE and `--ok`/`--info` at 18.4 ΔE, and
+  `--ok` is 6.3 ΔE from the accent. Tritanopia is far rarer than the red-green deficiencies, and there the
+  shape carries the state: a pill and a status dot draw theirs, an alert has its glyph or `.shape`.
+- The test holds these lower floors for this theme and this view only. Colourful dark has the room and
+  meets the full bar.
+
+- Colourful's eight category colours (`.ct-cat-*`) do not meet this bar and are not status. A category colour
+  always comes with its name or icon, and never serves as a chart key or a legend swatch on its own.
 
 ## Type
 
@@ -144,19 +152,14 @@ nothing in between:
 - **Radius:** `--radius` 10px for general use. By component: 6px for buttons and inputs, 4px for toggles,
   chips and badges, 8px for alerts and dropdowns, 12px for cards, 14px for modals, 999px for pills, switches and
   thin bars, 50% for circles. Nothing in between (`tests/design.test.mjs` checks `carino-ui.css`).
-  Pink Moe sets `--radius` to 12px and makes buttons and chips pills (999px); every other component keeps
-  its radius.
 - **Borders:** a 1px `--border` hairline that turns gold on hover or focus.
 - **Focus:** one ring for every control, 2px of `--accent` set 2px off it (`:focus-visible`). An input shows its
-  gold border and a 3px `--accent-glow` ring instead, and a slice draws its ring inside itself. A component
-  never removes the ring without drawing its own. In Pink Moe a field takes the ring as well, because its
-  resting edge is already a mid rose; a switch draws the ring on its track, a store category tile draws it
-  in the accent (its fill is a pastel), the theme switch draws it inside the button and the navbar's product
-  name is underlined.
+  gold border and a 3px `--accent-glow` ring instead, a slice draws its ring inside itself, a toggle draws it on
+  its track, and the theme switch draws it just inside its own edge. A component
+  never removes the ring without drawing its own.
 - **Native controls** (checkboxes, radios, ranges) take the accent through `accent-color` on `:root`.
 - **Elevation:** dark surfaces get deeper black shadows, and interactive gold gets `--accent-glow`. A card lifts
-  4px on hover. An entry card (Reference) never lifts. In Pink Moe elevation replaces glow: cards rest on
-  the hairline with a soft plum shadow, and a filled button rests on a 2px edge that it presses into.
+  4px on hover. An entry card (Reference) never lifts.
 - **Navbar:** `--nav-h` 60px. It stays on screen, so sticky elements sit at `top: var(--nav-h)`. The navbar comes
   from `carino-navbar.js` (no page builds its own) and has two links: the gold wordmark goes to the hub, the app
   chip goes to `./`. A page's controls move into it through `[data-carino-actions]` and use `.cs-btn` (32px).
@@ -184,6 +187,49 @@ Rules that keep them consistent:
 - **Status uses its own colour, never only gold:** `.alert`, `.toast` and `.pill` each take `ok`, `warn`, `err`
   and `info`. Live data never fails silently: `.live-chip` has one look per freshness state (`live`, `delayed`,
   `stale`, `paused`, `err`, `sample`).
+- **Status never rests on colour alone.** An alert or toast starts with its glyph (`✔` ok, `⚠` warn, `✖` err,
+  `ℹ` info) or takes `.shape` (below); the CSS does not enforce this, so a page that writes an alert with
+  neither leaves it to colour. A pill and a live chip say the state in words, and a delta, a `.mv-pct` and
+  a `.news-tone` carry an arrow or a sign (`▲`, `▼`, `+`, `−`, `—`). Someone who cannot tell the green from
+  the red still reads the state.
+- **Status has a shape.** `carino-ui.css` draws one before the label, in the status colour, with no font and
+  no image: a disc for ok, a triangle for warn, a cross for err, a ring for info.
+  - **Pills:** `.pill.ok`, `.warn`, `.err` and `.info` get the shape by themselves, and never wrap, so the
+    shape stays with its label. To opt out, add `.plain` (`class="pill ok plain"`). A pill whose first child
+    is its own mark (`svg`, `img`, `.ico`, `.dot`, `.sdot` or anything `aria-hidden="true"`) gets none; one
+    that starts with a typed glyph needs `.plain`, or it shows two marks. An empty pill gets none, so it is
+    not a status.
+  - **Alerts and toasts:** opt in with `.shape` (`class="alert ok shape"`) and leave the typed glyph out.
+    It is opt-in because the fleet's alerts already start with a glyph.
+  - **Dots:** `.dot` alone stays the gold dot. `.dot.ok`, `.warn`, `.err` and `.info` are the status dots,
+    with no glow. A dot with no words beside it takes a status class and an `aria-label` or `title`.
+    `.dot.live` has a ring around the disc as well as its pulse, and the pulse stops under
+    `prefers-reduced-motion`; an idle `.dot` is the bare disc.
+  - The warn triangle is 1px wider than the other shapes of its component, so it weighs the same.
+  - **Freshness:** `.fresh` is a disc, `.fresh.stale` a triangle, `.fresh.err` a cross, `.fresh.paused` a
+    grey ring.
+  - **Sparklines:** `.spark.up` ends in a triangle pointing up, `.spark.down` in one pointing down,
+    `.spark.flat` in a disc. The line is never filled; the tinted area is `.spark-area`. A sparkline drawn
+    with `preserveAspectRatio="none"` stretches its end mark with it, so the mark is true to shape only at
+    the viewBox's own proportions: a sparkline never stands without a `.delta` or a value beside it, and
+    that is what states the direction.
+  - In forced colours the shapes take the system's text colour.
+- **Where a shape does not fit, words do.**
+  - A `.news-item.pos` or `.neg` carries its signed `.news-tone`.
+  - A `.dropzone.success` names the file that landed, starting with `✔`.
+  - A `.copy-btn.done` changes its label to "Copied".
+  - A `.cs-menu-item.danger` sits last, after a `.cs-menu-div`, and names the act.
+  - A table row's state is a pill in a cell, never a row tint alone.
+  - An invalid field gets a message under it that starts with `✖`, plus `aria-invalid`, never a red border
+    alone.
+- **Charts.** Two series differ by line style as well as colour (the second is dashed), and each line is
+  labelled at its end or in a legend that repeats its style. Gain and loss colouring also carries a sign on
+  the axis or in the tooltip.
+- **System settings are honoured.** With *more contrast* (`prefers-contrast: more`) `--border` reaches 3:1 or
+  better and `--text-sec` and `--text-muted` get louder, in Gold & Black and in Colourful. In *forced colours*
+  (Windows high contrast) a state shown only by a fill, such as a primary button, an active toggle, a checked
+  switch or a progress bar, takes the system's `Highlight`, and gradient text becomes plain text. Motion
+  already stops under `prefers-reduced-motion`.
 - **Reports** open in the report preview (`.rpv`) before anything is saved or printed, and offer PDF or HTML.
 - **Modals** sit above the navbar. The report preview sits below it.
 - **The `hidden` attribute always wins** over a component's `display`.
@@ -214,11 +260,7 @@ the Carino navbar.
 
 - Transitions are short (0.15–0.25s) and only signal state changes.
 - Section animations (`carino-anim.css`) are ambient. They're gold strokes on black, one per category, looping
-  seamlessly over 1.5–4s, and animate only `stroke-dashoffset`, `transform` and `opacity`. Colourful and
-  Pink Moe recolour the strokes in `carino-theme.css` (one category colour each) and change nothing else;
-  `carino-anim.css` is the same file in every theme.
-- Pink Moe's ornaments are still. The one exception is the reference hero's largest sparkle, which twinkles
-  (opacity and scale) and rests under reduced motion.
+  seamlessly over 1.5–4s, and animate only `stroke-dashoffset`, `transform` and `opacity`.
 - Everything honours `prefers-reduced-motion`. Animations stop and hold a legible still frame instead of
   disappearing. On play pages, sound starts muted and any motion over 5s has a pause.
 
@@ -227,14 +269,6 @@ the Carino navbar.
 - The hub's **gold C** has an empty bowl. Each product's mark puts one pictogram of its job in the bowl. Use
   the **mark** (`<stem>.svg`) for a dock, hero or share card, and the **glyph** (`<stem>-glyph.svg`,
   `currentColor`) at text size and under about 32px. `marks/marks.py` draws all of them, so don't hand-edit them.
-- The **colour mark** (`<stem>-color.svg`) keeps the gold ring and paints the pictogram in four colours;
-  Colourful shows it. The **Pink Moe mark** (`<stem>-moe.svg`, the hub's included) has the same ring in rose
-  `#d6457f` (gold is 1.80:1 on the moe page, rose 3.93:1), a pictogram in wisteria, sky, leaf and peach, and one
-  gold sparkle in the top-right corner. It is shown only by the theme switch and moe artwork, is never a
-  favicon, and has no `.webp` or glyph of its own: the glyph is `currentColor` and already follows the theme.
-- The reference page's fleet grids show the gold and colour marks as files, on the theme's well. On a light
-  theme the gold ring is faint there (1.64:1 on Pink Moe's well); it is not meant to be read at that
-  contrast, which is why Pink Moe has marks of its own.
 - Pictograms are drawn from primitives (never copied from an icon set), use as few parts as possible, and
   include at least one solid shape so they survive at 16px.
 - Products are named **"Carino <Name>"**. The name and marks are trademarks: a fork drops them but keeps the
@@ -242,9 +276,5 @@ the Carino navbar.
 
 ## Print
 
-`documents/` holds the letter-size letterhead and document template in four themes (`negro`, `blanco`, `azul`,
-`rosa`, set by `data-theme`: `black`, `white`, `blue`, `pink`). This `data-theme` is the documents' own and
-has nothing to do with a web page's `<html data-theme="light">`. `rosa` is Pink Moe on paper: a rose C,
-heart bullets, dotted signature lines and a gold sparkle pair on the first page. It prints a full-page tint,
-so `blanco` stays the ink-saving choice. To make a PDF, print from a Chromium browser with no margins and
-background graphics on.
+`documents/` holds the letter-size letterhead and document template in three themes (`negro`, `blanco`, `azul`,
+set by `data-theme`). To make a PDF, print from a Chromium browser with no margins and background graphics on.

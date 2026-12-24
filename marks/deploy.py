@@ -75,13 +75,13 @@ T = {
 # byte copies of the files here, so they move with them.
 HUB = "Carino-Systems/assets/marks"
 PROFILE = "MiguelCarino/assets"
-# The hub also takes each tool's glyph, for its directory rows, its colour
-# mark, for the picks in the Colourful theme, and its Pink Moe mark.
+# The hub also takes each tool's glyph, for its directory rows, and its colour
+# mark, for the picks in the Colourful theme.
 GLYPHS = []
 for stem, (svgs, _) in T.items():
     if os.path.exists(os.path.join(GH, HUB, f"{stem}.svg")):
         svgs.append(f"{HUB}/{stem}.svg")
-        for kind in ("glyph", "color", "moe"):
+        for kind in ("glyph", "color"):
             if os.path.exists(os.path.join(SRC, f"{stem}-{kind}.svg")):
                 GLYPHS.append((f"{stem}-{kind}.svg", f"{HUB}/{stem}-{kind}.svg"))
     if os.path.exists(os.path.join(GH, PROFILE, f"{stem}.svg")):
@@ -142,12 +142,6 @@ COLOR = {"software": ["SoftwareCatalog/assets/images/logo-color.svg"],
          "tv": ["TV/logo-color.svg"],
          "vitae": ["Vitae/logo-color.svg"]}
 
-# The Pink Moe marks (<stem>-moe.svg) sit beside each colour mark as
-# logo-moe.svg; a page shows one only once it offers the theme. Branding keeps
-# one too. Never a favicon.
-MOE = {stem: [p.replace("logo-color.svg", "logo-moe.svg") for p in paths] for stem, paths in COLOR.items()}
-MOE["branding"] = ["Branding/logo-moe.svg"]
-
 
 def main():
     import subprocess, struct
@@ -173,8 +167,6 @@ def main():
             print(f"  {'+' if fresh else ' '} {dst}")
     for stem, dests in sorted(COLOR.items()):
         GLYPHS.extend((f"{stem}-color.svg", d) for d in dests)
-    for stem, dests in sorted(MOE.items()):
-        GLYPHS.extend((f"{stem}-moe.svg", d) for d in dests)
     for src, dst in GLYPHS:
         p = os.path.join(GH, dst)
         fresh = not os.path.exists(p)
