@@ -9,9 +9,7 @@ every repository under github.com/MiguelCarino and every site under carino.syste
 - the names **Carino** and **Carino Systems**, and the product names used with them
   (Carino Retina, Carino DICOM, Carino Offline, Carino Setup, Carino Images and so on);
 - the gold **C** and every product mark built on it (`marks/` in this repository, and their
-  copies in each site's `assets/marks/`, `logo.svg`, `logo.webp` and `og.jpg`);
-- the same **C** and marks in their other colourways: the colour marks (`<stem>-color.svg`) and the
-  rose Pink Moe marks (`<stem>-moe.svg`). A change of colour does not make a new mark.
+  copies in each site's `assets/marks/`, `logo.svg`, `logo.webp` and `og.jpg`).
 
 They are trademarks of Miguel Carino (Carino Systems). The software licences cover the files
 as copyright. They grant no right to use the name or the marks to identify another product
@@ -28,7 +26,7 @@ rights at all.
 ## You may not, without written permission
 
 - ship a **modified** version under the Carino name or with its marks. A fork must
-  rebrand: give it a new name, a new icon, and remove the C in every colourway;
+  rebrand: give it a new name, a new icon, and remove the gold C;
 - offer support, hosting, installation or certification as "Carino", or in a way that
   suggests it comes from or is endorsed by Carino Systems;
 - use the name or a confusingly similar one in a product, company, domain or package name.

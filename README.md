@@ -36,7 +36,7 @@ imports `carino-ui.css`. The Colors section's Copy button yields the raw token
 CSS (`:root { … }`). When the style changes, edit `carino-ui.css` first.
 
 ## What's inside
-Color tokens · themes (Gold & Black, Colourful, Pink Moe) · typography · buttons & toggles · tabs · form controls · alerts ·
+Color tokens · themes (Gold & Black, Colourful) · typography · buttons & toggles · tabs · form controls · alerts ·
 badges/chips/status · cards & panels · dropdown/diagnostics · tables · code
 blocks · loading (spinner / progress / EKG) · slice menu and router · toast ·
 navbar action portal · dropzone · modal · command block · workspace shell and
@@ -55,9 +55,8 @@ type's sketch links to the component it is built from.
 
 ## Documents
 `documents/` holds the printable Carino Systems paper: letter-size HTML pages
-with example text only. Each comes in four themes (`negro`, `blanco`, `azul`,
-`rosa`), set by `data-theme` on `<html>` (`black`, `white`, `blue`, `pink`).
-`rosa` prints a full-page tint; `blanco` remains the ink-saving choice.
+with example text only. Each comes in three themes (`negro`, `blanco`, `azul`),
+set by `data-theme` on `<html>`.
 
 | File | What it is |
 |------|------------|
@@ -83,22 +82,7 @@ Two, and nothing else: at 900px and below a workspace rail becomes a drawer; at
 | body font | IBM Plex Sans |
 | mono font | IBM Plex Mono |
 
-A summary of Gold & Black, the default. The full rules are in [DESIGN.md](DESIGN.md); where they differ, the
-values in `carino-ui.css` win.
-
-`carino-theme.css` and `carino-theme.js` add two optional themes and the switch between them. Each remaps the
-same tokens, and a page without the attribute is Gold & Black:
-
-| Theme | `<html data-carino-theme>` | accent, light / dark | background, light / dark |
-|-------|-------|-------|-------|
-| Gold & Black | `gold` or none | `#eab308` | `#050505` |
-| Colourful | `color` | `#0b57d0` / `#a8c7fa` | `#eef3fc` / `#0e1420` |
-| Pink Moe | `moe` | `#b02a62` / `#f5a6c3` | `#fdf6f8` / `#1a1217` |
-
-Pink Moe is opt-in per site: the switch offers it only where the `carino-theme.js` script tag carries
-`data-mark-moe` (here, `marks/branding-moe.svg`). Its marks are `marks/<stem>-moe.svg`, with a rose ring; the
-favicon, `logo.*` and `og.jpg` stay gold. `og/branding-moe.svg` is the source of a Pink Moe share card that no
-page links.
+A summary. The full rules are in [DESIGN.md](DESIGN.md); where they differ, the values in `carino-ui.css` win.
 
 ## Navbar
 The canonical navbar ships as two self-injecting, CDN-free local files —
@@ -136,9 +120,8 @@ recurring gaps and the house rules for them:
 Use: any current browser (Chromium, Firefox or Safari), nothing to install. The
 documents print to PDF from a Chromium-based browser (above).
 Preview locally with `python3 -m http.server` in this folder.
-Tests: Node.js 20+, `node --test tests/*.test.mjs` (the Export, the LibreJS labels, that the
-reference page, `DESIGN.md`'s rules and `carino-ui.css` agree, and that Pink Moe's tables, marks, head snippet
-and contrast agree with `carino-theme.css`)
+Tests: Node.js 20+, `node --test tests/*.test.mjs` (the Export, the LibreJS labels, and that the
+reference page, `DESIGN.md`'s rules and `carino-ui.css` agree)
 (Fedora `sudo dnf install nodejs`, Debian/Ubuntu `sudo apt install nodejs`,
 Mac `brew install node`, Windows `winget install --id OpenJS.NodeJS.LTS`).
 
@@ -160,7 +143,7 @@ Those files travel with any fork, mirror or repackaging of this repository, and
 their notices must travel with them.
 
 **The name and marks.** The MIT licence covers these files as copyright. It grants no
-right to use the Carino name, the C in gold or in Pink Moe's rose, or any product mark (`marks/`, `logo.*`, `og.jpg`)
+right to use the Carino name, the gold C or any product mark (`marks/`, `logo.*`, `og.jpg`)
 to identify another product or service. The fleet-wide rules are in [TRADEMARK.md](TRADEMARK.md).
 
 **Why MIT and not AGPL.** This repository is the fleet design system, meant to be

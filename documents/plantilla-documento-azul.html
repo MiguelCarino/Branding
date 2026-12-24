@@ -2,7 +2,7 @@
 <html lang="es" data-theme="blue">
 <!--
   Carino Systems · plantilla de documento (solo diseño, con texto de ejemplo)
-  1. Cambia el tema arriba: data-theme="black" | "white" | "blue" | "pink"
+  1. Cambia el tema arriba: data-theme="black" | "white" | "blue"
   2. Sustituye el texto de ejemplo. Cada <section class="page"> es una hoja carta.
   3. PDF en Chrome: Imprimir > Guardar como PDF > Márgenes: ninguno > Gráficos de fondo: sí.
   Fuentes (carpeta fonts/): IBM Plex Sans, IBM Plex Mono y Red Hat Display, SIL Open Font License 1.1 (fonts/OFL.txt).
@@ -25,7 +25,6 @@
     --accent: #eab308; --accent-line: rgba(234,179,8,0.30);
     --neg: #fca5a5; --pos: #86efac;
     --wm: #eab308; --wm-o: 0.095;
-    --mark: #eab308;
   }
   [data-theme="white"] {
     --page: radial-gradient(9in 4in at 50% -10%, rgba(234,179,8,0.13) 0%, transparent 62%), #ffffff;
@@ -46,17 +45,6 @@
     --accent: #0b57d0; --accent-line: rgba(11,87,208,0.40);
     --neg: #c5221f; --pos: #137333;
     --wm: #0b57d0; --wm-o: 0.05;
-  }
-  [data-theme="pink"] {
-    --page: radial-gradient(9in 4in at 50% -10%, rgba(214,69,127,0.08) 0%, transparent 62%), #fffafb;
-    --paper: #fffafb;
-    --card: #fdf0f4; --card-hi: linear-gradient(180deg, #fdf0f4, #fbdbe6);
-    --border: #f0d5de; --row: #f7e3ea; --stripe: rgba(176,42,98,0.03); --rule: #c98aa3;
-    --text: #2b1d23; --body: #40313a; --sec: #584650; --muted: #735a66;
-    --accent: #a3245a; --accent-line: rgba(163,36,90,0.35);
-    --neg: #962706; --pos: #186a2c;
-    --wm: #d6457f; --wm-o: 0.06;
-    --mark: #d6457f;
   }
   :root {
     --sans: 'IBM Plex Sans', system-ui, sans-serif;
@@ -80,7 +68,6 @@
   header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
   .brand { display: flex; align-items: center; gap: 12px; }
   .brand svg { width: 40px; height: 40px; }
-  .brand path { stroke: var(--mark); }
   .wordmark { font-family: var(--display); font-weight: 900; font-size: 19pt; letter-spacing: -0.01em; color: var(--accent); line-height: 1; }
   .wordmark span { color: var(--text); font-weight: 700; }
   .meta { text-align: right; font-family: var(--mono); font-size: 7.6pt; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; line-height: 1.6; }
@@ -130,12 +117,6 @@
   .sign b { display: block; color: var(--text); font-family: var(--display); font-weight: 700; font-size: 10.5pt; }
 
   footer { position: absolute; left: 0.7in; right: 0.7in; bottom: 0.36in; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 7pt; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; border-top: 1px solid var(--border); padding-top: 8px; }
-
-  /* ---------- pink only: heart bullets, dotted signature lines, a sparkle pair ---------- */
-  [data-theme="pink"] li::before { width: 7px; height: 7px; top: 9px; left: 1px; border-radius: 0; background: var(--accent); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21C5 15.5 2 12.2 2 8.4A5.4 5.4 0 0 1 12 5.6A5.4 5.4 0 0 1 22 8.4C22 12.2 19 15.5 12 21Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21C5 15.5 2 12.2 2 8.4A5.4 5.4 0 0 1 12 5.6A5.4 5.4 0 0 1 22 8.4C22 12.2 19 15.5 12 21Z'/%3E%3C/svg%3E") center / contain no-repeat; }
-  [data-theme="pink"] .sign div { border-top: 2px dotted var(--rule); }
-  .moe-deco { display: none; position: absolute; top: 0.34in; right: 0.36in; width: 0.5in; }
-  [data-theme="pink"] .moe-deco { display: block; }
 </style>
 </head>
 <body>
@@ -151,7 +132,6 @@
 
 <!-- ============ PÁGINA 1 ============ -->
 <section class="page">
-  <svg class="moe-deco" aria-hidden="true" viewBox="0 0 48 32"><path d="M12 2Q12.9 11.1 22 12Q12.9 12.9 12 22Q11.1 12.9 2 12Q11.1 11.1 12 2Z" transform="translate(0 0) scale(1)" fill="#eab308"/><path d="M12 2Q12.9 11.1 22 12Q12.9 12.9 12 22Q11.1 12.9 2 12Q11.1 11.1 12 2Z" transform="translate(28 14) scale(0.6)" fill="#eab308"/></svg>
   <div class="watermark" data-mark></div>
   <div data-head></div>
 

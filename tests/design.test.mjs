@@ -46,7 +46,7 @@ test('the Colourful swatches show the values carino-theme.css declares', () => {
 });
 
 test('the fleet grid lists every mark in marks/', () => {
-    const disk = readdirSync(join(ROOT, 'marks')).filter((f) => /\.svg$/.test(f) && !/-(color|glyph|moe)\.svg$/.test(f))
+    const disk = readdirSync(join(ROOT, 'marks')).filter((f) => /\.svg$/.test(f) && !/-(color|glyph)\.svg$/.test(f))
         .map((f) => f.slice(0, -4)).sort();
     const m = INDEX.match(/const MARK_STEMS = \[([\s\S]*?)\];/);
     const page = [...m[1].matchAll(/"([a-z]+)"/g)].map((r) => r[1]);

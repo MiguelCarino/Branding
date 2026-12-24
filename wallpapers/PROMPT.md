@@ -9,9 +9,9 @@ first, then the code.
 
 ## 1. Task
 
-Produce the Carino Systems desktop wallpapers: **sixty-one designs in four
-collections (dark, white, blue and pink, section 3.5), each rendered natively
-at every canvas in section 4**, as deterministic procedural images.
+Produce the Carino Systems desktop wallpapers: **sixty-one designs in three
+collections (dark, white and blue, section 3.5), each rendered natively at
+every canvas in section 4**, as deterministic procedural images.
 
 Write code that draws them. Do not use an image-generation model, stock art or
 photographs: the mark's geometry, the hex values and the type cannot survive a
@@ -95,11 +95,6 @@ The mark stays gold.
 Colourful theme, light: field `#eef3fc`, card `#ffffff`, border `#d2dcec`,
 rule `#7b8aa3`, blue haze `rgb(66,133,244)`.
 
-Pink Moe theme (the pink collection): paper `#fbe9ef`, line ink `#d68aa8`,
-dots and rulings `#e9b7c9`, text `#4a3640`, `#6b525e` and `#735a66`. Its
-mark is rose `#d6457f`, the ring of the `<stem>-moe.svg` marks: gold on this
-paper is 1.64:1 and would not show, rose is 3.59:1.
-
 Blueprint (Topo's `map-blue` ink): paper `#1b4f8c`, ink `#ffffff`, line ink
 white at 85 %, muted ink white at 70 %, ruling white at 8 % every 20 map units
 and at 20 % every 100. Zone inks, in the order of the zones in 7.8: `#f9a8d4`,
@@ -129,50 +124,33 @@ Its ink is 5.48 m wide.
 
 ### 3.5 Collections
 
-A design that is line work is drawn four times, once per collection. The
+A design that is line work is drawn three times, once per collection. The
 geometry never changes; only what it is drawn with does. The mark is
-`#eab308` in the dark, white and blue collections and rose `#d6457f` in the
-pink one.
+`#eab308` in all three.
 
-| | Dark | White | Blue | Pink |
-|---|---|---|---|---|
-| Field | `#050505` lifted to `#0d0d0d` (section 7) | `#eef3fc` lifted to `#ffffff` by a Gaussian of sigma `0.50 s` on the design's centre | paper `#1b4f8c`, darkened to 80 % toward the corners | `#fbe9ef` lifted to `#ffffff` by a Gaussian of sigma `0.50 s` on the design's centre |
-| Mark | `#eab308` | `#eab308` | `#eab308` | `#d6457f` (3.59:1 on the field) |
-| Ink (lines) | `#eab308` | `#7b8aa3` | `#ffffff` | `#d68aa8` |
-| Dots and rulings | `#262626` | `#d2dcec` | `#ffffff` at 20 % | `#e9b7c9` at 90 % |
-| "Systems" | `#ffffff` | `#1f1f1f` | `#ffffff` | `#4a3640` (9.51:1) |
-| Pictograms | `#a3a3a3` | `#444746` | `#ffffff` | `#6b525e` (6.01:1) |
-| Small text | `#8a8a8a` | `#5f6368` | `#ffffff` | `#735a66` (5.32:1) |
-| Glow | gold light, added | none: paper cannot be lit | white light, three times the stated amount | none: paper cannot be lit |
-| An opacity `a` in section 7 | CSS opacity of gold over black | `min(1, 1.9 a)` of the ink | `min(0.90, 1.5 a)` of the ink | `min(1, 1.9 a)` of the ink |
+| | Dark | White | Blue |
+|---|---|---|---|
+| Field | `#050505` lifted to `#0d0d0d` (section 7) | `#eef3fc` lifted to `#ffffff` by a Gaussian of sigma `0.50 s` on the design's centre | paper `#1b4f8c`, darkened to 80 % toward the corners |
+| Ink (lines) | `#eab308` | `#7b8aa3` | `#ffffff` |
+| Dots and rulings | `#262626` | `#d2dcec` | `#ffffff` at 20 % |
+| "Systems" | `#ffffff` | `#1f1f1f` | `#ffffff` |
+| Pictograms | `#a3a3a3` | `#444746` | `#ffffff` |
+| Small text | `#8a8a8a` | `#5f6368` | `#ffffff` |
+| Glow | gold light, added | none: paper cannot be lit | white light, three times the stated amount |
+| An opacity `a` in section 7 | CSS opacity of gold over black | `min(1, 1.9 a)` of the ink | `min(0.90, 1.5 a)` of the ink |
 
 Every percentage in section 7 is stated for the dark collection, and the
-last row turns it into the others. Grey ink on white, white ink on blue and
-rose ink on pink need more coverage than gold on black to carry the same
-weight.
-
-The pink collection is the white collection's rules with its own colours:
-wherever section 7 says "the white collection", "white paper" or "on
-paper", the pink one does the same. Its ink is decorative line work, 2.23:1
-on the field by intent; text never uses it.
-
-Wherever section 7 or 3.4 paints the mark gold (the solid mark, "Carino" in
-the lockup, the printed C of 7.7), the pink collection paints it
-`#d6457f`. Gold as the dark collection's ink is another thing and is not
-touched.
+last row turns it into the other two. Grey ink on white and white ink on
+blue need more coverage than gold on black to carry the same weight.
 
 Two things are not ink. The echo's sheen (7.3) is only in the dark
-collection, and its rings are at 85 % in the others. The printed C of
-7.7 is the mark, so its dots keep the mark's colour: on paper they are
-solid, radius `3.4 u`, over a tone of the mark's colour of 12 % on white
-and pink and none on blue.
+collection, and its rings are at 85 % in the other two. The printed C of
+7.7 is the mark, so its dots stay gold: on paper they are solid, radius
+`3.4 u`, over a gold tone of 12 % on white and none on blue.
 
 The designs that are their own colour have no versions: 7.6, 7.8, 7.9,
 7.10, 7.15, 7.16 and 7.51. That leaves fifty-four designs in each of the
-white, blue and pink collections and all sixty-one in the dark one.
-
-The pink collection has no designs of its own yet. A seeded sparkle field,
-a petal drift and a heart lattice may be added later, as new 7.x sections.
+white and blue collections and all sixty-one in the dark one.
 
 ## 4. Canvases and layout system
 
@@ -243,9 +221,8 @@ another: a 1.5 px hairline must be 1.5 px on every screen.
 
 Must:
 
-- One solid mark at most, and it is exactly the collection's mark colour
-  (3.5: `#eab308`, or `#d6457f` in the pink collection) in every pixel it
-  fully covers.
+- One solid mark at most, and it is exactly `#eab308` in every pixel it fully
+  covers.
 - Clear space: the bowl stays empty, and nothing but the field's own glow
   comes within `0.10 m` of the mark's ink. The exceptions are named: the
   drawing in 7.6, and the blueprint's ruling, which runs under the lockup as
@@ -254,8 +231,7 @@ Must:
 - Brightness budget, as mean relative luminance of the finished image: Gold
   designs at most 0.030, Aurora, Prism and Gamut at most 0.060, Blueprint and the
   whole blue collection at most 0.110 (the paper alone is 0.077). Daylight,
-  Graph and the whole white and pink collections are light and are at least
-  0.80 (the pink paper alone is 0.850).
+  Graph and the whole white collection are light and are at least 0.80.
 - Text only where a design names it, and only real strings: `Carino Systems`,
   `carino.systems`, the mark's own numbers, the showcase network's own labels.
 
@@ -1050,7 +1026,7 @@ the contours, not written.
   so steep shores do not bunch into a band.
 - Tints: the land 4 % along the shore, fading from `0.05 s` inland to
   nothing by `0.25 s`. The water inside 5 m is 5 %, and from 5 to 20 m
-  2.2 %. On paper they are 0.6 (white, pink) and 0.2 (blue) of that, as a tone
+  2.2 %. On paper they are 0.6 (white) and 0.2 (blue) of that, as a tone
   shows more on paper than on black.
 - The soundings, worked out once in design space so that every canvas
   shows the same survey. Lines of soundings run straight up from the
@@ -2093,14 +2069,14 @@ within `0.62 m` of the mark's centre and full by `0.80 m`. Arrowheads are
 ## 8. Files
 
 - `out/<W>x<H>/carino-NN-name.png`: 8-bit RGB PNG, no alpha, an `sRGB` chunk,
-  no text metadata. That is the dark collection; the others are
-  `carino-white-NN-name.png`, `carino-blue-NN-name.png` and
-  `carino-pink-NN-name.png`, the number and the name being the design's.
+  no text metadata. That is the dark collection; the other two are
+  `carino-white-NN-name.png` and `carino-blue-NN-name.png`, the number and
+  the name being the design's.
 - `out/manifest.json`: for each file its size, SHA-256, mean luminance and
   where its mark is.
 - `out/preview.jpg` and `out/preview-portrait.jpg`: numbered contact sheets
-  of the dark collection; `preview-white*.jpg`, `preview-blue*.jpg` and
-  `preview-pink*.jpg` of the others.
+  of the dark collection; `preview-white*.jpg` and `preview-blue*.jpg` of the
+  other two.
 
 ## 9. Acceptance checks
 
@@ -2109,7 +2085,7 @@ they are.
 
 1. The size is the canvas's, the mode is 8-bit RGB, and there is no alpha.
 2. Where the design has a solid mark, every pixel the mark fully covers is
-   exactly the collection's mark colour (3.5).
+   exactly `#eab308`.
 3. The mark's ink box, measured from those pixels, is within 2 px of the box
    predicted from section 3.1.
 4. The mean relative luminance is inside the budget of section 6.
